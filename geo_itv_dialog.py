@@ -2388,6 +2388,9 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                 if not hasattr(detail, 'defauts') or not detail.defauts:
                     continue
                 for d in detail.defauts:
+                    # Les BCA sont des branchements : ils relèvent d'itv_details_bcht, pas des défauts.
+                    if str(getattr(d, 'fam_obs', '') or '').strip().upper() == 'BCA':
+                        continue
                     defect = {
                         'gid': getattr(d, 'gid', None) or 0,
                         'code_obs': getattr(d, 'code_obs', None) or '',
@@ -2431,7 +2434,10 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                 self._remove_layers_by_names(["itv_details", "Défauts ITV"])
                 QgsProject.instance().addMapLayer(layer_defauts)
                 self._apply_qml_style(layer_defauts, 'itv_details_geom.qml')
-                self.log_info("Couche des défauts ajoutée au projet (itv_details).")
+                self.log_info(
+                    f"Couche des défauts ajoutée au projet (itv_details) : "
+                    f"{layer_defauts.featureCount()} défaut(s) sur {len(defects_list)}."
+                )
             else:
                 self.log_info("Impossible de générer la couche des défauts.")
 

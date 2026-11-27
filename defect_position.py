@@ -19,6 +19,8 @@ from shapely.geometry import Point, LineString, MultiLineString
 from typing import Optional
 import math
 
+from .branch_position import BranchGeometryCalculator
+
 class DefectGeometryCalculator:
     """
     Classe pour calculer les géométries des défauts en fonction des regards/collecteurs et du métrage.
@@ -312,8 +314,20 @@ class DefectGeometryCalculator:
         Returns:
             QgsVectorLayer: Couche temporaire avec les défauts et leurs géométries.
         """
-        geometries_reg = self.get_geometries_from_layer(layer_regard, id_field_regard)
-        geometries_coll = self.get_geometries_from_layer(layer_collecteur, id_field_collecteur) if layer_collecteur else {}
+        # Les identifiants du TXT/CSV sont des chaînes alors que la couche peut les stocker
+        # en numérique : on normalise les deux côtés pour que la jointure fonctionne.
+        branch_calc = BranchGeometryCalculator(iface=self.iface)
+        geometries_reg = {
+            branch_calc._normalize_key(k): v
+            for k, v in self.get_geometries_from_layer(layer_regard, id_field_regard).items()
+        }
+        geometries_coll = {
+            branch_calc._normalize_key(k): v
+            for k, v in (
+                self.get_geometries_from_layer(layer_collecteur, id_field_collecteur)
+                if layer_collecteur else {}
+            ).items()
+        }
 
         if layer_collecteur and layer_collecteur.crs().isValid():
             crs = layer_collecteur.crs()
@@ -330,9 +344,9 @@ class DefectGeometryCalculator:
         fields.append(QgsField("code_obs", QVariant.String))
         fields.append(QgsField("libel_obs", QVariant.String))
         fields.append(QgsField("metrage", QVariant.Double))
-        fields.append(QgsField("id_reg_ent", QVariant.Int))
-        fields.append(QgsField("id_reg_sor", QVariant.Int))
-        fields.append(QgsField("id_troncon", QVariant.Int))
+        fields.append(QgsField("id_reg_ent", QVariant.String))
+        fields.append(QgsField("id_reg_sor", QVariant.String))
+        fields.append(QgsField("id_troncon", QVariant.String))
         fields.append(QgsField("x", QVariant.Double))
         fields.append(QgsField("y", QVariant.Double))
         fields.append(QgsField("n_passage", QVariant.Int))
@@ -356,47 +370,31 @@ class DefectGeometryCalculator:
             metrage = d.get("metrage")
             pt_geom = None
 
-            id_troncon = d.get("id_troncon")
-            id_reg_ent = d.get("id_reg_ent")
-            id_reg_sor = d.get("id_reg_sor")
+            if metrage is None:
+                continue
+            metrage = float(metrage)
 
-            if layer_collecteur and id_troncon is not None and metrage is not None and id_troncon in geometries_coll:
-                line_geom = geometries_coll[id_troncon]
-                if isinstance(line_geom, QgsGeometry):
-                    try:
-                        interp = line_geom.interpolate(float(metrage))
-                        if interp and not interp.isEmpty():
-                            pt_geom = interp
-                    except Exception:
-                        try:
-                            mlines = line_geom.asMultiPolyline()
-                            if mlines and len(mlines) > 0:
-                                first_pts = [QgsPointXY(x, y) for x, y in mlines[0]]
-                                first_line = QgsGeometry.fromPolylineXY(first_pts)
-                                interp = first_line.interpolate(float(metrage))
-                                if interp and not interp.isEmpty():
-                                    pt_geom = interp
-                        except Exception:
-                            pt_geom = None
+            key_troncon = branch_calc._normalize_key(d.get("id_troncon"))
+            key_ent = branch_calc._normalize_key(d.get("id_reg_ent"))
+            key_sor = branch_calc._normalize_key(d.get("id_reg_sor"))
 
-            if pt_geom is None and id_reg_ent is not None and id_reg_sor is not None and metrage is not None:
-                if id_reg_ent in geometries_reg and id_reg_sor in geometries_reg:
-                    p1 = geometries_reg[id_reg_ent]
-                    p2 = geometries_reg[id_reg_sor]
-                    if isinstance(p1, QgsPointXY) and isinstance(p2, QgsPointXY):
-                        dx = p2.x() - p1.x()
-                        dy = p2.y() - p1.y()
-                        dist = math.hypot(dx, dy)
-                        if dist > 0:
-                            d_metrage = float(metrage)
-                            if d_metrage < 0:
-                                continue
-                            if d_metrage > dist:
-                                d_metrage = dist
-                            ratio = d_metrage / dist
-                            x = p1.x() + ratio * dx
-                            y = p1.y() + ratio * dy
-                            pt_geom = QgsGeometry.fromPointXY(QgsPointXY(x, y))
+            p1 = geometries_reg.get(key_ent)
+            p2 = geometries_reg.get(key_sor)
+            if not isinstance(p1, QgsPointXY) or not isinstance(p2, QgsPointXY):
+                continue
+            geom_ent = QgsGeometry.fromPointXY(p1)
+            geom_sor = QgsGeometry.fromPointXY(p2)
+
+            line_geom = geometries_coll.get(key_troncon)
+            if isinstance(line_geom, QgsGeometry) and not line_geom.isEmpty():
+                point = branch_calc._calculate_on_troncon(line_geom, geom_ent, geom_sor, metrage)
+                if point is not None:
+                    pt_geom = QgsGeometry.fromPointXY(point)
+
+            if pt_geom is None:
+                point = branch_calc._calculate_between_regards(geom_ent, geom_sor, metrage)
+                if point is not None:
+                    pt_geom = QgsGeometry.fromPointXY(point)
 
             if pt_geom is None or pt_geom.isEmpty():
                 continue 
