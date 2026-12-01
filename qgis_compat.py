@@ -42,8 +42,8 @@ if hasattr(Qgis, "GeometryType"):  # QGIS >= 3.30
     GEOM_POINT = Qgis.GeometryType.Point
     GEOM_LINE = Qgis.GeometryType.Line
 else:
-    GEOM_POINT = QgsWkbTypes.PointGeometry
-    GEOM_LINE = QgsWkbTypes.LineGeometry
+    GEOM_POINT = QgsWkbTypes.GeometryType.PointGeometry
+    GEOM_LINE = QgsWkbTypes.GeometryType.LineGeometry
 
 
 # --- Filtres de couches ----------------------------------------------------
@@ -51,17 +51,13 @@ if hasattr(Qgis, "LayerFilter"):  # QGIS >= 3.34
     LAYER_FILTER_POINT = Qgis.LayerFilter.PointLayer
     LAYER_FILTER_LINE = Qgis.LayerFilter.LineLayer
 else:
-    LAYER_FILTER_POINT = QgsMapLayerProxyModel.PointLayer
-    LAYER_FILTER_LINE = QgsMapLayerProxyModel.LineLayer
+    LAYER_FILTER_POINT = QgsMapLayerProxyModel.Filter.PointLayer
+    LAYER_FILTER_LINE = QgsMapLayerProxyModel.Filter.LineLayer
 
 
 # --- Niveaux de messages ---------------------------------------------------
-if hasattr(Qgis, "MessageLevel"):
-    MSG_INFO = Qgis.MessageLevel.Info
-    MSG_WARNING = Qgis.MessageLevel.Warning
-else:
-    MSG_INFO = Qgis.Info
-    MSG_WARNING = Qgis.Warning
+MSG_INFO = Qgis.MessageLevel.Info
+MSG_WARNING = Qgis.MessageLevel.Warning
 
 
 # --- Écriture vectorielle --------------------------------------------------
