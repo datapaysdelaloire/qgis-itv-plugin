@@ -21,6 +21,7 @@ from qgis.core import (
 )
 
 from .utils.file_parser import FileParser
+from .utils.code_obs_labels import code_obs_label
 from .utils.insert_tables import insert_b01_table, insert_b02_table, insert_b03_table, insert_b04_table, insert_c_table
 from .geo_itv_data import IDS
 from .defect_position import DefectGeometryCalculator
@@ -3164,7 +3165,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                     f = QgsFeature(arrow_layer.fields())
                     f.setGeometry(QgsGeometry.fromWkt(geom.wkt))
                     code_obs = getattr(bca, "code_obs", None) or getattr(parent, "code_obs", None)
-                    libel_obs = getattr(bca, "libel_obs", None) or getattr(parent, "libel_obs", None)
+                    libel_obs = code_obs_label(code_obs)
                     f.setAttributes([
                         row_id,
                         code_obs,

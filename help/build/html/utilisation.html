@@ -52,6 +52,11 @@
 </ol>
 <p>Le mode standard FullPython ajoute les couches <code class="docutils literal notranslate"><span class="pre">itv_inspection</span></code>, <code class="docutils literal notranslate"><span class="pre">itv_details</span></code>, <code class="docutils literal notranslate"><span class="pre">itv_details_bcht</span></code> et <code class="docutils literal notranslate"><span class="pre">itv_details_bcht_lines</span></code> au projet. Les erreurs sont signalées en rouge, les avertissements métier en orange et une exécution complète en vert.</p>
 <p>Le mode DB legacy est disponible dans Extensions &gt; GeoITV &gt; Configuration. Il importe les données dans PostgreSQL/PostGIS et charge les vues SQL associées.</p>
+<section id="libelles-des-codes-d-observation">
+<h2>Libellés des codes d’observation<a class="headerlink" href="#libelles-des-codes-d-observation" title="Lien vers cette rubrique">¶</a></h2>
+<p>En mode FullPython, le champ <code class="docutils literal notranslate"><span class="pre">libel_obs</span></code> des défauts (et <code class="docutils literal notranslate"><span class="pre">libelle</span></code> des branchements) est renseigné à partir du code d’observation, par exemple <code class="docutils literal notranslate"><span class="pre">BCA-A-A</span></code> devient « Branchement : culotte, ouvert ». Les étiquettes affichent ce libellé, ou le code brut lorsque le code principal est inconnu. Si une caractérisation n’est pas connue, le code exact est ajouté entre parenthèses, par exemple « Niveau d’eau (BDD-E) ».</p>
+<p>Le dictionnaire est le fichier <code class="docutils literal notranslate"><span class="pre">resources/code_obs_libelles.csv</span></code> du plugin (UTF-8, séparateur <code class="docutils literal notranslate"><span class="pre">;</span></code>), modifiable sans toucher au code. Les lignes au libellé vide sont des caractérisations rencontrées dans des fichiers réels, restant à renseigner d’après la norme.</p>
+</section>
 </section>
 
 
@@ -61,6 +66,16 @@
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table des matières</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Utilisation</a><ul>
+<li><a class="reference internal" href="#libelles-des-codes-d-observation">Libellés des codes d’observation</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
   <div>
     <h4>Sujet précédent</h4>
     <p class="topless"><a href="installation.html"

@@ -46,7 +46,7 @@ repository=https://github.com/naomis/qgis-itv-plugin
 # Recommended items:
 
 hasProcessingProvider=no
-changelog=1.1.0 - QGIS 4 (Qt6/PyQt6) support while keeping QGIS 3 compatibility (QGIS 3.16 to 4.x); fix MultiLineString pipe handling; plugin icon no longer relies on a compiled Qt5 resource file; About dialog and log colours readable with dark themes.
+changelog=1.1.0 - QGIS 4 (Qt6/PyQt6) support while keeping QGIS 3 compatibility (QGIS 3.16 to 4.x); fix MultiLineString pipe handling; plugin icon no longer relies on a compiled Qt5 resource file; About dialog and log colours readable with dark themes. Human-readable observation labels (libel_obs) from an editable code dictionary (resources/code_obs_libelles.csv), used by the layer labels.
 	1.0.6-beta - Fix defect positioning when regard identifiers are numeric; exclude BCA connections from the observed defects layer.
 	1.0.6 - Fix plugin load failure on Python 3.9 (QGIS <= 3.34) caused by PEP 604 union type hints.
 	1.0.5 - Support TXT files with preamble lines and metadata values containing equals signs.

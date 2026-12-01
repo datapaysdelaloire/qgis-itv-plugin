@@ -6,6 +6,7 @@ from qgis.core import (
 )
 
 from .qgis_compat import FIELD_DOUBLE, FIELD_INT, FIELD_STRING
+from .utils.code_obs_labels import code_obs_label
 
 
 class BranchGeometryCalculator:
@@ -230,7 +231,9 @@ class BranchGeometryCalculator:
                 point.x(),
                 point.y(),
                 getattr(bca, "code_obs", None) or getattr(parent_detail, "code_obs", None),
-                getattr(bca, "libel_obs", None) or getattr(parent_detail, "libel_obs", None),
+                code_obs_label(
+                    getattr(bca, "code_obs", None) or getattr(parent_detail, "code_obs", None)
+                ),
                 getattr(bca, "orientatio", None) or getattr(parent_detail, "orientatio", None),
                 getattr(bca, "sens_ecoul", None) or getattr(parent_detail, "sens_ecoul", None),
                 None,

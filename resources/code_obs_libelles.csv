@@ -1,0 +1,176 @@
+code;libelle;commentaire
+# Dictionnaire des codes d'observation ITV (NF EN 13508-2+A1) utilisé pour renseigner libel_obs.;;
+# Une ligne par élément de code :;;
+#   XXX      = code principal (ex. BCA = Branchement);;
+#   XXX-A    = caractérisation 1 (ex. BCA-A = culotte);;
+#   XXX-*-A  = caractérisation 2, quelle que soit la caractérisation 1 (ex. BCA-*-A = ouvert);;
+#   XXX-A-B  = libellé complet imposé pour ce code exact (prioritaire sur la composition);;
+# Caractérisation 1 « Z » = autre par défaut. Caractérisation inconnue : le code exact est ajouté entre parenthèses.;;
+# Ligne au libellé vide = élément rencontré dans des fichiers réels mais non encore renseigné (à compléter).;;
+# Libellé produit : "<code principal> : <caractérisation 1>, <caractérisation 2>".;;
+# Un code principal absent du dictionnaire laisse libel_obs vide (l'étiquette affiche alors le code brut).;;
+# Les lignes commençant par # sont ignorées. Fichier modifiable (UTF-8, séparateur ;).;;
+BAA;Déformation;
+BAA-A;verticale;
+BAA-B;horizontale;
+BAB;Fissure;
+BAB-A;fissure superficielle;
+BAB-B;fissure;
+BAB-C;fissure ouverte;
+BAB-*-A;longitudinale;
+BAB-*-B;circonférentielle;
+BAB-*-C;complexe;
+BAB-*-D;hélicoïdale;
+BAC;Rupture / effondrement;
+BAC-A;cassure;
+BAC-B;trou;
+BAC-C;effondrement;
+BAD;Défaut de maçonnerie;
+BAD-A;briques déplacées;
+BAD-B;briques manquantes;
+BAD-C;radier affaissé;
+BAD-D;effondrement de la maçonnerie;
+BAE;Mortier manquant;
+BAF;Dégradation de surface;
+BAF-A;rugosité accrue;
+BAF-B;écaillage;
+BAF-C;granulats visibles;
+BAF-D;granulats saillants;
+BAF-E;granulats manquants;
+BAF-F;armatures visibles;
+BAF-G;armatures saillantes;
+BAF-H;armatures corrodées;
+BAF-I;paroi manquante;
+BAF-J;produits de corrosion visibles;
+BAF-Z;autre;
+BAF-*-A;origine mécanique;
+BAF-*-B;origine chimique;
+BAF-*-C;origine chimique en partie haute;
+BAF-*-D;origine chimique en partie basse;
+BAF-*-Z;origine inconnue;
+BAG;Branchement pénétrant;
+BAH;Branchement défectueux;
+BAI;Joint d'étanchéité apparent;
+BAI-A;bague d'étanchéité;
+BAI-Z;autre;
+BAJ;Déplacement d'assemblage;
+BAJ-A;longitudinal;
+BAJ-B;radial;
+BAJ-C;angulaire;
+BAK;Défaut du revêtement intérieur;
+BAL;Réparation défectueuse;
+BAM;Défaut de soudure;
+BAM-A;longitudinale;
+BAM-B;circonférentielle;
+BAM-C;hélicoïdale;
+BAN;Canalisation poreuse;
+BAO;Sol visible par le défaut;
+BAP;Vide visible par le défaut;
+BBA;Racines;
+BBA-A;racine pivot;
+BBA-B;radicelles;
+BBA-C;masse complexe de racines;
+BBB;Dépôts adhérents;
+BBB-A;concrétions;
+BBB-B;graisse;
+BBB-C;encrassement;
+BBB-Z;autre;
+BBC;Dépôts;
+BBC-A;fins;
+BBC-B;gravier;
+BBC-C;durs / compactés;
+BBC-Z;autre;
+BBD;Entrée de terre;
+BBD-A;sable;
+BBD-B;tourbe;
+BBD-C;matériaux fins;
+BBD-D;gravier;
+BBD-Z;autre;
+BBE;Autres obstacles;
+BBE-A;briques ou éléments de maçonnerie dans le radier;
+BBE-B;morceau de canalisation cassée dans le radier;
+BBE-C;autre objet dans le radier;
+BBE-D;obstacle traversant la canalisation;
+BBE-E;obstacle coincé dans un assemblage;
+BBE-F;obstacle pénétrant par un branchement;
+BBE-G;réseau tiers dans la canalisation;
+BBE-Z;autre;
+BBF;Infiltration;
+BBF-A;suintement;
+BBF-B;goutte à goutte;
+BBF-C;écoulement;
+BBF-D;jaillissement;
+BBG;Exfiltration;
+BBH;Vermine;
+BBH-A;rat;
+BBH-B;cafard;
+BBH-Z;autre;
+BCA;Branchement;
+BCA-A;culotte;Correspondance reprise du style itv_details_bcht.qml
+BCA-B;selle carottée;Correspondance reprise du style itv_details_bcht.qml
+BCA-C;selle burinée;Correspondance reprise du style itv_details_bcht.qml
+BCA-D;piquage direct carotté;À vérifier : le style regroupe D et E sous « Piquage direct ou direct / Carotté »
+BCA-E;piquage direct buriné;À vérifier : le style regroupe D et E sous « Piquage direct ou direct / Carotté »
+BCA-F;raccord autre que culotte;Correspondance reprise du style itv_details_bcht.qml
+BCA-G;type de raccord inconnu;Correspondance reprise du style itv_details_bcht.qml
+BCA-Z;autre;Correspondance reprise du style itv_details_bcht.qml
+BCA-*-A;ouvert;
+BCA-*-B;obturé;
+BCB;Réparation ponctuelle;
+BCC;Courbure de la canalisation;
+BCC-A;vers la gauche;
+BCC-B;vers la droite;
+BCC-*-A;vers le haut;
+BCC-*-B;vers le bas;
+BCD;Nœud de départ;
+BCE;Nœud d'arrivée;
+BDA;Photographie générale;
+BDB;Remarque générale;
+BDC;Abandon de l'inspection;
+BDC-A;obstacle;
+BDC-B;niveau d'eau trop élevé;
+BDC-C;défaillance du matériel;
+BDC-Z;autre;
+BDD;Niveau d'eau;
+BDE;Écoulement provenant d'un branchement;
+BDF;Atmosphère dans la canalisation;
+BDG;Perte de vision;
+# --- À compléter : caractérisations rencontrées dans des fichiers réels, libellé à renseigner d'après la norme ---;;
+BDD-A;;À compléter
+BDD-C;;À compléter
+BDD-E;;À compléter
+BCD-A;;À compléter
+BCD-B;;À compléter
+BCE-A;;À compléter
+BCE-B;;À compléter
+BAI-B;;À compléter
+BAI-C;;À compléter
+BAI-D;;À compléter
+BAI-*-A;;À compléter
+BAI-*-C;;À compléter
+BAI-*-D;;À compléter
+BAH-B;;À compléter
+BAH-C;;À compléter
+BAH-D;;À compléter
+BCB-A;;À compléter
+BCB-B;;À compléter
+BCB-E;;À compléter
+BCB-F;;À compléter
+BAF-K;;À compléter
+BAF-*-E;;À compléter
+BAB-*-E;;À compléter
+BAK-E;;À compléter
+BAL-B;;À compléter
+BAL-G;;À compléter
+BDC-*-A;;À compléter
+BDC-*-B;;À compléter
+BDC-*-C;;À compléter
+BDC-*-D;;À compléter
+BDC-*-Z;;À compléter
+BDE-A;;À compléter
+BDE-*-C;;À compléter
+BDG-C;;À compléter
+AEC;;À compléter (code de regard ?)
+AEC-A;;À compléter
+AED-AK;;À compléter
+AED-AX;;À compléter

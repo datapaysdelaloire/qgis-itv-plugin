@@ -46,6 +46,12 @@ Le script `deploy.ps1` permet de copier le plugin vers ce répertoire. Pour util
 
 Les erreurs sont affichées en rouge, les avertissements métier en orange et un traitement complet en vert. Le niveau `Debug`, disponible dans `Extensions > GeoITV > Configuration`, ajoute les informations techniques utiles au diagnostic.
 
+### Libellés des codes d'observation
+
+En mode FullPython, le champ `libel_obs` des défauts (et `libelle` des branchements) est renseigné à partir du code d'observation, par exemple `BCA-A-A` devient « Branchement : culotte, ouvert ». Les étiquettes affichent ce libellé, ou le code brut lorsque le code principal est inconnu. Si une caractérisation n'est pas connue, le code exact est ajouté entre parenthèses, par exemple « Niveau d'eau (BDD-E) ».
+
+Le dictionnaire est le fichier [resources/code_obs_libelles.csv](resources/code_obs_libelles.csv) (UTF-8, séparateur `;`), modifiable sans toucher au code. Les lignes au libellé vide sont des caractérisations rencontrées dans des fichiers réels, restant à renseigner d'après la norme.
+
 ## Modes d'exécution
 
 ### FullPython, mode standard
