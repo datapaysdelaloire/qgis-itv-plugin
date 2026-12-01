@@ -4,7 +4,8 @@ from qgis.core import (
     QgsField,
     QgsGeometry,
 )
-from qgis.PyQt.QtCore import QVariant
+
+from .qgis_compat import FIELD_INT
 
 
 class InspectionGeometryCalculator:
@@ -488,12 +489,12 @@ class InspectionGeometryCalculator:
         provider.addAttributes([
             QgsField(
                 "nb_collecteurs",
-                QVariant.Int
+                FIELD_INT
             ),
 
             QgsField(
                 "nb_regards",
-                QVariant.Int
+                FIELD_INT
             ),
         ])
 

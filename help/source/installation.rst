@@ -1,6 +1,8 @@
 Installation
 ============
 
+GeoITV est compatible avec QGIS 3.16 à QGIS 4.x (Qt5/PyQt5 et Qt6/PyQt6).
+
 1. Installez GeoITV depuis le gestionnaire d'extensions QGIS lorsque la version est publiée, ou copiez le dossier du plugin dans le répertoire des extensions QGIS pour une installation manuelle.
 2. Activez GeoITV dans le gestionnaire d'extensions.
 3. Ouvrez le plugin depuis le menu Extensions.

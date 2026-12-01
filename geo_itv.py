@@ -6,12 +6,11 @@ Copyright (c) 2025 NAOMIS
 """
 from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication, QUrl
 from qgis.PyQt.QtGui import QIcon, QDesktopServices
-from qgis.PyQt.QtWidgets import QAction, QMessageBox
+from qgis.PyQt.QtWidgets import QMessageBox
 
-from qgis.core import QgsProviderRegistry, QgsWkbTypes, QgsMapLayerProxyModel
+from qgis.core import QgsProviderRegistry
 
-# Initialize Qt resources from file resources.py
-from .resources import *
+from .qgis_compat import QAction, LAYER_FILTER_LINE, LAYER_FILTER_POINT, exec_dialog
 # Import the code for the dialog
 from .geo_itv_dialog import GeoITVDialog
 import os.path
@@ -55,7 +54,7 @@ class GeoITV:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QSettings().value('locale/userLocale')[0:2]
+        locale = str(QSettings().value('locale/userLocale') or '')[0:2]
         locale_path = os.path.join(
             self.plugin_dir,
             'i18n',
@@ -164,6 +163,17 @@ class GeoITV:
 
         return action
 
+    def _plugin_version(self):
+        """Retourne la version déclarée dans metadata.txt."""
+        import configparser
+
+        parser = configparser.ConfigParser(interpolation=None)
+        try:
+            parser.read(os.path.join(self.plugin_dir, "metadata.txt"), encoding="utf-8")
+            return parser.get("general", "version", fallback="?")
+        except (configparser.Error, OSError):
+            return "?"
+
     def show_about(self):
         """
         Affiche une boîte de dialogue À propos avec logos, texte, et lien GEOPAL.
@@ -192,15 +202,15 @@ class GeoITV:
         logo_layout = QHBoxLayout()
         logo_layout.addStretch(1)
         logo_naomis = QLabel()
-        logo_naomis.setPixmap(QPixmap(os.path.join(self.plugin_dir, "assets", "logo_naomis.png")).scaledToHeight(48, Qt.SmoothTransformation))
-        logo_layout.addWidget(logo_naomis, alignment=Qt.AlignCenter)
+        logo_naomis.setPixmap(QPixmap(os.path.join(self.plugin_dir, "assets", "logo_naomis.png")).scaledToHeight(48, Qt.TransformationMode.SmoothTransformation))
+        logo_layout.addWidget(logo_naomis, alignment=Qt.AlignmentFlag.AlignCenter)
         logo_layout.addStretch(1)
         layout.addLayout(logo_layout)
 
         # Texte principal (après logo Naomis)
         text_after_logo = (
             "<b>Conception et développement :</b> NAOMIS (<a href='https://www.naomis.fr'>www.naomis.fr</a>)<br><br>"
-            "<b>Version :</b> 1.0.6-beta<br><br>"
+            f"<b>Version :</b> {self._plugin_version()}<br><br>"
             "<div style='text-align:center;'><b>Merci à tous les contributeurs et utilisateurs de ce plugin !</b></div><br>"
             "<b>Code source :</b> <a href='https://github.com/naomis/qgis-itv-plugin'>https://github.com/naomis/qgis-itv-plugin</a><br>"
             "<b>Licence :</b> MIT License<br><br>"
@@ -216,29 +226,29 @@ class GeoITV:
         logo_geopal = QLabel()
         logo_region = QLabel()
         # Logos plus grands (48px) et espacés
-        logo_geopal.setPixmap(QPixmap(os.path.join(self.plugin_dir, "assets", "geopal.svg")).scaledToHeight(40, Qt.SmoothTransformation))
-        logo_region.setPixmap(QPixmap(os.path.join(self.plugin_dir, "assets", "logo_pdl.png")).scaledToHeight(40, Qt.SmoothTransformation))
+        logo_geopal.setPixmap(QPixmap(os.path.join(self.plugin_dir, "assets", "geopal.svg")).scaledToHeight(40, Qt.TransformationMode.SmoothTransformation))
+        logo_region.setPixmap(QPixmap(os.path.join(self.plugin_dir, "assets", "logo_pdl.png")).scaledToHeight(40, Qt.TransformationMode.SmoothTransformation))
         logos_part_layout.addStretch(1)
-        logos_part_layout.addWidget(logo_geopal, alignment=Qt.AlignCenter)
+        logos_part_layout.addWidget(logo_geopal, alignment=Qt.AlignmentFlag.AlignCenter)
         # Espacement horizontal entre les deux logos
         spacer = QLabel()
         spacer.setFixedWidth(32)
         logos_part_layout.addWidget(spacer)
-        logos_part_layout.addWidget(logo_region, alignment=Qt.AlignCenter)
+        logos_part_layout.addWidget(logo_region, alignment=Qt.AlignmentFlag.AlignCenter)
         logos_part_layout.addStretch(1)
         layout.addLayout(logos_part_layout)
 
         # Espacement vertical entre les logos et le bouton fermer
         from qgis.PyQt.QtWidgets import QSpacerItem, QSizePolicy
-        spacer_vertical = QSpacerItem(20, 24, QSizePolicy.Minimum, QSizePolicy.Fixed)
+        spacer_vertical = QSpacerItem(20, 24, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
         layout.addItem(spacer_vertical)
 
         # Bouton fermer centré
-        btns = QDialogButtonBox(QDialogButtonBox.Close)
+        btns = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         btns.rejected.connect(dlg.reject)
         btns_layout = QHBoxLayout()
         btns_layout.addStretch(1)
-        btns_layout.addWidget(btns, alignment=Qt.AlignCenter)
+        btns_layout.addWidget(btns, alignment=Qt.AlignmentFlag.AlignCenter)
         btns_layout.addStretch(1)
         layout.addLayout(btns_layout)
 
@@ -249,7 +259,7 @@ class GeoITV:
             "QLabel { font-size: 9pt; }"
             "QDialogButtonBox QPushButton { font-size: 9pt; min-height: 24px; }"
         )
-        dlg.exec_()
+        exec_dialog(dlg)
 
     def show_help(self):
         import os
@@ -324,7 +334,7 @@ class GeoITV:
         help_text.setWordWrap(True)
         layout.addWidget(help_text)
 
-        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(dlg.accept)
         buttons.rejected.connect(dlg.reject)
 
@@ -335,7 +345,7 @@ class GeoITV:
 
         dlg.setLayout(layout)
 
-        if dlg.exec_():
+        if exec_dialog(dlg):
             use_db_views = checkbox_db.isChecked()
 
             settings = QSettings()
@@ -354,7 +364,7 @@ class GeoITV:
 
     def initGui(self):
         """Create the menu entries and toolbar icons inside the QGIS GUI."""
-        icon_path = ':/plugins/geo_itv/icon.png'
+        icon_path = os.path.join(self.plugin_dir, 'icon.png')
         self.add_action(
             icon_path,
             text=self.tr(u'GeoITV'),
@@ -414,15 +424,15 @@ class GeoITV:
         self.dlg.cmbConnexionBDD.addItems(connexions.keys())
 
         # Set geometry types for layer selection comboBoxes
-        self.dlg.mapLayerComboBox_regard.setFilters(QgsMapLayerProxyModel.PointLayer)
-        self.dlg.mapLayerComboBox_collecteur.setFilters(QgsMapLayerProxyModel.LineLayer)
+        self.dlg.mapLayerComboBox_regard.setFilters(LAYER_FILTER_POINT)
+        self.dlg.mapLayerComboBox_collecteur.setFilters(LAYER_FILTER_LINE)
         self.dlg.mapLayerComboBox_collecteur.setCurrentIndex(0)
         self.dlg.refresh_mode_ui()
         
         # show the dialog
         self.dlg.show()
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = exec_dialog(self.dlg)
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and

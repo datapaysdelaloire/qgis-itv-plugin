@@ -36,8 +36,8 @@ $version = $versionLine.Matches[0].Groups[1].Value.Trim()
 $zipPath = Join-Path $sourceDir "GeoITV-$version.zip"
 
 $excludeDirs = @('.git', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.cache', 'sce')
-$excludeFiles = @('deploy.ps1', 'deploy.config.ps1', 'deploy.config.example.ps1')
-$excludePatterns = @('*.zip', '*.pyc', '*.pyo', 'bandit*.json', '_icon_*')
+$excludeFiles = @('deploy.ps1', 'deploy.config.ps1', 'deploy.config.example.ps1', 'pb_tool.cfg', 'pylintrc')
+$excludePatterns = @('*.zip', '*.pyc', '*.pyo', '*.bak', 'bandit*.json', '_icon_*')
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -45,6 +45,8 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 function Get-PluginFiles {
     param([string]$Directory)
     foreach ($item in Get-ChildItem -LiteralPath $Directory -Force) {
+        # Fichiers et dossiers cachés (.git, .doctrees, .buildinfo, .gitignore...) exclus de l'archive
+        if ($item.Name.StartsWith('.')) { continue }
         if ($item.PSIsContainer) {
             if ($excludeDirs -notcontains $item.Name) {
                 Get-PluginFiles -Directory $item.FullName

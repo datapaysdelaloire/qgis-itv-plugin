@@ -4,9 +4,11 @@
 
 [general]
 name=GeoITV
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.16
+qgisMaximumVersion=4.99
+supportsQt6=True
 description=[FR]GeoITV géolocalise les défauts et branchements observés lors des inspections télévisées (ITV) des réseaux d'assainissement en France à partir des fichiers TXT conformes à la norme NF EN 13508-2+A1.[EN]GeoITV geolocates defects and lateral connections from French wastewater network CCTV inspections using TXT files compliant with the NF EN 13508-2+A1 standard.
-version=1.0.6-beta
+version=1.1.0
 author=NAOMIS
 email=nantes@naomis.fr
 
@@ -44,7 +46,8 @@ repository=https://github.com/naomis/qgis-itv-plugin
 # Recommended items:
 
 hasProcessingProvider=no
-changelog=1.0.6-beta - Fix defect positioning when regard identifiers are numeric; exclude BCA connections from the observed defects layer.
+changelog=1.1.0 - QGIS 4 (Qt6/PyQt6) support while keeping QGIS 3 compatibility (QGIS 3.16 to 4.x); fix MultiLineString pipe handling; plugin icon no longer relies on a compiled Qt5 resource file.
+	1.0.6-beta - Fix defect positioning when regard identifiers are numeric; exclude BCA connections from the observed defects layer.
 	1.0.6 - Fix plugin load failure on Python 3.9 (QGIS <= 3.34) caused by PEP 604 union type hints.
 	1.0.5 - Support TXT files with preamble lines and metadata values containing equals signs.
 	1.0.4 - Address Bandit security scan findings.
@@ -54,7 +57,7 @@ changelog=1.0.6-beta - Fix defect positioning when regard identifiers are numeri
 	1.0.0 - First stable release.
 
 # Tags are comma separated with spaces allowed
-tags="pays de la loire", assainissement, cctv, france, french, geolocation, geopal, géolocalisation, import, itv, naomis, nf-en-13508, postgis, sewer, shapely, txt, vector, wastewater
+tags="pays de la loire", assainissement, cctv, france, french, geolocation, geopal, géolocalisation, import, itv, naomis, nf-en-13508, postgis, qgis4, qt6, sewer, shapely, txt, vector, wastewater
 
 homepage=https://www.naomis.fr/
 category=Vector
@@ -70,7 +73,7 @@ deprecated=False
 # Check the documentation for more information.
 # plugin_dependencies=
 
-Category of the plugin: Raster, Vector, Database or Web
+# Category of the plugin: Raster, Vector, Database or Web
 # category=
 
 # If the plugin can run on QGIS Server.

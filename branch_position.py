@@ -4,7 +4,8 @@ from qgis.core import (
     QgsField,
     QgsGeometry,
 )
-from qgis.PyQt.QtCore import QVariant
+
+from .qgis_compat import FIELD_DOUBLE, FIELD_INT, FIELD_STRING
 
 
 class BranchGeometryCalculator:
@@ -127,17 +128,17 @@ class BranchGeometryCalculator:
         provider = result.dataProvider()
 
         provider.addAttributes([
-            QgsField("id", QVariant.Int),
-            QgsField("x", QVariant.Double),
-            QgsField("y", QVariant.Double),
-            QgsField("code", QVariant.String),
-            QgsField("libelle", QVariant.String),
-            QgsField("orientatio", QVariant.String),
-            QgsField("sens_inspe", QVariant.String),
-            QgsField("type_mat", QVariant.String),
-            QgsField("diametre", QVariant.String),
-            QgsField("id_reg_ent", QVariant.String),
-            QgsField("id_reg_sor", QVariant.String),
+            QgsField("id", FIELD_INT),
+            QgsField("x", FIELD_DOUBLE),
+            QgsField("y", FIELD_DOUBLE),
+            QgsField("code", FIELD_STRING),
+            QgsField("libelle", FIELD_STRING),
+            QgsField("orientatio", FIELD_STRING),
+            QgsField("sens_inspe", FIELD_STRING),
+            QgsField("type_mat", FIELD_STRING),
+            QgsField("diametre", FIELD_STRING),
+            QgsField("id_reg_ent", FIELD_STRING),
+            QgsField("id_reg_sor", FIELD_STRING),
         ])
 
         result.updateFields()

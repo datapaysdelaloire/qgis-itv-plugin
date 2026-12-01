@@ -5,10 +5,8 @@ from typing import Optional
 
 from shapely import Point, LineString
 
-from qgis.PyQt.QtCore import QVariant
 
 from qgis.core import (
-    Qgis,
     QgsMessageLog,
     QgsProject,
     QgsVectorLayer,
@@ -19,6 +17,8 @@ from qgis.core import (
     QgsSingleSymbolRenderer,
     QgsArrowSymbolLayer,
 )
+
+from .qgis_compat import FIELD_DOUBLE, FIELD_INT, FIELD_STRING, MSG_WARNING
 
 
 class BcaGeometryCalculator:
@@ -255,13 +255,13 @@ class BcaGeometryCalculator:
         provider = layer.dataProvider()
 
         provider.addAttributes([
-            QgsField("gid", QVariant.Int),
-            QgsField("inspection_gid", QVariant.Int),
-            QgsField("id_troncon", QVariant.Int),
-            QgsField("id_reg_ent", QVariant.Int),
-            QgsField("id_reg_sor", QVariant.Int),
-            QgsField("metrage", QVariant.Double),
-            QgsField("orientatio", QVariant.String),
+            QgsField("gid", FIELD_INT),
+            QgsField("inspection_gid", FIELD_INT),
+            QgsField("id_troncon", FIELD_INT),
+            QgsField("id_reg_ent", FIELD_INT),
+            QgsField("id_reg_sor", FIELD_INT),
+            QgsField("metrage", FIELD_DOUBLE),
+            QgsField("orientatio", FIELD_STRING),
         ])
 
         layer.updateFields()
@@ -492,7 +492,7 @@ class BcaGeometryCalculator:
                 # Un BCA défectueux ne doit pas empêcher
                 # les autres BCA d'être créés.
                 QgsMessageLog.logMessage(
-                    f"BCA ignoré : {error}", "GeoITV", Qgis.Warning
+                    f"BCA ignoré : {error}", "GeoITV", MSG_WARNING
                 )
 
         # ======================================================

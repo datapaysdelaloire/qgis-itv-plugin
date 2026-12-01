@@ -19,6 +19,8 @@ Le plugin propose deux modes d'exécution : FullPython, le mode standard sans ba
 
 ## Installation
 
+GeoITV est compatible avec QGIS 3.16 à QGIS 4.x (Qt5/PyQt5 et Qt6/PyQt6).
+
 ### Depuis QGIS
 
 Après publication, installez GeoITV depuis le gestionnaire d'extensions QGIS : `Extensions > Installer/Gérer les extensions`.

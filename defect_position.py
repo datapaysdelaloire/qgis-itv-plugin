@@ -2,6 +2,8 @@
 Module pour calculer les géométries des défauts ITV en fonction des regards/collecteurs et du métrage.
 Utilise PyQGIS et Shapely pour les calculs géométriques.
 """
+from __future__ import annotations
+
 
 from qgis.core import (
     QgsVectorLayer,
@@ -14,12 +16,12 @@ from qgis.core import (
     QgsCoordinateReferenceSystem,
     QgsProject,
 )
-from PyQt5.QtCore import QVariant
 from shapely.geometry import Point, LineString, MultiLineString
 from typing import Optional
 import math
 
 from .branch_position import BranchGeometryCalculator
+from .qgis_compat import FIELD_DOUBLE, FIELD_INT, FIELD_STRING, GEOM_LINE, GEOM_POINT
 
 class DefectGeometryCalculator:
     """
@@ -56,7 +58,7 @@ class DefectGeometryCalculator:
             if g is None or g.isEmpty():
                 continue
             try:
-                if QgsWkbTypes.geometryType(g.wkbType()) == QgsWkbTypes.PointGeometry:
+                if QgsWkbTypes.geometryType(g.wkbType()) == GEOM_POINT:
                     try:
                         pt = g.asPoint()
                         geometries[key] = QgsPointXY(pt)
@@ -183,11 +185,13 @@ class DefectGeometryCalculator:
             LineString | None: Ligne Shapely ou None si la conversion échoue.
         """
         try:
-            if QgsWkbTypes.geometryType(qgs_geom.wkbType()) == QgsWkbTypes.LineGeometry:
+            if QgsWkbTypes.geometryType(qgs_geom.wkbType()) != GEOM_LINE:
+                return None
+            if not qgs_geom.isMultipart():
                 line = qgs_geom.asPolyline()
                 if line:
                     return LineString([(pt.x(), pt.y()) for pt in line])
-            elif QgsWkbTypes.geometryType(qgs_geom.wkbType()) == QgsWkbTypes.MultiLineGeometry:
+            else:
                 multi_line = qgs_geom.asMultiPolyline()
                 if multi_line and len(multi_line) > 0:
                     return LineString([(pt.x(), pt.y()) for pt in multi_line[0]])
@@ -235,28 +239,28 @@ class DefectGeometryCalculator:
             crs = QgsCoordinateReferenceSystem("EPSG:4326")
 
         fields = QgsFields()
-        fields.append(QgsField("gid", QVariant.Int))
-        fields.append(QgsField("code_obs", QVariant.String))
-        fields.append(QgsField("libel_obs", QVariant.String))
-        fields.append(QgsField("metrage", QVariant.Double))
-        fields.append(QgsField("id_reg_ent", QVariant.Int))
-        fields.append(QgsField("id_reg_sor", QVariant.Int))
-        fields.append(QgsField("id_troncon", QVariant.Int))
-        fields.append(QgsField("x", QVariant.Double))
-        fields.append(QgsField("y", QVariant.Double))
-        fields.append(QgsField("n_passage", QVariant.Int))
-        fields.append(QgsField("sens_ecoul", QVariant.String))
-        fields.append(QgsField("type_obs", QVariant.String))
-        fields.append(QgsField("fam_obs", QVariant.String))
-        fields.append(QgsField("quan_charg", QVariant.String))
-        fields.append(QgsField("rmq_obs", QVariant.String))
-        fields.append(QgsField("orientatio", QVariant.String))
-        fields.append(QgsField("precipitat", QVariant.String))
-        fields.append(QgsField("photo", QVariant.String))
-        fields.append(QgsField("video", QVariant.String))
-        fields.append(QgsField("video_tps", QVariant.String))
-        fields.append(QgsField("date_obs", QVariant.String))
-        fields.append(QgsField("code_insee", QVariant.String))
+        fields.append(QgsField("gid", FIELD_INT))
+        fields.append(QgsField("code_obs", FIELD_STRING))
+        fields.append(QgsField("libel_obs", FIELD_STRING))
+        fields.append(QgsField("metrage", FIELD_DOUBLE))
+        fields.append(QgsField("id_reg_ent", FIELD_INT))
+        fields.append(QgsField("id_reg_sor", FIELD_INT))
+        fields.append(QgsField("id_troncon", FIELD_INT))
+        fields.append(QgsField("x", FIELD_DOUBLE))
+        fields.append(QgsField("y", FIELD_DOUBLE))
+        fields.append(QgsField("n_passage", FIELD_INT))
+        fields.append(QgsField("sens_ecoul", FIELD_STRING))
+        fields.append(QgsField("type_obs", FIELD_STRING))
+        fields.append(QgsField("fam_obs", FIELD_STRING))
+        fields.append(QgsField("quan_charg", FIELD_STRING))
+        fields.append(QgsField("rmq_obs", FIELD_STRING))
+        fields.append(QgsField("orientatio", FIELD_STRING))
+        fields.append(QgsField("precipitat", FIELD_STRING))
+        fields.append(QgsField("photo", FIELD_STRING))
+        fields.append(QgsField("video", FIELD_STRING))
+        fields.append(QgsField("video_tps", FIELD_STRING))
+        fields.append(QgsField("date_obs", FIELD_STRING))
+        fields.append(QgsField("code_insee", FIELD_STRING))
 
         layer = QgsVectorLayer(f"Point?crs={crs.authid()}", layer_name, "memory")
         provider = layer.dataProvider()
@@ -340,28 +344,28 @@ class DefectGeometryCalculator:
         mem = QgsVectorLayer(f"Point?crs={crs.authid()}", layer_name, "memory")
         prov = mem.dataProvider()
         fields = QgsFields()
-        fields.append(QgsField("gid", QVariant.Int))
-        fields.append(QgsField("code_obs", QVariant.String))
-        fields.append(QgsField("libel_obs", QVariant.String))
-        fields.append(QgsField("metrage", QVariant.Double))
-        fields.append(QgsField("id_reg_ent", QVariant.String))
-        fields.append(QgsField("id_reg_sor", QVariant.String))
-        fields.append(QgsField("id_troncon", QVariant.String))
-        fields.append(QgsField("x", QVariant.Double))
-        fields.append(QgsField("y", QVariant.Double))
-        fields.append(QgsField("n_passage", QVariant.Int))
-        fields.append(QgsField("sens_ecoul", QVariant.String))
-        fields.append(QgsField("type_obs", QVariant.String))
-        fields.append(QgsField("fam_obs", QVariant.String))
-        fields.append(QgsField("quan_charg", QVariant.String))
-        fields.append(QgsField("rmq_obs", QVariant.String))
-        fields.append(QgsField("orientatio", QVariant.String))
-        fields.append(QgsField("precipitat", QVariant.String))
-        fields.append(QgsField("photo", QVariant.String))
-        fields.append(QgsField("video", QVariant.String))
-        fields.append(QgsField("video_tps", QVariant.String))
-        fields.append(QgsField("date_obs", QVariant.String))
-        fields.append(QgsField("code_insee", QVariant.String))
+        fields.append(QgsField("gid", FIELD_INT))
+        fields.append(QgsField("code_obs", FIELD_STRING))
+        fields.append(QgsField("libel_obs", FIELD_STRING))
+        fields.append(QgsField("metrage", FIELD_DOUBLE))
+        fields.append(QgsField("id_reg_ent", FIELD_STRING))
+        fields.append(QgsField("id_reg_sor", FIELD_STRING))
+        fields.append(QgsField("id_troncon", FIELD_STRING))
+        fields.append(QgsField("x", FIELD_DOUBLE))
+        fields.append(QgsField("y", FIELD_DOUBLE))
+        fields.append(QgsField("n_passage", FIELD_INT))
+        fields.append(QgsField("sens_ecoul", FIELD_STRING))
+        fields.append(QgsField("type_obs", FIELD_STRING))
+        fields.append(QgsField("fam_obs", FIELD_STRING))
+        fields.append(QgsField("quan_charg", FIELD_STRING))
+        fields.append(QgsField("rmq_obs", FIELD_STRING))
+        fields.append(QgsField("orientatio", FIELD_STRING))
+        fields.append(QgsField("precipitat", FIELD_STRING))
+        fields.append(QgsField("photo", FIELD_STRING))
+        fields.append(QgsField("video", FIELD_STRING))
+        fields.append(QgsField("video_tps", FIELD_STRING))
+        fields.append(QgsField("date_obs", FIELD_STRING))
+        fields.append(QgsField("code_insee", FIELD_STRING))
         prov.addAttributes(fields.toList())
         mem.updateFields()
 

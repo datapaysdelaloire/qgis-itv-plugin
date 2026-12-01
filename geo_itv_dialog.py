@@ -10,7 +10,6 @@ import re
 import traceback
 
 from qgis.core import (
-    Qgis,
     QgsMessageLog,
     QgsSettings,
     QgsProject,
@@ -19,7 +18,6 @@ from qgis.core import (
     QgsFillSymbol,
     QgsField,
     QgsDistanceArea,
-    QgsWkbTypes,
 )
 
 from .utils.file_parser import FileParser
@@ -29,10 +27,29 @@ from .defect_position import DefectGeometryCalculator
 from .branch_position import BranchGeometryCalculator
 from .inspection_data import InspectionGeometryCalculator
 from .branch_lines import BcaGeometryCalculator
+from .qgis_compat import (
+    FIELD_DOUBLE,
+    FIELD_INT,
+    FIELD_STRING,
+    GEOM_LINE,
+    MSG_INFO,
+    WRITER_CREATE_OR_OVERWRITE_LAYER,
+    WRITER_NO_ERROR,
+    write_vector_layer,
+)
 
 
-import psycopg2
-from psycopg2 import sql
+try:  # psycopg2 n'est requis que pour le mode DB legacy
+    import psycopg2
+    from psycopg2 import sql
+except ImportError:
+    psycopg2 = None
+    sql = None
+
+PSYCOPG2_MISSING_MESSAGE = (
+    "Le module Python psycopg2 est introuvable. Il est requis pour le mode DB legacy "
+    "(PostgreSQL/PostGIS). Installez-le dans l'environnement Python de QGIS ou utilisez le mode FullPython."
+)
 
 # This loads your .ui file so that PyQt can populate your plugin with the elements from Qt Designer
 import os
@@ -58,7 +75,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
     def _log_optional_failure(context, exception):
         """Trace une erreur non bloquante dans le journal QGIS."""
         QgsMessageLog.logMessage(
-            f"{context} : {exception}", "GeoITV", Qgis.Info
+            f"{context} : {exception}", "GeoITV", MSG_INFO
         )
 
     def showEvent(self, event):
@@ -197,19 +214,20 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                     elif message_start.startswith("traitement terminé avec succès"):
                         display_level = "success"
                 cursor = self.textEdit_log.textCursor()
-                cursor.movePosition(QtGui.QTextCursor.End)
+                cursor.movePosition(QtGui.QTextCursor.MoveOperation.End)
                 char_format = QtGui.QTextCharFormat()
                 color = styles.get(display_level)
                 if color:
                     char_format.setForeground(QtGui.QColor(color))
-                    char_format.setFontWeight(QtGui.QFont.DemiBold)
+                    weight = QtGui.QFont.Weight.DemiBold
+                    char_format.setFontWeight(getattr(weight, "value", weight))
                 cursor.insertText(message_text, char_format)
                 cursor.insertBlock()
                 self.textEdit_log.setTextCursor(cursor)
                 self.textEdit_log.ensureCursorVisible()
             except Exception as error:
                 QgsMessageLog.logMessage(
-                    f"Écriture du journal GeoITV : {error}", "GeoITV", Qgis.Info
+                    f"Écriture du journal GeoITV : {error}", "GeoITV", MSG_INFO
                 )
 
     def log_exception(self, context, exception):
@@ -330,12 +348,12 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                 widget = getattr(self, widget_name)
                 if compact:
                     policy = widget.sizePolicy()
-                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Fixed)
+                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Policy.Fixed)
                     widget.setSizePolicy(policy)
                     widget.setMaximumHeight(24)
                 else:
                     policy = widget.sizePolicy()
-                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Preferred)
+                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Policy.Preferred)
                     widget.setSizePolicy(policy)
                     widget.setMaximumHeight(16777215)
 
@@ -346,10 +364,10 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                 widget = getattr(self, widget_name)
                 policy = widget.sizePolicy()
                 if compact:
-                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Fixed)
+                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Policy.Fixed)
                     widget.setMaximumHeight(30)
                 else:
-                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Preferred)
+                    policy.setVerticalPolicy(QtWidgets.QSizePolicy.Policy.Preferred)
                     widget.setMaximumHeight(16777215)
                 widget.setSizePolicy(policy)
 
@@ -445,7 +463,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                 layer for layer in QgsProject.instance().mapLayers().values()
                 if isinstance(layer, QgsVectorLayer)
                 and layer.isValid()
-                and layer.geometryType() == QgsWkbTypes.LineGeometry
+                and layer.geometryType() == GEOM_LINE
                 and not layer.name().startswith("itv_details_bcht_lines")
                 and layer.name() != "Orientation_branchement"
             ]
@@ -519,7 +537,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         if hasattr(self, 'textEdit_log') and self.textEdit_log is not None:
             try:
                 log_font = QtGui.QFont("Consolas", 9)
-                log_font.setStyleHint(QtGui.QFont.Monospace)
+                log_font.setStyleHint(QtGui.QFont.StyleHint.Monospace)
                 log_font.setFixedPitch(True)
                 self.textEdit_log.setFont(log_font)
                 self.textEdit_log.setMinimumWidth(340)
@@ -772,16 +790,16 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
             return
 
         expected_fields = [
-            ("nature_res", QtCore.QVariant.String),
-            ("type_eau", QtCore.QVariant.String),
-            ("date_deb", QtCore.QVariant.String),
-            ("date_fin", QtCore.QVariant.String),
-            ("entreprise", QtCore.QVariant.String),
-            ("longueur", QtCore.QVariant.Double),
-            ("nom_plan", QtCore.QVariant.String),
-            ("nom_rapport", QtCore.QVariant.String),
-            ("nom_txt", QtCore.QVariant.String),
-            ("remarques", QtCore.QVariant.String),
+            ("nature_res", FIELD_STRING),
+            ("type_eau", FIELD_STRING),
+            ("date_deb", FIELD_STRING),
+            ("date_fin", FIELD_STRING),
+            ("entreprise", FIELD_STRING),
+            ("longueur", FIELD_DOUBLE),
+            ("nom_plan", FIELD_STRING),
+            ("nom_rapport", FIELD_STRING),
+            ("nom_txt", FIELD_STRING),
+            ("remarques", FIELD_STRING),
         ]
 
         provider = layer.dataProvider()
@@ -972,7 +990,6 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         Crée des tables mémoire `itv_ids_reg` et `itv_ids_coll` en mode full Python,
         avec une structure proche des vues SQL `v_itv_physiq_reg/coll`.
         """
-        from qgis.PyQt.QtCore import QVariant
         from qgis.core import QgsField, QgsFeature
 
         details = getattr(self, "details", None) or []
@@ -1290,13 +1307,13 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         layer_ids_reg = QgsVectorLayer("None", "itv_ids_reg", "memory")
         provider_reg = layer_ids_reg.dataProvider()
         provider_reg.addAttributes([
-            QgsField("gid", QVariant.Int),
-            QgsField("id_itv", QVariant.String),
-            QgsField("id_sig", QVariant.String),
-            QgsField("profondeur", QVariant.String),
-            QgsField("dimension", QVariant.String),
-            QgsField("forme", QVariant.String),
-            QgsField("nom_voie", QVariant.String),
+            QgsField("gid", FIELD_INT),
+            QgsField("id_itv", FIELD_STRING),
+            QgsField("id_sig", FIELD_STRING),
+            QgsField("profondeur", FIELD_STRING),
+            QgsField("dimension", FIELD_STRING),
+            QgsField("forme", FIELD_STRING),
+            QgsField("nom_voie", FIELD_STRING),
         ])
         layer_ids_reg.updateFields()
 
@@ -1321,18 +1338,18 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         layer_ids_coll = QgsVectorLayer("None", "itv_ids_coll", "memory")
         provider_coll = layer_ids_coll.dataProvider()
         provider_coll.addAttributes([
-            QgsField("gid", QVariant.Int),
-            QgsField("id_itv", QVariant.String),
-            QgsField("id_sig", QVariant.String),
-            QgsField("type_res", QVariant.String),
-            QgsField("type_mat", QVariant.String),
-            QgsField("diam_nom", QVariant.Double),
-            QgsField("hauteur", QVariant.Double),
-            QgsField("largeur", QVariant.String),
-            QgsField("forme", QVariant.String),
-            QgsField("nom_voie", QVariant.String),
-            QgsField("longueur_troncon_itv", QVariant.Double),
-            QgsField("longueur_troncon_sig", QVariant.Double),
+            QgsField("gid", FIELD_INT),
+            QgsField("id_itv", FIELD_STRING),
+            QgsField("id_sig", FIELD_STRING),
+            QgsField("type_res", FIELD_STRING),
+            QgsField("type_mat", FIELD_STRING),
+            QgsField("diam_nom", FIELD_DOUBLE),
+            QgsField("hauteur", FIELD_DOUBLE),
+            QgsField("largeur", FIELD_STRING),
+            QgsField("forme", FIELD_STRING),
+            QgsField("nom_voie", FIELD_STRING),
+            QgsField("longueur_troncon_itv", FIELD_DOUBLE),
+            QgsField("longueur_troncon_sig", FIELD_DOUBLE),
         ])
         layer_ids_coll.updateFields()
 
@@ -1383,6 +1400,10 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         connexion = self.cmbConnexionBDD.currentText()
         if not connexion:
             QtWidgets.QMessageBox.warning(self, "Erreur", "Aucune connexion sélectionnée.")
+            return
+
+        if psycopg2 is None:
+            QtWidgets.QMessageBox.critical(self, "Erreur", PSYCOPG2_MISSING_MESSAGE)
             return
 
         connection_params = self.get_connection_params(connexion)
@@ -1570,7 +1591,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         options = QgsVectorFileWriter.SaveVectorOptions()
         options.driverName = "PostgreSQL"
         options.layerName = formatted_table_name
-        options.actionOnExistingFile = QgsVectorFileWriter.CreateOrOverwriteLayer
+        options.actionOnExistingFile = WRITER_CREATE_OR_OVERWRITE_LAYER
         schema = self.db_schema()
         options.layerOptions = [
             "GEOMETRY_NAME=geom",
@@ -1580,13 +1601,13 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         ]
 
         try:
-            error, error_string = QgsVectorFileWriter.writeAsVectorFormatV2(
+            error, error_string = write_vector_layer(
                 layer,
                 uri,
                 QgsProject.instance().transformContext(),
                 options
             )
-            if error == QgsVectorFileWriter.NoError:
+            if error == WRITER_NO_ERROR:
                 self.log_info(f"Couche 'regard' importée dans {schema}.{formatted_table_name}")
             else:
                 QtWidgets.QMessageBox.critical(self, "Erreur", f"Erreur lors de l'import : {error_string}")
@@ -1641,7 +1662,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         options = QgsVectorFileWriter.SaveVectorOptions()
         options.driverName = "PostgreSQL"
         options.layerName = formatted_table_name
-        options.actionOnExistingFile = QgsVectorFileWriter.CreateOrOverwriteLayer
+        options.actionOnExistingFile = WRITER_CREATE_OR_OVERWRITE_LAYER
         schema = self.db_schema()
         options.layerOptions = [
             "GEOMETRY_NAME=geom",
@@ -1651,13 +1672,13 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         ]
 
         try:
-            error, error_string = QgsVectorFileWriter.writeAsVectorFormatV2(
+            error, error_string = write_vector_layer(
                 layer,
                 uri,
                 QgsProject.instance().transformContext(),
                 options
             )
-            if error == QgsVectorFileWriter.NoError:
+            if error == WRITER_NO_ERROR:
                 self.log_info(f"Couche 'collecteur'importée dans {schema}.{formatted_table_name}")
             else:
                 QtWidgets.QMessageBox.critical(self, "Erreur", f"Erreur lors de l'import : {error_string}")
@@ -2774,7 +2795,6 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
         """
         from math import atan2, cos, sin, pi
         from shapely.geometry import Point, LineString
-        from qgis.PyQt.QtCore import QVariant
         from qgis.core import (
             QgsFeature,
             QgsGeometry,
@@ -3030,15 +3050,15 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
 
             provider = arrow_layer.dataProvider()
             provider.addAttributes([
-                QgsField("id", QVariant.Int),
-                QgsField("code", QVariant.String),
-                QgsField("libelle", QVariant.String),
-                QgsField("orientatio", QVariant.String),
-                QgsField("sens_inspe", QVariant.String),
-                QgsField("type_mat", QVariant.String),
-                QgsField("diametre", QVariant.String),
-                QgsField("id_reg_ent", QVariant.String),
-                QgsField("id_reg_sor", QVariant.String),
+                QgsField("id", FIELD_INT),
+                QgsField("code", FIELD_STRING),
+                QgsField("libelle", FIELD_STRING),
+                QgsField("orientatio", FIELD_STRING),
+                QgsField("sens_inspe", FIELD_STRING),
+                QgsField("type_mat", FIELD_STRING),
+                QgsField("diametre", FIELD_STRING),
+                QgsField("id_reg_ent", FIELD_STRING),
+                QgsField("id_reg_sor", FIELD_STRING),
             ])
             arrow_layer.updateFields()
 
@@ -3232,6 +3252,9 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
             connexion = self.cmbConnexionBDD.currentText()
             if not connexion:
                 QtWidgets.QMessageBox.warning(self, "Erreur", "Aucune connexion sélectionnée.")
+                return
+            if psycopg2 is None:
+                QtWidgets.QMessageBox.critical(self, "Erreur", PSYCOPG2_MISSING_MESSAGE)
                 return
 
             connection_params = self.get_connection_params(connexion)
