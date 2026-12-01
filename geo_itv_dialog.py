@@ -200,12 +200,21 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                     normalized_level = "error"
                 if not self._should_log(normalized_level):
                     return
-                styles = {
-                    "error": "#b00020",
-                    "warning": "#9c5700",
-                    "success": "#1b5e20",
-                    "startup": "#005a9c",
-                }
+                base_color = self.textEdit_log.palette().color(QtGui.QPalette.ColorRole.Base)
+                if base_color.lightness() < 128:  # thème sombre
+                    styles = {
+                        "error": "#ff6b6b",
+                        "warning": "#ffb74d",
+                        "success": "#81c784",
+                        "startup": "#64b5f6",
+                    }
+                else:
+                    styles = {
+                        "error": "#b00020",
+                        "warning": "#9c5700",
+                        "success": "#1b5e20",
+                        "startup": "#005a9c",
+                    }
                 display_level = normalized_level
                 message_start = message_text.lstrip().lower()
                 if normalized_level == "info":

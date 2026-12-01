@@ -37,7 +37,7 @@ $zipPath = Join-Path $sourceDir "GeoITV-$version.zip"
 
 $excludeDirs = @('.git', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.cache', 'sce')
 $excludeFiles = @('deploy.ps1', 'deploy.config.ps1', 'deploy.config.example.ps1', 'pb_tool.cfg', 'pylintrc')
-$excludePatterns = @('*.zip', '*.pyc', '*.pyo', '*.bak', 'bandit*.json', '_icon_*')
+$excludePatterns = @('deploy.config*.ps1', '*.zip', '*.pyc', '*.pyo', '*.bak', 'bandit*.json', '_icon_*')
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem

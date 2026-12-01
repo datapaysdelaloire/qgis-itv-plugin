@@ -203,7 +203,8 @@ cython_debug/
 .cursorindexingignore
 
 # Local QGIS deployment settings
-deploy.config.ps1
+deploy.config*.ps1
+!deploy.config.example.ps1
 
 # Local release archives and security reports
 GeoITV-*.zip

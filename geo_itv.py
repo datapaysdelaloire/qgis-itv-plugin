@@ -216,6 +216,7 @@ class GeoITV:
             "<b>Licence :</b> MIT License<br><br>"
             "<span style='font-size:9pt;'>Projet développé dans le cadre du programme <b>GEOPAL</b> (<a href='https://www.geopal.org/'>en savoir plus</a>) financé par la Région des Pays de la Loire.</span>"
         )
+        text_after_logo = text_after_logo.replace("<a href=", "<a style='color:#0b57d0;' href=")
         label_text_after = QLabel(text_after_logo)
         label_text_after.setOpenExternalLinks(True)
         label_text_after.setWordWrap(True)
@@ -253,11 +254,15 @@ class GeoITV:
         layout.addLayout(btns_layout)
 
         dlg.setLayout(layout)
-        # Appliquer un style local compact pour la boîte "À propos"
+        # Fond blanc imposé (logos) : les couleurs de texte, liens et bouton sont
+        # fixées explicitement pour rester lisibles avec un thème sombre (Qt6).
         dlg.setStyleSheet(
-            "QDialog { background-color: white; }"
-            "QLabel { font-size: 9pt; }"
-            "QDialogButtonBox QPushButton { font-size: 9pt; min-height: 24px; }"
+            "QDialog { background-color: white; color: #1f1f1f; }"
+            "QLabel { font-size: 9pt; color: #1f1f1f; background: transparent; }"
+            "QDialogButtonBox QPushButton { font-size: 9pt; min-height: 24px;"
+            " color: #1f1f1f; background-color: #f3f3f3; border: 1px solid #b8b8b8;"
+            " border-radius: 3px; padding: 2px 16px; }"
+            "QDialogButtonBox QPushButton:hover { background-color: #e6e6e6; }"
         )
         exec_dialog(dlg)
 
