@@ -21,7 +21,7 @@ from qgis.core import (
 )
 
 from .utils.file_parser import FileParser
-from .utils.code_obs_labels import code_obs_label
+from .utils.code_labels import FIELD_SENS_ECOUL, code_field_label, code_obs_label
 from .utils.insert_tables import insert_b01_table, insert_b02_table, insert_b03_table, insert_b04_table, insert_c_table
 from .geo_itv_data import IDS
 from .defect_position import DefectGeometryCalculator
@@ -3069,6 +3069,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                 QgsField("diametre", FIELD_STRING),
                 QgsField("id_reg_ent", FIELD_STRING),
                 QgsField("id_reg_sor", FIELD_STRING),
+                QgsField("libel_sens", FIELD_STRING),
             ])
             arrow_layer.updateFields()
 
@@ -3176,6 +3177,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                         None,
                         None if id_reg_ent is None else str(id_reg_ent),
                         None if id_reg_sor is None else str(id_reg_sor),
+                        code_field_label(FIELD_SENS_ECOUL, sens_ecoul),
                     ])
                     features.append(f)
                     nb_created += 1

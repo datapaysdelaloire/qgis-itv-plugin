@@ -1,176 +1,742 @@
-code;libelle;commentaire
-# Dictionnaire des codes d'observation ITV (NF EN 13508-2+A1) utilisé pour renseigner libel_obs.;;
-# Une ligne par élément de code :;;
-#   XXX      = code principal (ex. BCA = Branchement);;
-#   XXX-A    = caractérisation 1 (ex. BCA-A = culotte);;
-#   XXX-*-A  = caractérisation 2, quelle que soit la caractérisation 1 (ex. BCA-*-A = ouvert);;
-#   XXX-A-B  = libellé complet imposé pour ce code exact (prioritaire sur la composition);;
-# Caractérisation 1 « Z » = autre par défaut. Caractérisation inconnue : le code exact est ajouté entre parenthèses.;;
-# Ligne au libellé vide = élément rencontré dans des fichiers réels mais non encore renseigné (à compléter).;;
-# Libellé produit : "<code principal> : <caractérisation 1>, <caractérisation 2>".;;
-# Un code principal absent du dictionnaire laisse libel_obs vide (l'étiquette affiche alors le code brut).;;
-# Les lignes commençant par # sont ignorées. Fichier modifiable (UTF-8, séparateur ;).;;
-BAA;Déformation;
-BAA-A;verticale;
-BAA-B;horizontale;
-BAB;Fissure;
-BAB-A;fissure superficielle;
-BAB-B;fissure;
-BAB-C;fissure ouverte;
-BAB-*-A;longitudinale;
-BAB-*-B;circonférentielle;
-BAB-*-C;complexe;
-BAB-*-D;hélicoïdale;
-BAC;Rupture / effondrement;
-BAC-A;cassure;
-BAC-B;trou;
-BAC-C;effondrement;
-BAD;Défaut de maçonnerie;
-BAD-A;briques déplacées;
-BAD-B;briques manquantes;
-BAD-C;radier affaissé;
-BAD-D;effondrement de la maçonnerie;
-BAE;Mortier manquant;
-BAF;Dégradation de surface;
-BAF-A;rugosité accrue;
-BAF-B;écaillage;
-BAF-C;granulats visibles;
-BAF-D;granulats saillants;
-BAF-E;granulats manquants;
-BAF-F;armatures visibles;
-BAF-G;armatures saillantes;
-BAF-H;armatures corrodées;
-BAF-I;paroi manquante;
-BAF-J;produits de corrosion visibles;
-BAF-Z;autre;
-BAF-*-A;origine mécanique;
-BAF-*-B;origine chimique;
-BAF-*-C;origine chimique en partie haute;
-BAF-*-D;origine chimique en partie basse;
-BAF-*-Z;origine inconnue;
-BAG;Branchement pénétrant;
-BAH;Branchement défectueux;
-BAI;Joint d'étanchéité apparent;
-BAI-A;bague d'étanchéité;
-BAI-Z;autre;
-BAJ;Déplacement d'assemblage;
-BAJ-A;longitudinal;
-BAJ-B;radial;
-BAJ-C;angulaire;
-BAK;Défaut du revêtement intérieur;
-BAL;Réparation défectueuse;
-BAM;Défaut de soudure;
-BAM-A;longitudinale;
-BAM-B;circonférentielle;
-BAM-C;hélicoïdale;
-BAN;Canalisation poreuse;
-BAO;Sol visible par le défaut;
-BAP;Vide visible par le défaut;
-BBA;Racines;
-BBA-A;racine pivot;
-BBA-B;radicelles;
-BBA-C;masse complexe de racines;
-BBB;Dépôts adhérents;
-BBB-A;concrétions;
-BBB-B;graisse;
-BBB-C;encrassement;
-BBB-Z;autre;
-BBC;Dépôts;
-BBC-A;fins;
-BBC-B;gravier;
-BBC-C;durs / compactés;
-BBC-Z;autre;
-BBD;Entrée de terre;
-BBD-A;sable;
-BBD-B;tourbe;
-BBD-C;matériaux fins;
-BBD-D;gravier;
-BBD-Z;autre;
-BBE;Autres obstacles;
-BBE-A;briques ou éléments de maçonnerie dans le radier;
-BBE-B;morceau de canalisation cassée dans le radier;
-BBE-C;autre objet dans le radier;
-BBE-D;obstacle traversant la canalisation;
-BBE-E;obstacle coincé dans un assemblage;
-BBE-F;obstacle pénétrant par un branchement;
-BBE-G;réseau tiers dans la canalisation;
-BBE-Z;autre;
-BBF;Infiltration;
-BBF-A;suintement;
-BBF-B;goutte à goutte;
-BBF-C;écoulement;
-BBF-D;jaillissement;
-BBG;Exfiltration;
-BBH;Vermine;
-BBH-A;rat;
-BBH-B;cafard;
-BBH-Z;autre;
-BCA;Branchement;
-BCA-A;culotte;Correspondance reprise du style itv_details_bcht.qml
-BCA-B;selle carottée;Correspondance reprise du style itv_details_bcht.qml
-BCA-C;selle burinée;Correspondance reprise du style itv_details_bcht.qml
-BCA-D;piquage direct carotté;À vérifier : le style regroupe D et E sous « Piquage direct ou direct / Carotté »
-BCA-E;piquage direct buriné;À vérifier : le style regroupe D et E sous « Piquage direct ou direct / Carotté »
-BCA-F;raccord autre que culotte;Correspondance reprise du style itv_details_bcht.qml
-BCA-G;type de raccord inconnu;Correspondance reprise du style itv_details_bcht.qml
-BCA-Z;autre;Correspondance reprise du style itv_details_bcht.qml
-BCA-*-A;ouvert;
-BCA-*-B;obturé;
-BCB;Réparation ponctuelle;
-BCC;Courbure de la canalisation;
-BCC-A;vers la gauche;
-BCC-B;vers la droite;
-BCC-*-A;vers le haut;
-BCC-*-B;vers le bas;
-BCD;Nœud de départ;
-BCE;Nœud d'arrivée;
-BDA;Photographie générale;
-BDB;Remarque générale;
-BDC;Abandon de l'inspection;
-BDC-A;obstacle;
-BDC-B;niveau d'eau trop élevé;
-BDC-C;défaillance du matériel;
-BDC-Z;autre;
-BDD;Niveau d'eau;
-BDE;Écoulement provenant d'un branchement;
-BDF;Atmosphère dans la canalisation;
-BDG;Perte de vision;
-# --- À compléter : caractérisations rencontrées dans des fichiers réels, libellé à renseigner d'après la norme ---;;
-BDD-A;;À compléter
-BDD-C;;À compléter
-BDD-E;;À compléter
-BCD-A;;À compléter
-BCD-B;;À compléter
-BCE-A;;À compléter
-BCE-B;;À compléter
-BAI-B;;À compléter
-BAI-C;;À compléter
-BAI-D;;À compléter
-BAI-*-A;;À compléter
-BAI-*-C;;À compléter
-BAI-*-D;;À compléter
-BAH-B;;À compléter
-BAH-C;;À compléter
-BAH-D;;À compléter
-BCB-A;;À compléter
-BCB-B;;À compléter
-BCB-E;;À compléter
-BCB-F;;À compléter
-BAF-K;;À compléter
-BAF-*-E;;À compléter
-BAB-*-E;;À compléter
-BAK-E;;À compléter
-BAL-B;;À compléter
-BAL-G;;À compléter
-BDC-*-A;;À compléter
-BDC-*-B;;À compléter
-BDC-*-C;;À compléter
-BDC-*-D;;À compléter
-BDC-*-Z;;À compléter
-BDE-A;;À compléter
-BDE-*-C;;À compléter
-BDG-C;;À compléter
-AEC;;À compléter (code de regard ?)
-AEC-A;;À compléter
-AED-AK;;À compléter
-AED-AX;;À compléter
+code;libelle;unite;commentaire
+# Dictionnaire des codes d'observation ITV (bloc #C, NF EN 13508-2+A1) utilisé pour renseigner libel_obs.
+# Source : textes de la norme (extras/normsC.json). Champs d'en-tête : voir code_field_libelles.csv. Fichier modifiable (UTF-8, séparateur ;).
+# Une ligne par élément de code :
+#   XXX       = code principal (ex. BAB = Fissure)
+#   XXX-A     = caractérisation 1 (ex. BAB-C = fissure ouverte)
+#   XXX-*-A   = caractérisation 2, quelle que soit la caractérisation 1 (ex. BAB-*-A = longitudinale)
+#   XXX-Q1    = quantification 1 : libellé + unité (colonne unite) ; XXX-Q2 = quantification 2
+#   XXX-A-Q1  = quantification 1 propre à la caractérisation 1 A (prioritaire sur XXX-Q1)
+#   XXX-A-B   = libellé complet imposé pour ce code exact (prioritaire sur la composition)
+#   XXX-X.    = toute caractérisation commençant par X (codes locaux définis par l'autorité responsable)
+# Libellé produit : "<code principal> : <caractérisation 1>, <caractérisation 2> — <quantification 1> : <valeur> <unité> ; <quantification 2> : ..."
+# La partie quantification n'apparaît que si une valeur est renseignée dans l'observation.
+# Caractérisation 1 « Z » = autre par défaut. Caractérisation inconnue : le code exact est ajouté entre parenthèses.
+# Code principal absent du dictionnaire : libel_obs reste vide (l'étiquette affiche alors le code brut).
+# Les lignes commençant par # sont ignorées.
+#
+# === Tronçon — informations relevées en cours d'inspection (AE*) ===
+AEA;Référence de vidéo;;
+AEA-Q1;numéro de référence du volume, du film, de la bande ou du CD;;
+AEB;Référence de photographie;;
+AEB-Q1;numéro de référence du film ou du CD;;
+AEC;Section transversale;;
+AEC-A;circulaire;;
+AEC-B;rectangulaire;;
+AEC-C;ovoïde;;
+AEC-D;en U — radier demi-circulaire, dessus plat et pieds droits parallèles;;
+AEC-E;en arc — voûte demi-circulaire, radier plat et pieds droits parallèles;;
+AEC-F;ovale — radier et voûte demi-circulaires (de même diamètre) et pieds droits parallèles;;
+AEC-X.;section locale définie par l'autorité responsable;;toute valeur commençant par X (codes locaux)
+AEC-Z;autre;;
+AEC-Q1;hauteur de la section;mm;
+AEC-Q2;largeur de la section;mm;
+AED;Matériau;;
+AED-AA;amiante-ciment;;
+AED-AB;bitume;;
+AED-AC;fibres projetées;;
+AED-AD;briquetage;;
+AED-AE;grès;;
+AED-AF;mortier de ciment;;
+AED-AG;béton;;
+AED-AH;béton armé;;
+AED-AI;béton projeté;;
+AED-AJ;segments de béton;;
+AED-AK;fibres-ciment;;
+AED-AL;plastiques renforcés de fibres;;
+AED-AM;fonte;;
+AED-AN;fonte grise;;
+AED-AO;fonte ductile;;
+AED-AP;acier;;
+AED-AQ;type non identifié de fer ou d'acier;;
+AED-AR;maçonnerie (appareillée);;
+AED-AS;maçonnerie (non appareillée);;
+AED-AT;époxy;;
+AED-AU;polyester;;
+AED-AV;polyéthylène;;
+AED-AW;polypropylène;;
+AED-AX;PVC-U;;
+AED-AY;type non identifié de plastique;;
+AED-AZ;matériau non identifié;;
+AED-Z;autre;;
+AEE;Revêtement;;
+AEE-A;revêtement intégré lors de la fabrication;;
+AEE-B;revêtement projeté;;
+AEE-C;revêtement polymérisé sur place;;
+AEE-D;revêtements segmentaires;;
+AEE-E;revêtement par tuyaux discontinus;;
+AEE-F;revêtement par tubage continu;;
+AEE-G;revêtement sans espace annulaire;;
+AEE-H;revêtement enroulé en spirale;;
+AEE-X;pas de revêtement;;
+AEE-Z;autre;;
+AEE-*-AA;amiante-ciment;;
+AEE-*-AB;bitume;;
+AEE-*-AC;fibres projetées;;
+AEE-*-AD;briquetage;;
+AEE-*-AE;grès;;
+AEE-*-AF;mortier de ciment;;
+AEE-*-AG;béton;;
+AEE-*-AH;béton armé;;
+AEE-*-AI;béton projeté;;
+AEE-*-AJ;segments de béton;;
+AEE-*-AK;fibres-ciment;;
+AEE-*-AL;plastiques renforcés de fibres;;
+AEE-*-AM;fonte;;
+AEE-*-AN;fonte grise;;
+AEE-*-AO;fonte ductile;;
+AEE-*-AP;acier;;
+AEE-*-AQ;type non identifié de fer ou d'acier;;
+AEE-*-AR;maçonnerie (appareillée);;
+AEE-*-AS;maçonnerie (non appareillée);;
+AEE-*-AT;époxy;;
+AEE-*-AU;polyester;;
+AEE-*-AV;polyéthylène;;
+AEE-*-AW;polypropylène;;
+AEE-*-AX;PVC-U;;
+AEE-*-AY;type non identifié de plastique;;
+AEE-*-AZ;matériau non identifié;;
+AEE-*-Z;autre;;
+AEF;Longueur unitaire de conduite;;
+AEF-Q1;longueur des tuyaux individuels qui constituent la canalisation;mm;
+AEF-Q2;longueur des tuyaux individuels qui constituent la canalisation;mm;
+AEG;Précipitations;;
+AEG-A;pas de précipitations;;
+AEG-B;pluie;;
+AEG-C;neige fondante ou glace;;
+#
+# === Tronçon — défauts structurels (BA*) ===
+BAA;Déformation;;
+BAA-A;verticale;;
+BAA-B;horizontale;;
+BAA-Q1;réduction de la dimension;%;
+BAB;Fissure;;
+BAB-A;micro-fissure;;
+BAB-B;fissure fermée;;
+BAB-C;fissure ouverte;;
+BAB-*-A;longitudinale;;
+BAB-*-B;circonférentielle;;
+BAB-*-C;complexe;;
+BAB-*-D;hélicoïdale;;
+BAB-*-E;radiale à partir d'un point (fissure en forme d'étoile);;
+BAB-Q1;largeur de la fissure;mm;
+BAC;Rupture/effondrement;;
+BAC-A;rupture;;
+BAC-B;effondrement partiel;;
+BAC-C;effondrement;;
+BAC-Q1;longueur du défaut observé;;norme : mm si <= 1000 mm, sinon m
+BAD;Briquetage ou éléments de maçonnerie défectueux;;
+BAD-A;déplacé;;
+BAD-B;pièces manquantes;;
+BAD-C;affaissement de radier;;
+BAD-D;effondrement;;
+BAD-*-A;autre couche visible de briquetage ou d'élément de maçonnerie;;
+BAD-*-B;rien de visible;;
+BAD-Q1;profondeur de l'affaissement;mm;
+BAE;Mortier manquant;;
+BAE-Q1;profondeur depuis la surface du briquetage ou de la maçonnerie jusqu'à la surface du mortier;mm;
+BAF;Dégradation de surface;;
+BAF-A;rugosité accrue;;
+BAF-B;écaillage;;
+BAF-C;granulats exposés;;
+BAF-D;granulats déchaussés;;
+BAF-E;granulats manquants;;
+BAF-F;armature visible;;
+BAF-G;armature dépassant de la surface;;
+BAF-H;armature corrodée;;
+BAF-I;paroi manquante;;
+BAF-J;produits corrosifs sur la surface;;
+BAF-K;poinçonnement (renflement interne);;
+BAF-Z;autres dégradations de surface;;
+BAF-*-A;mécanique;;
+BAF-*-B;chimique - générale;;
+BAF-*-C;chimique - endommagement de la partie supérieure de la conduite;;
+BAF-*-D;chimique - endommagement de la partie inférieure de la conduite;;
+BAF-*-E;aucune cause évidente;;
+BAF-*-Z;autres causes;;
+BAG;Branchement pénétrant;;
+BAG-Q1;longueur de la saillie;%;
+BAH;Raccordement défectueux;;
+BAH-A;position incorrecte;;
+BAH-B;vide entre l'extrémité de la conduite de raccordement et la canalisation principale;;
+BAH-C;vide partiel entre l'extrémité de la conduite de raccordement et la canalisation principale;;
+BAH-D;conduite de raccordement endommagée;;
+BAH-E;conduite de raccordement obstruée;;
+BAH-Z;autre;;
+BAI;Joint d'étanchéité apparent;;
+BAI-A;anneau d'étanchéité;;
+BAI-Z;autre élément d'étanchéité;;
+BAI-*-A;visiblement déplacée mais ne dépassant pas dans la canalisation;;
+BAI-*-B;pénétrant mais non rompu (point le plus bas au-dessus de la ligne médiane horizontale);;
+BAI-*-C;pénétrant mais non rompu (point le plus bas au-dessous de la ligne médiane horizontale);;
+BAI-*-D;pénétrant et rompu;;
+BAI-Q1;réduction de la section transversale;%;
+BAJ;Déplacement d'assemblage;;
+BAJ-A;déplacement (longitudinal);;
+BAJ-B;décentrage (radial);;
+BAJ-C;déviation (angulaire);;
+BAJ-Q1;déplacement;mm;
+BAJ-C-Q1;déviation;degrés;déviation angulaire : en degrés
+BAK;Observations relatives au revêtement;;
+BAK-A;le revêtement de la canalisation s'est détaché;;
+BAK-B;décoloration du revêtement;;
+BAK-C;extrémité du revêtement défectueuse;;
+BAK-D;pli du revêtement;;
+BAK-E;revêtement cloqué ou renflement interne du revêtement;;
+BAK-F;renflement externe;;
+BAK-G;séparation du filme interne et du revêtement;;
+BAK-H;détachement du couvre-joint;;
+BAK-I;fissure ou fente (y compris la rupture de soudure);;
+BAK-J;trou dans le revêtement;;
+BAK-K;défaut de raccordement entre deux revêtements;;
+BAK-L;le matériau de revêtement semble mou;;
+BAK-M;manque de résine dans le stratifié;;
+BAK-N;défaut d'étanchéité entre l'extrémité du revêtement et la conduite d'accueil ou le regard de visite;;
+BAK-Z;autres défauts de revêtement;;
+BAK-*-A;longitudinale;;
+BAK-*-B;circonférentielle;;
+BAK-*-C;complexe;;
+BAK-*-D;hélicoïdal;;
+BAK-Q1;dimension;;norme : mm ou %, selon la caractérisation 1
+BAL;Réparation défectueuse;;
+BAL-A;paroi manquante;;
+BAL-B;une reprise bouchant un trou délibérément pratiqué dans la paroi de la canalisation est devenu défectueuse;;
+BAL-C;détachement du matériau de réparation de la conduite d'accueil;;
+BAL-D;matériau de réparation manquant sur la surface de contact;;
+BAL-E;excès de matériau de réparation constituant un obstacle;;
+BAL-F;trou dans le matériau de réparation;;
+BAL-G;fissure dans le matériau de réparation;;
+BAL-Z;autre;;
+BAL-*-A;longitudinale;;
+BAL-*-B;circonférentielle;;
+BAL-*-C;complexe;;
+BAL-*-D;hélicoïdal;;
+BAL-Q1;dimension;;norme : % ou mm, selon la caractérisation 1
+BAM;Défaut de soudage;;
+BAM-A;longitudinale;;
+BAM-B;circonférentielle;;
+BAM-C;hélicoïdale;;
+BAN;Conduite poreuse;;
+BAO;Sol visible par le défaut;;
+BAP;Vide visible par le défaut;;
+#
+# === Tronçon — défauts fonctionnels (BB*) ===
+BBA;Racines;;
+BBA-A;grosse racine isolée;;
+BBA-B;radicelles;;
+BBA-C;ensemble complexe de racines;;
+BBA-Q1;réduction de la section transversale;%;
+BBB;Dépôts adhérents;;
+BBB-A;concrétions;;
+BBB-B;graisse;;
+BBB-C;encrassement;;
+BBB-Z;autre;;
+BBB-Q1;réduction de la section transversale;%;
+BBC;Dépôts;;
+BBC-A;fin;;
+BBC-B;grossier;;
+BBC-C;dur ou compacté;;
+BBC-Z;autre;;
+BBC-Q1;épaisseur des dépôts;%;
+BBD;Entrée de terre;;
+BBD-A;sable;;
+BBD-B;tourbe;;
+BBD-C;matériau fin;;
+BBD-D;gravier;;
+BBD-Z;autre;;
+BBD-Q1;réduction de la section transversale;%;
+BBE;Autres obstacles;;
+BBE-A;briquetage ou élément de maçonnerie gisant sur le radier;;
+BBE-B;fragments de conduite d'évacuation et d'assainissement gisant sur le radier;;
+BBE-C;autre objet gisant sur le radier;;
+BBE-D;obstacle dépassant de la paroi;;
+BBE-E;obstacle coincé dans l'assemblage;;
+BBE-F;obstacle traversant en provenance d'un raccordement ou une conduite de raccordement;;
+BBE-G;conduites externes ou câbles insérés dans la canalisation;;
+BBE-H;obstacle intégré à la structure;;
+BBE-Z;autre;;
+BBE-Q1;réduction de la section transversale;%;
+BBF;Infiltration;;
+BBF-A;suintement;;
+BBF-B;goutte à goutte;;
+BBF-C;écoulement;;
+BBF-D;jaillissement;;
+BBG;Exfiltration;;
+BBH;Vermine;;
+BBH-A;rat;;
+BBH-B;cafard;;
+BBH-Z;autre;;
+BBH-*-A;dans la canalisation;;
+BBH-*-B;dans un raccordement;;
+BBH-*-C;dans un assemblage ouvert;;
+BBH-*-Z;autre;;
+BBH-Q1;nombre d'animaux observés à un emplacement précis;;
+#
+# === Tronçon — inventaire (BC*) ===
+BCA;Raccordement;;
+BCA-A;culotte;;
+BCA-B;selle — carottée;;
+BCA-C;selle — burinée;;
+BCA-D;piquage direct — carotté;;
+BCA-E;piquage direct — buriné;;
+BCA-F;raccord autre que culotte;;
+BCA-G;type de raccord inconnu;;
+BCA-Z;autre;;
+BCA-*-A;raccordement ouvert;;
+BCA-*-B;raccordement fermé;;
+BCA-Q1;hauteur de la conduite de raccordement;mm;
+BCA-Q2;largeur du raccordement;mm;
+BCB;Réparation ponctuelle;;
+BCB-A;remplacement de la conduite;;
+BCB-B;revêtement localisé de conduite;;
+BCB-C;mortier injecté;;
+BCB-D;autre matériau d'étanchéité injecté;;
+BCB-E;trou réparé;;
+BCB-F;revêtement localisé de raccordement (par exemple, «chapeau»);;
+BCB-G;autre réparation de raccordement;;
+BCB-Z;autre méthode de réparation sans tranchée;;
+BCC;Courbure du collecteur;;
+BCC-A;vers la gauche;;
+BCC-B;vers la droite;;
+BCC-C;pas d'application;;
+BCC-*-A;vers le haut;;
+BCC-*-B;vers le bas;;
+BCC-*-C;pas d'application;;
+BCC-Q1;angle total de déviation;degrés;
+BCD;Noeud de départ;;normsC.json : « Type du noeud de départ »
+BCD-A;regard de visite;;
+BCD-B;boîte d'inspection;;
+BCD-C;orifice de nettoyage;;
+BCD-D;orifice de passage de la lampe;;
+BCD-E;déversoir;;
+BCD-F;raccordement important sans regard de visite ou boîte d'inspection;;
+BCD-X;type spécial défini par l'autorité responsable;;
+BCD-Z;autre ouvrage spécial;;
+BCD-Q1;référence du noeud;;
+BCD-Q2;coordonnées (référence de grille) du noeud;;
+BCE;Noeud d'arrivée;;normsC.json : « Référence du noeud d'arrivée »
+BCE-A;regard de visite;;
+BCE-B;boîte d'inspection;;
+BCE-C;orifice de nettoyage;;
+BCE-D;orifice de passage de la lampe;;
+BCE-E;déversoir;;
+BCE-F;raccordement important sans regard de visite ou boîte d'inspection;;
+BCE-X;type spécial défini par l'autorité responsable;;
+BCE-Z;autre ouvrage spécial;;
+BCE-Q1;référence du noeud;;
+BCE-Q2;coordonnées (référence de grille) du noeud;;
+#
+# === Tronçon — autres observations (BD*) ===
+BDA;Photographie générale;;
+BDB;Remarque générale;;
+BDC;Inspection terminée avant le noeud d'arrivée;;
+BDC-A;obstruction;;
+BDC-B;niveau d'eau trop élevé;;
+BDC-C;panne de l'équipement;;
+BDC-Z;autre;;
+BDC-*-A;inspection objective terminée avant d'avoir atteint le noeud d'arrivée;;
+BDC-*-B;inspection terminée sur les instructions de l'autorité responsable;;
+BDC-*-C;lorsque l'on considère, par une inspection partielle précédente, que l'inspection de la conduite totale est terminée;;
+BDC-*-D;lorsque l'on considère, par une inspection partielle précédente, que l'inspection de la conduite totale n'est pas terminée;;
+BDC-*-E;lorsque l'on considère, par une inspection partielle précédente, que l'on ne sait pas si l'inspection de la conduite totale est terminée;;
+BDC-*-Z;autre;;
+BDD;Niveau d'eau;;
+BDD-A;claires (le radier est visible);;
+BDD-B;présentent un aspect discontinu;;
+BDD-C;troubles;;
+BDD-D;colorées;;
+BDD-E;troubles et colorées;;
+BDD-Q1;niveau d'eau dans la canalisation;%;
+BDE;Écoulement provenant d'une canalisation entrante;;
+BDE-A;clair (le radier de la canalisation entrante est visible);;
+BDE-B;présente un aspect discontinu;;
+BDE-C;trouble;;
+BDE-D;coloré;;
+BDE-E;trouble et coloré;;
+BDE-YY;lorsque l'écoulement d'eaux usées provenant de la canalisation entrante n'est pas visible parce que le niveau d'eau dans la canalisation principale est trop élevé;;
+BDE-*-A;mal raccordée car les eaux usées se déversent dans un branchement ou un collecteur d'eaux de surface;;
+BDE-*-B;mal raccordée car les eaux de surface se déversent dans un branchement ou un collecteur d'eaux usées;;
+BDE-*-C;aucun mauvais raccordement observé;;
+BDE-Q1;niveau d'eau dans la conduite de raccordement;%;
+BDF;Atmosphère au sein de la canalisation;;
+BDF-A;manque d'oxygène;;
+BDF-B;sulfure d'hydrogène;;
+BDF-C;méthane;;
+BDF-Z;autre;;
+BDF-Q1;pourcentage de gaz dans l'atmosphère de la canalisation;%;
+BDF-Q2;concentration du gaz dans l'atmosphère de la canalisation;ppm;
+BDG;Perte de visibilité;;
+BDG-A;la caméra est sous l'eau;;
+BDG-B;vase;;
+BDG-C;vapeur;;
+BDG-Z;autre;;
+#
+# === Regard — informations relevées en cours d'inspection (CE*) ===
+CEA;Référence de vidéo;;
+CEA-Q1;numéro de référence du volume, du film, de la bande ou du CD;;
+CEB;Référence de photographie;;
+CEB-Q1;numéro de référence du film ou du CD;;
+CED;Matériau;;
+CED-AA;amiante-ciment;;
+CED-AB;bitume;;
+CED-AC;fibres projetées;;
+CED-AD;briquetage;;
+CED-AE;grès;;
+CED-AF;mortier de ciment;;
+CED-AG;béton;;
+CED-AH;béton armé;;
+CED-AI;béton projeté;;
+CED-AJ;segments de béton;;
+CED-AK;fibres-ciment;;
+CED-AL;plastiques renforcés de fibres;;
+CED-AM;fonte;;
+CED-AN;fonte grise;;
+CED-AO;fonte ductile;;
+CED-AP;acier;;
+CED-AQ;type non identifié de fer ou d'acier;;
+CED-AR;maçonnerie (appareillée);;
+CED-AS;maçonnerie (non appareillée);;
+CED-AT;époxy;;
+CED-AU;polyester;;
+CED-AV;polyéthylène;;
+CED-AW;polypropylène;;
+CED-AX;PVC-U;;
+CED-AY;type non identifié de plastique;;
+CED-AZ;matériau non identifié;;
+CED-Z;autre;;
+CEF;Longueur unitaire de chambre;;
+CEF-Q1;longueur des anneaux préfabriqués individuels qui constituent le regard de visite ou la boîte d'inspection;mm;
+CEG;Précipitations;;
+CEG-A;pas de précipitations;;
+CEG-B;pluie;;
+CEG-C;neige fondante ou glace;;
+CEH;Types de système de descente;;
+CEH-A;échelons simples — marches suffisamment larges pour poser un pied;;
+CEH-B;échelons doubles — marches suffisamment larges pour poser deux pieds;;
+CEH-C;échelle;;
+CEH-D;trous dans la paroi;;
+CEH-E;rien;;
+CEH-Z;autre;;
+CEH-*-A;fer;;
+CEH-*-B;fer galvanisé;;
+CEH-*-C;acier inoxydable;;
+CEH-*-D;métal enrobé de plastique;;
+CEH-*-E;plastique;;
+CEH-*-F;aluminium;;
+CEH-*-Z;autre;;
+#
+# === Regard — défauts structurels (DA*) ===
+DAA;Déformation;;
+DAA-A;générale;;
+DAA-B;localisée;;
+DAA-Q1;réduction de la dimension;%;
+DAB;Fissure;;
+DAB-A;micro-fissure;;
+DAB-B;fissure fermée;;
+DAB-C;fissure ouverte;;
+DAB-*-A;verticale;;
+DAB-*-B;horizontale;;
+DAB-*-C;complexe;;
+DAB-*-D;inclinée;;
+DAB-*-E;départ à partir d'un point (fissure en forme d'étoile);;
+DAB-Q1;largeur de la fissure;mm;
+DAC;Rupture/effondrement;;
+DAC-A;rupture;;
+DAC-B;effondrement partiel;;
+DAC-C;effondrement;;
+DAC-Q1;longueur du défaut observé;mm;
+DAD;Briquetage ou éléments de maçonnerie défectueux;;
+DAD-A;déplacé;;
+DAD-B;pièces manquantes;;
+DAD-C;effondrement;;
+DAD-*-A;autre couche visible de briquetage ou d'élément de maçonnerie;;
+DAD-*-B;rien de visible;;
+DAE;Mortier manquant;;
+DAE-Q1;profondeur;mm;
+DAF;Dégradation de surface;;
+DAF-A;rugosité accrue;;
+DAF-B;écaillage;;
+DAF-C;granulats exposés;;
+DAF-D;granulats déchaussés;;
+DAF-E;granulats manquants;;
+DAF-F;armature visible;;
+DAF-G;armature dépassant de la surface;;
+DAF-H;armature corrodée;;
+DAF-I;paroi manquante;;
+DAF-J;produits corrosifs sur la surface;;
+DAF-K;revêtement cloqué ou renflement interne du revêtement;;
+DAF-Z;autre;;
+DAF-*-A;mécanique;;
+DAF-*-B;chimique - générale;;
+DAF-*-C;chimique - endommagement de la partie supérieure de la cunette ou au-dessus;;
+DAF-*-D;chimique - endommagement de la partie inférieure de la cunette;;
+DAF-*-E;aucune cause évidente;;
+DAF-*-Z;autre;;
+DAG;Branchement pénétrant;;
+DAG-Q1;profondeur d'intrusion;mm;
+DAH;Raccordement défectueux;;
+DAH-A;position incorrecte;;
+DAH-B;vide entre l'extrémité de la conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection;;
+DAH-C;vide partiel entre l'extrémité de la conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection;;
+DAH-D;conduite de raccordement endommagée;;
+DAH-E;conduite de raccordement obturée;;
+DAH-Z;autre;;
+DAI;Joint d'étanchéité apparent;;
+DAI-A;anneau d'étanchéité;;
+DAI-Z;autre;;
+DAI-*-A;visiblement déplacée mais ne dépassant pas dans la chambre;;
+DAI-*-B;pénétrant mais non rompu;;
+DAI-*-C;rompue;;
+DAI-Q1;réduction de la section transversale;%;
+DAJ;Déplacement d'assemblage;;
+DAJ-A;vertical;;
+DAJ-B;horizontal;;
+DAJ-C;angulaire;;
+DAJ-Q1;distance de déplacement;mm;
+DAK;Observation relative au revêtement;;
+DAK-A;le revêtement de la canalisation s'est détaché;;
+DAK-B;décoloration du revêtement;;
+DAK-C;extrémité du revêtement défectueuse;;
+DAK-D;pli du revêtement;;
+DAK-E;revêtement cloqué ou renflement interne du revêtement;;
+DAK-F;renflement externe;;
+DAK-G;séparation du filme interne et du revêtement;;
+DAK-H;détachement du couvre-joint;;
+DAK-I;fissure ou fente (y compris la rupture de soudure);;
+DAK-J;trou dans le revêtement;;
+DAK-K;défaut de raccordement entre deux revêtements;;
+DAK-L;le matériau de revêtement semble mou;;
+DAK-M;manque de résine dans le stratifié;;
+DAK-N;défaut d'étanchéité entre l'extrémité du revêtement et la conduite d'accueil ou le regard de visite;;
+DAK-Z;autre;;
+DAK-*-A;verticale;;
+DAK-*-B;horizontale;;
+DAK-*-C;complexe;;
+DAK-*-D;hélicoïdal;;
+DAK-Q1;réduction de la surface de la section transversale;;norme : % ou mm, selon la caractérisation 1
+DAL;Réparation défectueuse;;
+DAL-A;paroi manquante;;
+DAL-B;une reprise bouchant un trou délibérément pratiqué dans la paroi de la canalisation est devenu défectueuse;;
+DAL-C;détachement du matériau de réparation de la conduite d'accueil;;
+DAL-D;matériau de réparation manquant sur la surface de contact;;
+DAL-E;excès de matériau de réparation constituant un obstacle;;
+DAL-F;trou dans le matériau de réparation;;
+DAL-G;fissure dans le matériau de réparation;;
+DAL-Z;autre;;
+DAL-Q1;la réduction de la surface de la section transversale;;norme : % ou mm, selon la caractérisation 1
+DAM;Défaut de soudage;;
+DAM-A;vertical;;
+DAM-B;horizontal;;
+DAM-C;inclinée;;
+DAN;Paroi poreuse;;
+DAO;Sol visible par le défaut;;
+DAP;Vide visible par le défaut;;
+DAQ;Système de descente défectueux;;
+DAQ-A;échelon déboîté;;
+DAQ-B;échelon manquant;;
+DAQ-C;échelon corrodé;;
+DAQ-D;échelon faussé;;
+DAQ-E;enrobage plastique brisé;;
+DAQ-F;main-courante de l'échelle corrodée;;
+DAQ-G;support de l'échelle déboîté;;
+DAQ-H;support de l'échelle manquant;;
+DAQ-I;support de l'échelle corrodé;;
+DAQ-J;montant de l'échelle corrodé;;
+DAQ-K;trou dans la paroi défectueux;;
+DAQ-Z;autre;;
+DAQ-Q1;nombre de marches ou de trous dans la paroi défectueux;;
+DAR;Tampon et cadre défectueux;;
+DAR-A;tampon cassé;;
+DAR-B;tampon oscillant;;
+DAR-C;tampon manquant;;
+DAR-D;cadre brisé;;
+DAR-E;cadre descellé;;
+DAR-F;cadre manquant;;
+DAR-G;tampon au-dessous du niveau de la surface;;
+DAR-H;tampon au-dessus du niveau de la surface;;
+DAR-Z;autre;;
+DAR-Q1;différence de niveau;mm;
+#
+# === Regard — défauts fonctionnels (DB*) ===
+DBA;Racines;;
+DBA-A;grosse racine isolée;;
+DBA-B;radicelles;;
+DBA-C;ensemble complexe de racines;;
+DBB;Dépôts adhérents;;
+DBB-A;concrétions;;
+DBB-B;graisse;;
+DBB-C;encrassement;;
+DBB-Z;autre;;
+DBB-Q1;épaisseur des dépôts;mm;
+DBC;Dépôts;;
+DBC-A;fin;;
+DBC-B;grossier;;
+DBC-C;dur ou compacté;;
+DBC-Z;autre;;
+DBC-Q1;profondeur du matériau;mm;
+DBD;Entrée de terre;;
+DBE;Autres obstacles;;
+DBE-A;briquetage ou élément de maçonnerie détaché;;
+DBE-B;fragments de canalisation brisés;;
+DBE-C;autre objet;;
+DBE-D;obstacle dépassant de la paroi;;
+DBE-E;obstacle coincé dans l'assemblage;;
+DBE-F;obstacle traversant en provenance d'un raccordement ou une conduite de raccordement;;
+DBE-G;conduites externes ou câbles insérés dans la structure;;
+DBE-H;obstacle intégré à la structure;;
+DBE-Z;autre;;
+DBE-Q1;dimension maximale de l'obstacle;mm;
+DBF;Infiltration;;
+DBF-A;suintement;;
+DBF-B;goutte à goutte;;
+DBF-C;écoulement;;
+DBF-D;jaillissement;;
+DBF-*-A;à travers la paroi du regard de visite ou de la boîte d'inspection;;
+DBF-*-B;à travers l'espace entre une conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection au niveau du radier;;
+DBF-*-C;à travers l'espace entre une conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection au-dessus de la banquette;;
+DBG;Exfiltration;;
+DBH;Vermine;;
+DBH-A;rat;;
+DBH-B;cafard;;
+DBH-Z;autre;;
+DBH-*-A;dans le regard de visite ou la boîte d'inspection;;
+DBH-*-B;dans un raccordement;;
+DBH-*-C;dans un assemblage ouvert;;
+DBH-*-Z;autre;;
+DBH-Q1;nombre d'animaux observés à un emplacement précis;;
+#
+# === Regard — inventaire (DC*) ===
+DCA;Raccordement;;
+DCA-A;raccordement dans la banquette;;
+DCA-B;chute dans la cunette;;
+DCA-C;chute accompagnée verticale externe;;
+DCA-D;chute accompagnée verticale interne;;
+DCA-E;chute accompagnée inclinée externe;;
+DCA-F;canalisation d'aération;;
+DCA-Z;autre;;
+DCA-*-A;cunette dans la banquette;;
+DCA-*-B;le branchement s'écoule sur la banquette;;
+DCA-*-C;cunette accompagnée;;
+DCA-*-D;conduite sous la banquette;;
+DCA-*-Z;autre;;
+DCA-Q1;référence de la conduite de raccordement;;
+DCA-Q2;référence du noeud suivant;;
+DCB;Réparation ponctuelle;;
+DCB-A;remplacement d'une partie de la paroi;;
+DCB-B;revêtement localisé d'un regard de visite ou d'une boîte d'inspection;;
+DCB-C;injection de matériau d'étanchéité;;
+DCB-D;trou réparé;;
+DCB-E;revêtement localisé de raccordement (par exemple, «chapeau»);;
+DCB-F;autre réparation de raccordement;;
+DCB-Z;autre;;
+DCG;Conduite de raccordement;;
+DCG-A;circulaire;;
+DCG-B;rectangulaire;;
+DCG-C;ovoïde;;
+DCG-D;en U — radier demi-circulaire, dessus plat et pieds droits parallèles;;
+DCG-E;en arc — voûte demi-circulaire, radier plat et pieds droits parallèles;;
+DCG-F;ovale — radier et voûte demi-circulaires (de même diamètre) et pieds droits parallèles;;
+DCG-L;section locale définie par l'autorité responsable;;
+DCG-Z;autre;;
+DCG-*-A;le raccordement aboutit dans le regard de visite ou la boîte d'inspection;;
+DCG-*-B;le raccordement sort du regard de visite ou de la boîte d'inspection;;
+DCG-*-C;obturé;;
+DCG-Q1;hauteur de la canalisation entrante;mm;
+DCG-Q2;largeur de la canalisation entrante;mm;
+DCH;Banquette;;
+DCH-A;banquette défectueuse;;
+DCH-B;banquette correcte;;
+DCH-C;aucune banquette;;
+DCI;Cunette;;
+DCI-A;cunette défectueuse;;
+DCI-B;cunette correcte;;
+DCI-C;aucune cunette;;
+DCI-*-A;la cunette se rétrécit (dans le sens de l'écoulement);;
+DCI-*-B;la cunette s'élargit (dans le sens de l'écoulement);;
+DCI-*-C;la cunette a un point haut;;
+DCI-*-D;la cunette a un point bas;;
+DCI-Q1;largeur de la cunette;mm;
+DCI-Q2;hauteur de la cunette;mm;
+DCJ;Chaînes/barres de sécurité;;
+DCJ-A;chaîne de sécurité présente sans aucun défaut;;
+DCJ-B;chaîne de sécurité manquante (traces indiquant qu'une chaîne était installée à l'origine);;
+DCJ-C;chaîne de sécurité défectueuse;;
+DCJ-D;chaîne de sécurité en place mais couverte de débris;;
+DCJ-E;barre de sécurité présente sans aucun défaut;;
+DCJ-F;barre de sécurité manquante (traces indiquant qu'une barre était installée à l'origine);;
+DCJ-G;barre de sécurité défectueuse;;
+DCJ-H;barre de sécurité en place mais couverte de débris;;
+DCK;Trop-plein (séparateur de flot);;
+DCK-A;déversoir;;
+DCK-B;siphon;;
+DCK-C;orifice;;
+DCK-D;régulateur de tourbillons;;
+DCK-E;vanne d'arrêt;;
+DCK-F;vanne d'arrêt actionnée par flotteur;;
+DCK-G;canal jaugeur (par exemple venturi);;
+DCK-H;soupape à clapets;;
+DCK-I;écrans;;
+DCK-Z;autre;;
+DCK-*-A;l'écoulement continu;;
+DCK-*-B;le trop-plein;;
+DCL;Autre canalisation d'eaux usées aboutissant dans le regard;;
+DCL-A;pas d'accès à la canalisation;;
+DCL-B;accès assuré — tampon en place;;
+DCL-C;accès assuré — tampon manquant;;
+DCL-*-A;défectueuse;;
+DCL-*-B;non défectueuse;;
+DCM;Piège à gravier sous le tampon;;
+DCM-A;piège présent sans aucun défaut;;
+DCM-B;piège manquant (traces indiquant qu'il était installé à l'origine);;
+DCM-C;piège défectueux;;
+DCN;Bassin collecteur de vase sur le radier;;
+DCN-A;bassin non défectueux;;
+DCN-B;bassin défectueux;;
+DCO;Section transversale;;
+DCO-A;circulaire;;
+DCO-B;rectangulaire;;
+DCO-X.;section locale;;toute valeur commençant par X (codes locaux)
+DCO-Z;autre;;
+DCO-Q1;longueur de la section;mm;
+DCO-Q2;largeur de la section;mm;
+#
+# === Regard — autres observations (DD*) ===
+DDA;Photographie générale;;
+DDB;Remarque générale;;
+DDC;Inspection terminée avant la fin;;
+DDC-A;impossible d'ôter le tampon;;
+DDC-B;obstruction;;
+DDC-C;niveau d'eau trop élevé;;
+DDC-D;panne de l'équipement;;
+DDC-Z;autre;;
+DDC-*-A;objectif de l'inspection atteint avant la fin;;
+DDC-*-B;inspection terminée sur les instructions de l'autorité responsable;;
+DDC-*-Z;autre;;
+DDD;Niveau d'eau;;
+DDE;Écoulement d'une conduite de raccordement;;
+DDE-A;clair;;
+DDE-B;présente un aspect discontinu;;
+DDE-C;trouble;;
+DDE-D;coloré;;
+DDE-E;trouble et coloré;;
+DDE-*-A;mal raccordée car les eaux usées se déversent dans un branchement ou un collecteur d'eaux de surface;;
+DDE-*-B;mal raccordée car les eaux de surface se déversent dans un branchement ou un collecteur d'eaux usées;;
+DDE-*-C;aucun mauvais raccordement observé;;
+DDE-Q1;niveau d'eau dans la conduite de raccordement;%;
+DDF;Atmosphère au sein de la canalisation;;
+DDF-A;manque d'oxygène;;
+DDF-B;sulfure d'hydrogène;;
+DDF-C;méthane;;
+DDF-Z;autre;;
+DDF-Q1;pourcentage de gaz dans l'atmosphère de la canalisation;%;
+DDF-Q2;concentration du gaz dans l'atmosphère de la canalisation;ppm;
+DDG;Perte de visibilité;;
+DDG-A;la caméra est sous l'eau;;
+DDG-B;vase;;
+DDG-C;vapeur;;
+DDG-Z;autre;;
+#
+# === Hors norme : caractérisations rencontrées dans des fichiers réels, absentes de la norme ===
+BAI-B;;;à vérifier (absent de la norme)
+BAI-C;;;à vérifier (absent de la norme)
+BAI-D;;;à vérifier (absent de la norme)

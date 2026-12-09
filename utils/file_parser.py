@@ -1,7 +1,7 @@
 import os
 from typing import Optional, Dict, List, Any
 from ..geo_itv_data import TableB, TableC, Detail, DefautDetecte
-from .code_obs_labels import code_obs_label
+from .code_labels import code_obs_label
 
 
 B01_FIELD_TRONCON = "AAA"
@@ -15,6 +15,7 @@ C_FIELD_CODE_OBS_C = "C"
 C_FIELD_ORIENTATION_G = "G"
 C_FIELD_ORIENTATION_H = "H"
 C_FIELD_QUAN_CHARG = "D"
+C_FIELD_QUANT_2 = "E"
 C_FIELD_RMQ_OBS = "F"
 C_FIELD_PHOTO = "M"
 C_FIELD_VIDEO_TPS = "N"
@@ -204,10 +205,16 @@ class FileParser:
                         current_detail.code_obs = code_obs
                         current_detail.metrage = metrage
                         current_detail.fam_obs = fam_obs
-                        current_detail.libel_obs = code_obs_label(code_obs)
                         current_detail.orientatio = orientatio
                         current_detail.quan_charg = self._clean_text(
                             getattr(c_row, C_FIELD_QUAN_CHARG, None)
+                        )
+                        current_detail.libel_obs = code_obs_label(
+                            code_obs,
+                            quant1=current_detail.quan_charg,
+                            quant2=self._clean_text(
+                                getattr(c_row, C_FIELD_QUANT_2, None)
+                            ),
                         )
                         current_detail.rmq_obs = self._clean_text(
                             getattr(c_row, C_FIELD_RMQ_OBS, None)
