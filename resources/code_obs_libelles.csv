@@ -735,8 +735,3 @@ DDG-A;la caméra est sous l'eau;;
 DDG-B;vase;;
 DDG-C;vapeur;;
 DDG-Z;autre;;
-#
-# === Hors norme : caractérisations rencontrées dans des fichiers réels, absentes de la norme ===
-BAI-B;;;à vérifier (absent de la norme)
-BAI-C;;;à vérifier (absent de la norme)
-BAI-D;;;à vérifier (absent de la norme)

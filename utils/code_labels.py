@@ -175,7 +175,7 @@ def code_obs_label(
     # Caractérisation absente du dictionnaire : le code exact est ajouté
     # pour ne perdre aucune information.
     if incomplete:
-        label = f"{label} ({full_code})"
+        label = f"{label} ({'-'.join(part for part in parts if part)})"
 
     quantities = [
         text

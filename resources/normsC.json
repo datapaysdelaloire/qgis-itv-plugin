@@ -1,0 +1,1555 @@
+{
+    "BAA" : {
+        "description": "Déformation",
+        "Caractérisation 1": {
+            "description": "Orientation de la déformation" ,
+            "sub_codes": {
+                "A": "verticale",
+                "B": "horizontale"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la dimension",
+            "unit": "%"
+        }
+    },
+    "BAB" : {
+        "description": "Fissure",
+        "Caractérisation 1": {
+            "description": "Nature de la fissure",
+            "sub_codes": {
+                "A": "micro-fissure",
+                "B": "fissure fermée",
+                "C": "fissure ouverte"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Orientation de la fissure",
+            "sub_codes": {
+                "A": "longitudinale",
+                "B": "circonférentielle",
+                "C": "complexe",
+                "D": "hélicoïdale",
+                "E": "radiale à partir d'un point (fissure en forme d'étoile)"
+            }
+        },
+        "Quantification 1": {
+            "description": "Largeur de la fissure",
+            "unit": "mm"
+        }
+    },
+    "BAC" : {
+        "description": "Rupture/effondrement",
+        "Caractérisation 1": {
+            "description": "Nature du défaut",
+            "sub_codes": {
+                "A": "rupture",
+                "B": "effondrement partiel",
+                "C": "effondrement"
+            }
+        },
+        "Quantification 1": {
+            "description": "Longueur du défaut observé",
+            "unit": "mm si <= 1000 mm sinon en m"
+        }
+    },
+    "BAD" : {
+        "description": "Briquetage ou éléments de maçonnerie défectueux",
+        "Caractérisation 1": {
+            "description": "Importance du déplacement",
+            "sub_codes": {
+                "A": "déplacé",
+                "B": "pièces manquantes",
+                "C": "affaissement de radier",
+                "D": "effondrement"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Briques ou éléments de maçonnerie manquants",
+            "sub_codes": {
+                "A": "autre couche visible de briquetage ou d'élément de maçonnerie",
+                "B": "rien de visible"
+            }
+        },
+        "Quantification 1": {
+            "description": "Profondeur de l'affaissement",
+            "unit": "mm"
+        }
+    },
+    "BAE" : {
+        "description": "Mortier manquant",
+        "Quantification 1": {
+            "description": "Profondeur depuis la surface du briquetage ou de la maçonnerie jusqu'à la surface du mortier",
+            "unit": "mm"
+        }
+    },
+    "BAF" : {
+        "description": "Dégradation de surface",
+        "Caractérisation 1":{
+            "description": "Type de dégradation",
+            "sub_codes":{
+                "A": "rugosité accrue",
+                "B": "écaillage",
+                "C": "granulats exposés",
+                "D": "granulats déchaussés",
+                "E": "granulats manquants",
+                "F": "armature visible",
+                "G": "armature dépassant de la surface",
+                "H": "armature corrodée",
+                "I": "paroi manquante",
+                "J": "produits corrosifs sur la surface",
+                "K": "poinçonnement (renflement interne)",
+                "Z": "autres dégradations de surface"
+            }
+        },
+        "Caractérisation 2":{
+            "description": "Cause de la dégradation",
+            "sub_codes":{
+                "A": "mécanique",
+                "B": "chimique - générale",
+                "C": "chimique - endommagement de la partie supérieure de la conduite",
+                "D": "chimique - endommagement de la partie inférieure de la conduite",
+                "E": "aucune cause évidente",
+                "Z": "autres causes"
+            }
+        }
+    },
+    "BAG": {
+        "description": "Branchement pénétrant",
+        "Quantification 1": {
+            "description": "Longueur de la saillie",
+            "unit": "%"
+        }
+    },
+    "BAH": {
+        "description": "Raccordement défectueux",
+        "Caractérisation 1": {
+            "description": "Type de défaut",
+            "sub_codes": {
+                "A": "position incorrecte",
+                "B": "vide entre l'extrémité de la conduite de raccordement et la canalisation principale",
+                "C": "vide partiel entre l'extrémité de la conduite de raccordement et la canalisation principale",
+                "D": "conduite de raccordement endommagée",
+                "E": "conduite de raccordement obstruée",
+                "Z": "autre"
+            }
+        }
+    },
+    "BAI": {
+        "description": "Joint d'étanchéité apparent",
+        "Caractérisation 1": {
+            "description": "Type de matériau d'étanchéité",
+            "sub_codes": {
+                "A": "anneau d'étanchéité",
+                "Z": "autre élément d'étanchéité"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "État de la boucle",
+            "sub_codes": {
+                "A": "visiblement déplacée mais ne dépassant pas dans la canalisation",
+                "B": "pénétrant mais non rompu (point le plus bas au-dessus de la ligne médiane horizontale)",
+                "C": "pénétrant mais non rompu (point le plus bas au-dessous de la ligne médiane horizontale)",
+                "D": "pénétrant et rompu"
+            }
+        },
+        "Quantification 1":{
+            "description": "Réduction de la section transversale",
+            "unit": "%"
+        }
+    },
+    "BAJ":{
+        "description": "Déplacement d'assemblage",
+        "Caractérisation 1": {
+            "description": "Type de déplacement",
+            "sub_codes": {
+                "A": "déplacement (longitudinal)",
+                "B": "décentrage (radial)",
+                "C": "déviation (angulaire)"
+            }
+        },
+        "Quantification 1":{
+            "description": "Déplacement",
+            "unit": "mm ou en degrés si déviation angulaire"
+        }
+    },
+    "BAK":{
+        "description": "Observations relatives au revêtement",
+        "Caractérisation 1": {
+            "description": "Nature de l'observation",
+            "sub_codes": {
+                "A": "le revêtement de la canalisation s'est détaché",
+                "B": "décoloration du revêtement",
+                "C": "extrémité du revêtement défectueuse",
+                "D": "pli du revêtement",
+                "E": "revêtement cloqué ou renflement interne du revêtement",
+                "F": "renflement externe",
+                "G": "séparation du filme interne et du revêtement",
+                "H": "détachement du couvre-joint",
+                "I": "fissure ou fente (y compris la rupture de soudure)",
+                "J": "trou dans le revêtement",
+                "K": "défaut de raccordement entre deux revêtements",
+                "L": "le matériau de revêtement semble mou",
+                "M": "manque de résine dans le stratifié",
+                "N": "défaut d'étanchéité entre l'extrémité du revêtement et la conduite d'accueil ou le regard de visite",
+                "Z": "autres défauts de revêtement"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Orientation",
+            "sub_codes": {
+                "A": "longitudinale",
+                "B": "circonférentielle",
+                "C": "complexe",
+                "D": "hélicoïdal"
+            }
+        },
+        "Quantification 1": {
+            "description": "Dépends de la caractérisation 1",
+            "unit": "mm ou %"
+        }
+    },
+    "BAL":{
+        "description": "Réparation défectueuse",
+        "Caractérisation 1": {
+            "description": "Type de défaut",
+            "sub_codes": {
+                "A": "paroi manquante",
+                "B": "une reprise bouchant un trou délibérément pratiqué dans la paroi de la canalisation est devenu défectueuse",
+                "C": "Détachement du matériau de réparation de la conduite d'accueil",
+                "D": "Matériau de réparation manquant sur la surface de contact",
+                "E": "Excès de matériau de réparation constituant un obstacle",
+                "F": "Trou dans le matériau de réparation",
+                "G": "Fissure dans le matériau de réparation",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Orientation",
+            "sub_codes": {
+                "A": "longitudinale",
+                "B": "circonférentielle",
+                "C": "complexe",
+                "D": "hélicoïdal"
+            }
+        },
+        "Quantification 1": {
+            "description": "Dépends de la caractérisation 1",
+            "unit": "% ou mm"
+        }
+    },
+    "BAM":{
+        "description": "Défaut de soudage",
+        "Caractérisation 1": {
+            "description": "Orientation du défaut",
+            "sub_codes": {
+                "A": "longitudinale",
+                "B": "circonférentielle",
+                "C": "hélicoïdale"
+            }
+        }
+    },
+    "BAN":{
+        "description": "Conduite poreuse"
+    },
+    "BAO":{
+        "description": "Sol visible par le défaut"
+    },
+    "BAP":{
+        "description": "Vide visible par le défaut"
+    },
+    "BBA":{
+        "description": "Racines",
+        "Caractérisation 1": {
+            "description": "Type de racine",
+            "sub_codes": {
+                "A": "grosse racine isolée",
+                "B": "radicelles",
+                "C": "ensemble complexe de racines"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la section transversale",
+            "unit": "%"
+        }
+    },
+    "BBB":{
+        "description": "Dépôts adhérents",
+        "Caractérisation 1": {
+            "description": "Type de matériau",
+            "sub_codes": {
+                "A": "concrétions",
+                "B": "graisse",
+                "C": "encrassement",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la section transversale",
+            "unit": "%"
+        }
+    },
+    "BBC":{
+        "description": "Dépôts",
+        "Caractérisation 1": {
+            "description": "Type de matériau",
+            "sub_codes": {
+                "A": "fin",
+                "B": "grossier",
+                "C": "dur ou compacté",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Épaisseur des dépôts",
+            "unit": "%"
+        }
+    },
+    "BBD":{
+        "description": "Entrée de terre",
+        "Caractérisation 1": {
+            "description": "Type de sol",
+            "sub_codes": {
+                "A": "sable",
+                "B": "tourbe",
+                "C": "matériau fin",
+                "D": "gravier",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la section transversale",
+            "unit": "%"
+        }
+    },
+    "BBE":{
+        "description": "Autres obstacles",
+        "Caractérisation 1": {
+            "description": "Type d'obstacle",
+            "sub_codes": {
+                "A": "briquetage ou élément de maçonnerie gisant sur le radier",
+                "B": "fragments de conduite d'évacuation et d'assainissement gisant sur le radier",
+                "C": "autre objet gisant sur le radier",
+                "D": "obstacle dépassant de la paroi",
+                "E": "obstacle coincé dans l'assemblage",
+                "F": "obstacle traversant en provenance d'un raccordement ou une conduite de raccordement",
+                "G": "conduites externes ou câbles insérés dans la canalisation",
+                "H": "obstacle intégré à la structure",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la section transversale",
+            "unit": "%"
+        }
+    },
+    "BBF":{
+        "description": "Infiltration",
+        "Caractérisation 1": {
+            "description": "Importance de l'infiltration",
+            "sub_codes": {
+                "A": "suintement",
+                "B": "goutte à goutte",
+                "C": "écoulement",
+                "D": "jaillissement"
+            }
+        }
+    },
+    "BBG":{
+        "description": "Exfiltration"
+    },
+    "BBH":{
+        "description": "Vermine",
+        "Caractérisation 1": {
+            "description": "Type d'animal",
+            "sub_codes": {
+                "A": "rat",
+                "B": "cafard",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Emplacement de la vermine",
+            "sub_codes": {
+                "A": "dans la canalisation",
+                "B": "dans un raccordement",
+                "C": "dans un assemblage ouvert",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Nombre d'animaux observés à un emplacement précis",
+            "unit": ""
+        }
+    },
+    "BCA":{
+        "description": "Raccordement",
+        "Caractérisation 1":{
+            "description": "Type de raccordement",
+            "sub_codes":{
+                "A": "culotte",
+                "B": "selle — carottée",
+                "C": "selle — burinée",
+                "D": "piquage direct — carotté",
+                "E": "piquage direct — buriné",
+                "F": "raccord autre que culotte",
+                "G": "type de raccord inconnu",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2":{
+            "description": "Raccordement a été obturé",
+            "sub_codes":{
+                "A": "raccordement ouvert",
+                "B": "raccordement fermé"
+            }
+        },
+        "Quantification 1": {
+            "description": "Hauteur de la conduite de raccordement",
+            "unit": "mm"
+        },
+        "Quantification 2": {
+            "description": "Largeur du raccordement",
+            "unit": "mm"
+        }
+    },
+    "BCB":{
+        "description": "Réparation ponctuelle",
+        "Caractérisation 1": {
+            "description": "Type de réparation",
+            "sub_codes": {
+                "A": "remplacement de la conduite",
+                "B": "revêtement localisé de conduite",
+                "C": "mortier injecté",
+                "D": "autre matériau d'étanchéité injecté",
+                "E": "trou réparé",
+                "F": "revêtement localisé de raccordement (par exemple, «chapeau»)",
+                "G": "autre réparation de raccordement",
+                "Z": "autre méthode de réparation sans tranchée"
+            }
+        }
+    },
+    "BCC":{
+        "description": "Courbure du collecteur",
+        "Caractérisation 1": {
+            "description": "Orientation horizontale de la courbure",
+            "sub_codes": {
+                "A": "vers la gauche",
+                "B": "vers la droite",
+                "C": "pas d'application"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Orientation verticale de la courbure",
+            "sub_codes": {
+                "A": "vers le haut",
+                "B": "vers le bas",
+                "C": "pas d'application"
+            }
+        },
+        "Quantification 1": {
+            "description": "Angle total de déviation",
+            "unit": "degrés"
+        }
+    },
+    "BCD":{
+        "description": "Type du noeud de départ",
+        "Caractérisation 1": {
+            "description": "Type de noeud",
+            "sub_codes": {
+                "A": "regard de visite",
+                "B": "boîte d'inspection",
+                "C": "orifice de nettoyage",
+                "D": "orifice de passage de la lampe",
+                "E": "déversoir",
+                "F": "raccordement important sans regard de visite ou boîte d'inspection",
+                "X": "type spécial défini par l'autorité responsable",
+                "Z": "autre ouvrage spécial"
+            }
+        },
+        "Quantification 1": {
+            "description": "Référence du noeud",
+            "unit": ""
+        },
+        "Quantification 2": {
+            "description": "Coordonnées (référence de grille) du noeud",
+            "unit": ""
+        }
+    },
+    "BCE":{
+        "description": "Référence du noeud d'arrivée",
+        "Caractérisation 1": {
+            "description": "Type de noeud",
+            "sub_codes": {
+                "A": "regard de visite",
+                "B": "boîte d'inspection",
+                "C": "orifice de nettoyage",
+                "D": "orifice de passage de la lampe",
+                "E": "déversoir",
+                "F": "raccordement important sans regard de visite ou boîte d'inspection",
+                "X": "type spécial défini par l'autorité responsable",
+                "Z": "autre ouvrage spécial"
+            }
+        },
+        "Quantification 1": {
+            "description": "Référence du noeud",
+            "unit": ""
+        },
+        "Quantification 2": {
+            "description": "Coordonnées (référence de grille) du noeud",
+            "unit": ""
+        }
+    },
+    "BDA":{
+        "description": "Photographie générale"
+    },
+    "BDB":{
+        "description": "Remarque générale"
+    },
+    "BDC":{
+        "description": "Inspection terminée avant le noeud d'arrivée",
+        "Caractérisation 1":{
+            "description": "Raison de l'interruption",
+            "sub_codes": {
+                "A": "obstruction",
+                "B": "niveau d'eau trop élevé",
+                "C": "panne de l'équipement",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2":{
+            "description": "Autres caractérisations",
+            "sub_codes":{
+                "A": "inspection objective terminée avant d'avoir atteint le noeud d'arrivée",
+                "B": "inspection terminée sur les instructions de l'autorité responsable",
+                "C": "lorsque l'on considère, par une inspection partielle précédente, que l'inspection de la conduite totale est terminée",
+                "D": "lorsque l'on considère, par une inspection partielle précédente, que l'inspection de la conduite totale n'est pas terminée",
+                "E": "lorsque l'on considère, par une inspection partielle précédente, que l'on ne sait pas si l'inspection de la conduite totale est terminée",
+                "Z": "autre"
+            }
+        }
+    },
+    "BDD":{
+        "description": "Niveau d'eau",
+        "Caractérisation 1": {
+            "description": "Aspect des eaux usées dans la canalisation",
+            "sub_codes": {
+                "A": "claires (le radier est visible)",
+                "B": "présentent un aspect discontinu",
+                "C": "troubles",
+                "D": "colorées",
+                "E": "troubles et colorées"
+            }
+        },
+        "Quantification 1": {
+            "description": "Niveau d'eau dans la canalisation",
+            "unit": "%"
+        }
+    },
+    "BDE":{
+        "description": "Écoulement provenant d'une canalisation entrante",
+        "Caractérisation 1": {
+            "description": "Aspect de l'écoulement des eaux usées provenant de la canalisation entrante",
+            "sub_codes": {
+                "A": "clair (le radier de la canalisation entrante est visible)",
+                "B": "présente un aspect discontinu",
+                "C": "trouble",
+                "D": "coloré",
+                "E": "trouble et coloré",
+                "YY": "lorsque l'écoulement d'eaux usées provenant de la canalisation entrante n'est pas visible parce que le niveau d'eau dans la canalisation principale est trop élevé"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "La conduite de raccordement est",
+            "sub_codes": {
+                "A": "mal raccordée car les eaux usées se déversent dans un branchement ou un collecteur d'eaux de surface",
+                "B": "mal raccordée car les eaux de surface se déversent dans un branchement ou un collecteur d'eaux usées",
+                "C": "aucun mauvais raccordement observé"
+            }
+        },
+        "Quantification 1": {
+            "description": "Niveau d'eau dans la conduite de raccordement",
+            "unit": "%"
+        }
+    },
+    "BDF":{
+        "description": "Atmosphère au sein de la canalisation",
+        "Caractérisation 1": {
+            "description": "Type de danger détecté",
+            "sub_codes": {
+                "A": "manque d'oxygène",
+                "B": "sulfure d'hydrogène",
+                "C": "méthane",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Pourcentage de gaz dans l'atmosphère de la canalisation",
+            "unit": "%"
+        },
+        "Quantification 2": {
+            "description": "Concentration du gaz dans l'atmosphère de la canalisation",
+            "unit": "ppm"
+        }
+    },
+    "BDG":{
+        "description": "Perte de visibilité",
+        "Caractérisation 1": {
+            "description": "Raison de l'obstruction",
+            "sub_codes": {
+                "A": "la caméra est sous l'eau",
+                "B": "vase",
+                "C": "vapeur",
+                "Z": "autre"
+            }
+        }
+    },
+    "AEA": {
+        "description": "Référence de vidéo",
+        "Quantification 1": {
+            "description": "Numéro de référence du volume, du film, de la bande ou du CD",
+            "unit": ""
+        }
+    },
+    "AEB": {
+        "description": "Référence de photographie",
+        "Quantification 1": {
+            "description": "Numéro de référence du film ou du CD",
+            "unit": ""
+        }
+    },
+    "AEC": {
+        "description": "Section transversale",
+        "Caractérisation 1": {
+            "description": "Forme de la section transversale de la canalisation",
+            "sub_codes": {
+                "A": "circulaire",
+                "B": "rectangulaire",
+                "C": "ovoïde",
+                "D": "en U — radier demi-circulaire, dessus plat et pieds droits parallèles",
+                "E": "en arc — voûte demi-circulaire, radier plat et pieds droits parallèles",
+                "F": "ovale — radier et voûte demi-circulaires (de même diamètre) et pieds droits parallèles",
+                "X.": "section locale définie par l'autorité responsable et précédée d'un X (par exemple, XA)",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        },
+        "Quantification 1": {
+            "description": "Hauteur de la section",
+            "unit": "mm"
+        },
+        "Quantification 2": {
+            "description": "Largeur de la section",
+            "unit": "mm"
+        }
+    },
+    "AED": {
+        "description": "Matériau",
+        "Caractérisation 1": {
+            "description": "Matériau constituant la structure du collecteur",
+            "sub_codes": {
+                "AA": "Amiante-ciment",
+                "AB": "Bitume",
+                "AC": "Fibres projetées",
+                "AD": "Briquetage",
+                "AE": "Grès",
+                "AF": "Mortier de ciment",
+                "AG": "Béton",
+                "AH": "Béton armé",
+                "AI": "Béton projeté",
+                "AJ": "Segments de béton",
+                "AK": "Fibres-ciment",
+                "AL": "Plastiques renforcés de fibres",
+                "AM": "Fonte",
+                "AN": "Fonte grise",
+                "AO": "Fonte ductile",
+                "AP": "Acier",
+                "AQ": "Type non identifié de fer ou d'acier",
+                "AR": "Maçonnerie (appareillée)",
+                "AS": "Maçonnerie (non appareillée)",
+                "AT": "Époxy",
+                "AU": "Polyester",
+                "AV": "Polyéthylène",
+                "AW": "Polypropylène",
+                "AX": "PVC-U",
+                "AY": "Type non identifié de plastique",
+                "AZ": "Matériau non identifié",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        }
+    },
+    "AEE": {
+        "description": "Revêtement",
+        "Caractérisation 1": {
+            "description": "Méthode de revêtement",
+            "sub_codes": {
+                "A": "revêtement intégré lors de la fabrication",
+                "B": "revêtement projeté",
+                "C": "revêtement polymérisé sur place",
+                "D": "revêtements segmentaires",
+                "E": "revêtement par tuyaux discontinus",
+                "F": "revêtement par tubage continu",
+                "G": "revêtement sans espace annulaire",
+                "H": "revêtement enroulé en spirale",
+                "X": "pas de revêtement",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Matériau de revêtement",
+            "sub_codes": {
+                "AA": "Amiante-ciment",
+                "AB": "Bitume",
+                "AC": "Fibres projetées",
+                "AD": "Briquetage",
+                "AE": "Grès",
+                "AF": "Mortier de ciment",
+                "AG": "Béton",
+                "AH": "Béton armé",
+                "AI": "Béton projeté",
+                "AJ": "Segments de béton",
+                "AK": "Fibres-ciment",
+                "AL": "Plastiques renforcés de fibres",
+                "AM": "Fonte",
+                "AN": "Fonte grise",
+                "AO": "Fonte ductile",
+                "AP": "Acier",
+                "AQ": "Type non identifié de fer ou d'acier",
+                "AR": "Maçonnerie (appareillée)",
+                "AS": "Maçonnerie (non appareillée)",
+                "AT": "Époxy",
+                "AU": "Polyester",
+                "AV": "Polyéthylène",
+                "AW": "Polypropylène",
+                "AX": "PVC-U",
+                "AY": "Type non identifié de plastique",
+                "AZ": "Matériau non identifié",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        }
+    },
+    "AEF": {
+        "description": "Longueur unitaire de conduite",
+        "Quantification 1": {
+            "description": "Longueur des tuyaux individuels qui constituent la canalisation",
+            "unit": "mm"
+        },
+        "Quantification 2": {
+            "description": "Longueur des tuyaux individuels qui constituent la canalisation",
+            "unit": "mm"
+        }
+    },
+    "AEG": {
+        "description": "Précipitations",
+        "Caractérisation 1": {
+            "description": "Type de précipitation",
+            "sub_codes": {
+                "A": "pas de précipitations",
+                "B": "pluie",
+                "C": "neige fondante ou glace"
+            }
+        }
+    },
+
+    "DAA": {
+        "description": "Déformation",
+        "Caractérisation 1": {
+            "description": "Type de déformation",
+            "sub_codes": {
+                "A": "générale",
+                "B": "localisée"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la dimension",
+            "unit": "%"
+        }
+    },
+    "DAB": {
+        "description": "Fissure",
+        "Caractérisation 1": {
+            "description": "Nature de la fissure",
+            "sub_codes": {
+                "A": "micro-fissure",
+                "B": "fissure fermée",
+                "C": "fissure ouverte"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Orientation de la fissure",
+            "sub_codes": {
+                "A": "verticale",
+                "B": "horizontale",
+                "C": "complexe",
+                "D": "inclinée",
+                "E": "départ à partir d'un point (fissure en forme d'étoile)"
+            }
+        },
+        "Quantification 1": {
+            "description": "Largeur de la fissure",
+            "unit": "mm"
+        }
+    },
+    "DAC": {
+        "description": "Rupture/effondrement",
+        "Caractérisation 1": {
+            "description": "Nature du défaut",
+            "sub_codes": {
+                "A": "rupture",
+                "B": "effondrement partiel",
+                "C": "effondrement"
+            }
+        },
+        "Quantification 1": {
+            "description": "Longueur du défaut observé",
+            "unit": "mm"
+        }
+    },
+    "DAD": {
+        "description": "Briquetage ou éléments de maçonnerie défectueux",
+        "Caractérisation 1": {
+            "description": "Importance du déplacement",
+            "sub_codes": {
+                "A": "déplacé",
+                "B": "pièces manquantes",
+                "C": "effondrement"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Si pièces manquantes",
+            "sub_codes": {
+                "A": "autre couche visible de briquetage ou d'élément de maçonnerie",
+                "B": "rien de visible"
+            }
+        }
+    },
+    "DAE": {
+        "description": "Mortier manquant",
+        "Quantification 1": {
+            "description": "Profondeur",
+            "unit": "mm"
+        }
+    },
+    "DAF": {
+        "description": "Dégradation de surface",
+        "Caractérisation 1": {
+            "description": "Type de dégradation",
+            "sub_codes": {
+                "A": "rugosité accrue",
+                "B": "écaillage",
+                "C": "granulats exposés",
+                "D": "granulats déchaussés",
+                "E": "granulats manquants",
+                "F": "armature visible",
+                "G": "armature dépassant de la surface",
+                "H": "armature corrodée",
+                "I": "paroi manquante",
+                "J": "produits corrosifs sur la surface",
+                "K": "revêtement cloqué ou renflement interne du revêtement",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Cause de la dégradation",
+            "sub_codes": {
+                "A": "mécanique",
+                "B": "chimique - générale",
+                "C": "chimique - endommagement de la partie supérieure de la cunette ou au-dessus",
+                "D": "chimique - endommagement de la partie inférieure de la cunette",
+                "E": "aucune cause évidente",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        }
+    },
+    "DAG": {
+        "description": "Branchement pénétrant",
+        "Quantification": {
+            "description": "Profondeur d'intrusion",
+            "unit": "mm"
+        }
+    },
+    "DAH": {
+        "description": "Raccordement défectueux",
+        "Caractérisation 1": {
+            "description": "Type de défaut",
+            "sub_codes": {
+                "A": "position incorrecte",
+                "B": "vide entre l'extrémité de la conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection",
+                "C": "vide partiel entre l'extrémité de la conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection",
+                "D": "conduite de raccordement endommagée",
+                "E": "conduite de raccordement obturée",
+                "Z": "autre"
+            }
+        }
+    },
+    "DAI": {
+        "description": "Joint d'étanchéité apparent",
+        "Caractérisation 1": {
+            "description": "Type de matériau d'étanchéité",
+            "sub_codes": {
+                "A": "anneau d'étanchéité",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "État de la boucle",
+            "sub_codes": {
+                "A": "visiblement déplacée mais ne dépassant pas dans la chambre",
+                "B": "pénétrant mais non rompu",
+                "C": "rompue"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la section transversale",
+            "unit": "%"
+        }
+    },
+    "DAJ": {
+        "description": "Déplacement d'assemblage",
+        "Caractérisation 1": {
+            "description": "Sens du déplacement",
+            "sub_codes": {
+                "A": "vertical",
+                "B": "horizontal",
+                "C": "angulaire"
+            }
+        },
+        "Quantification 1": {
+            "description": "Distance de déplacement",
+            "unit": "mm"
+        }
+    },
+    "DAK": {
+        "description": "Observation relative au revêtement",
+        "Caractérisation 1": {
+            "description": "Nature de l'observation",
+            "sub_codes": {
+                "A": "le revêtement de la canalisation s'est détaché",
+                "B": "décoloration du revêtement",
+                "C": "extrémité du revêtement défectueuse",
+                "D": "pli du revêtement",
+                "E": "revêtement cloqué ou renflement interne du revêtement",
+                "F": "renflement externe",
+                "G": "séparation du filme interne et du revêtement",
+                "H": "détachement du couvre-joint",
+                "I": "fissure ou fente (y compris la rupture de soudure)",
+                "J": "trou dans le revêtement",
+                "K": "défaut de raccordement entre deux revêtements",
+                "L": "le matériau de revêtement semble mou",
+                "M": "manque de résine dans le stratifié",
+                "N": "défaut d'étanchéité entre l'extrémité du revêtement et la conduite d'accueil ou le regard de visite",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "L'orientation de l'observation",
+            "sub_codes": {
+                "A": "verticale",
+                "B": "horizontale",
+                "C": "complexe",
+                "D": "hélicoïdal"
+            }
+        },
+        "Quantification 1": {
+            "description": "Réduction de la surface de la section transversale",
+            "unit": "% ou mm"
+        }
+    },
+    "DAL": {
+        "description": "Réparation défectueuse",
+        "Caractérisation 1": {
+            "description": "Type de défaut",
+            "sub_codes": {
+                "A": "paroi manquante",
+                "B": "une reprise bouchant un trou délibérément pratiqué dans la paroi de la canalisation est devenu défectueuse",
+                "C": "Détachement du matériau de réparation de la conduite d'accueil",
+                "D": "Matériau de réparation manquant sur la surface de contact",
+                "E": "Excès de matériau de réparation constituant un obstacle",
+                "F": "Trou dans le matériau de réparation",
+                "G": "Fissure dans le matériau de réparation",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "La réduction de la surface de la section transversale",
+            "unit": "% ou mm"
+        }
+    },
+    "DAM": {
+        "description": "Défaut de soudage",
+        "Caractérisation 1": {
+            "description": "Orientation du défaut",
+            "sub_codes": {
+                "A": "vertical",
+                "B": "horizontal",
+                "C": "inclinée"
+            }
+        }
+    },
+    "DAN": {
+        "description": "Paroi poreuse"
+    },
+    "DAO": {
+        "description": "Sol visible par le défaut"
+    },
+    "DAP": {
+        "description": "Vide visible par le défaut"
+    },
+    "DAQ": {
+        "description": "Système de descente défectueux",
+        "Caractérisation 1": {
+            "description": "Type de défaut",
+            "sub_codes": {
+                "A": "échelon déboîté",
+                "B": "échelon manquant",
+                "C": "échelon corrodé",
+                "D": "échelon faussé",
+                "E": "enrobage plastique brisé",
+                "F": "main-courante de l'échelle corrodée",
+                "G": "support de l'échelle déboîté",
+                "H": "support de l'échelle manquant",
+                "I": "support de l'échelle corrodé",
+                "J": "montant de l'échelle corrodé",
+                "K": "trou dans la paroi défectueux",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Nombre de marches ou de trous dans la paroi défectueux",
+            "unit": ""
+        }
+    },
+    "DAR": {
+        "description": "Tampon et cadre défectueux",
+        "Caractérisation 1": {
+            "description": "Type de défaut",
+            "sub_codes": {
+                "A": "tampon cassé",
+                "B": "tampon oscillant",
+                "C": "tampon manquant",
+                "D": "cadre brisé",
+                "E": "cadre descellé",
+                "F": "cadre manquant",
+                "G": "tampon au-dessous du niveau de la surface",
+                "H": "tampon au-dessus du niveau de la surface",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Différence de niveau",
+            "unit": "mm"
+        }
+    },
+    "DBA": {
+        "description": "Racines",
+        "Caractérisation 1": {
+            "description": "Type de racine",
+            "sub_codes": {
+                "A": "grosse racine isolée",
+                "B": "radicelles",
+                "C": "ensemble complexe de racines"
+            }
+        }
+    },
+    "DBB": {
+        "description": "Dépôts adhérents",
+        "Caractérisation 1": {
+            "description": "Type de matériau",
+            "sub_codes": {
+                "A": "concrétions",
+                "B": "graisse",
+                "C": "encrassement",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Épaisseur des dépôts",
+            "unit": "mm"
+        }
+    },
+    "DBC": {
+        "description": "Dépôts",
+        "Caractérisation 1": {
+            "description": "Type de matériau",
+            "sub_codes": {
+                "A": "fin",
+                "B": "grossier",
+                "C": "dur ou compacté",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Profondeur du matériau",
+            "unit": "mm"
+        }
+    },
+    "DBD": {
+        "description": "Entrée de terre"
+    },
+    "DBE": {
+        "description": "Autres obstacles",
+        "Caractérisation 1": {
+            "description": "Description de l'obstruction",
+            "sub_codes": {
+                "A": "briquetage ou élément de maçonnerie détaché",
+                "B": "fragments de canalisation brisés",
+                "C": "autre objet",
+                "D": "obstacle dépassant de la paroi",
+                "E": "obstacle coincé dans l'assemblage",
+                "F": "obstacle traversant en provenance d'un raccordement ou une conduite de raccordement",
+                "G": "conduites externes ou câbles insérés dans la structure",
+                "H": "obstacle intégré à la structure",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Dimension maximale de l'obstacle",
+            "unit": "mm"
+        }
+    },
+    "DBF": {
+        "description": "Infiltration",
+        "Caractérisation 1": {
+            "description": "Importance de l'infiltration",
+            "sub_codes": {
+                "A": "suintement",
+                "B": "goutte à goutte",
+                "C": "écoulement",
+                "D": "jaillissement"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Processus d'infiltration",
+            "sub_codes": {
+                "A": "à travers la paroi du regard de visite ou de la boîte d'inspection",
+                "B": "à travers l'espace entre une conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection au niveau du radier",
+                "C": "à travers l'espace entre une conduite de raccordement et la paroi du regard de visite ou de la boîte d'inspection au-dessus de la banquette"
+            }
+        }
+    },
+    "DBG": {
+        "description": "Exfiltration"
+    },
+    "DBH": {
+        "description": "Vermine",
+        "Caractérisation 1": {
+            "description": "Type d'animal",
+            "sub_codes": {
+                "A": "rat",
+                "B": "cafard",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Emplacement de la vermine",
+            "sub_codes": {
+                "A": "dans le regard de visite ou la boîte d'inspection",
+                "B": "dans un raccordement",
+                "C": "dans un assemblage ouvert",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Nombre d'animaux observés à un emplacement précis",
+            "unit": ""
+        }
+    },
+    "DCA": {
+        "description": "Raccordement",
+        "Caractérisation 1": {
+            "description": "Type de raccordement",
+            "sub_codes": {
+                "A": "raccordement dans la banquette",
+                "B": "chute dans la cunette",
+                "C": "chute accompagnée verticale externe",
+                "D": "chute accompagnée verticale interne",
+                "E": "chute accompagnée inclinée externe",
+                "F": "canalisation d'aération",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Disposition de la banquette",
+            "sub_codes": {
+                "A": "cunette dans la banquette",
+                "B": "le branchement s'écoule sur la banquette",
+                "C": "cunette accompagnée",
+                "D": "conduite sous la banquette",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Référence de la conduite de raccordement",
+            "unit":""
+        },
+        "Quantification 2": {
+            "description": "Référence du noeud suivant",
+            "unit": ""
+        }
+    },
+    "DCB": {
+        "description": "Réparation ponctuelle",
+        "Caractérisation 1": {
+            "description": "Type de réparation",
+            "sub_codes": {
+                "A": "remplacement d'une partie de la paroi",
+                "B": "revêtement localisé d'un regard de visite ou d'une boîte d'inspection",
+                "C": "injection de matériau d'étanchéité",
+                "D": "trou réparé",
+                "E": "revêtement localisé de raccordement (par exemple, «chapeau»)",
+                "F": "autre réparation de raccordement",
+                "Z": "autre"
+            }
+        }
+    },
+    "DCG": {
+        "description": "Conduite de raccordement",
+        "Caractérisation 1": {
+            "description": "Forme",
+            "sub_codes": {
+                "A": "circulaire",
+                "B": "rectangulaire",
+                "C": "ovoïde",
+                "D": "en U — radier demi-circulaire, dessus plat et pieds droits parallèles",
+                "E": "en arc — voûte demi-circulaire, radier plat et pieds droits parallèles",
+                "F": "ovale — radier et voûte demi-circulaires (de même diamètre) et pieds droits parallèles",
+                "L": "section locale définie par l'autorité responsable (l'autorité responsable peut définir plusieurs codes de ce type, tous précédés d'un X)",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Le raccordement est entrant ou sortant, ou a été obturé",
+            "sub_codes": {
+                "A": "le raccordement aboutit dans le regard de visite ou la boîte d'inspection",
+                "B": "le raccordement sort du regard de visite ou de la boîte d'inspection",
+                "C": "Obturé"
+            }
+        },
+        "Quantification 1": {
+            "description": "Hauteur de la canalisation entrante",
+            "unit":"mm"
+        },
+        "Quantification 2": {
+            "description": "Largeur de la canalisation entrante",
+            "unit":"mm"
+        }
+    },
+    "DCH": {
+        "description": "Banquette",
+        "Caractérisation 1": {
+            "description": "Les informations suivantes doivent être enregistrées",
+            "sub_codes": {
+                "A": "banquette défectueuse",
+                "B": "banquette correcte",
+                "C": "aucune banquette"
+            }
+        }
+    },
+    "DCI": {
+        "description": "Cunette",
+        "Caractérisation 1": {
+            "description": "Les informations suivantes doivent être enregistrées",
+            "sub_codes": {
+                "A": "cunette défectueuse",
+                "B": "cunette correcte",
+                "C": "aucune cunette"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Autres informations",
+            "sub_codes": {
+                "A": "La cunette se rétrécit (dans le sens de l'écoulement)",
+                "B": "La cunette s'élargit (dans le sens de l'écoulement)",
+                "C": "La cunette a un point haut",
+                "D": "La cunette a un point bas"
+            }
+        },
+        "Quantification 1": {
+            "description": "Largeur de la cunette",
+            "unit":"mm"
+        },
+        "Quantification 2": {
+            "description": "Hauteur de la cunette",
+            "unit":"mm"
+        }
+    },
+    "DCJ": {
+        "description": "Chaînes/barres de sécurité",
+        "Caractérisation 1": {
+            "description": "Les informations suivantes doivent être enregistrées",
+            "sub_codes": {
+                "A": "chaîne de sécurité présente sans aucun défaut",
+                "B": "chaîne de sécurité manquante (traces indiquant qu'une chaîne était installée à l'origine)",
+                "C": "chaîne de sécurité défectueuse",
+                "D": "chaîne de sécurité en place mais couverte de débris",
+                "E": "barre de sécurité présente sans aucun défaut",
+                "F": "barre de sécurité manquante (traces indiquant qu'une barre était installée à l'origine)",
+                "G": "barre de sécurité défectueuse",
+                "H": "barre de sécurité en place mais couverte de débris"
+            }
+        }
+    },
+    "DCK": {
+        "description": "Trop-plein (séparateur de flot)",
+        "Caractérisation 1": {
+            "description": "Type de régulation",
+            "sub_codes": {
+                "A": "déversoir",
+                "B": "siphon",
+                "C": "orifice",
+                "D": "régulateur de tourbillons",
+                "E": "vanne d'arrêt",
+                "F": "vanne d'arrêt actionnée par flotteur",
+                "G": "canal jaugeur (par exemple venturi)",
+                "H": "soupape à clapets",
+                "I": "écrans",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Dispositif destiné à contrôler",
+            "sub_codes": {
+                "A": "l'écoulement continu",
+                "B": "le trop-plein"
+            }
+        }
+    },
+    "DCL": {
+        "description": "Autre canalisation d'eaux usées aboutissant dans le regard",
+        "Caractérisation 1": {
+            "description": "Accès à la canalisation",
+            "sub_codes": {
+                "A": "pas d'accès à la canalisation",
+                "B": "accès assuré — tampon en place",
+                "C": "accès assuré — tampon manquant"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "La canalisation est :",
+            "sub_codes":{
+                "A": "défectueuse",
+                "B": "non défectueuse"
+            }
+        }
+    },
+    "DCM": {
+        "description": "Piège à gravier sous le tampon",
+        "Caractérisation 1": {
+            "description": "Les informations suivantes doivent être enregistrées",
+            "sub_codes": {
+                "A": "piège présent sans aucun défaut",
+                "B": "piège manquant (traces indiquant qu'il était installé à l'origine)",
+                "C": "piège défectueux"
+            }
+        }
+    },
+    "DCN": {
+        "description": "Bassin collecteur de vase sur le radier",
+        "Caractérisation 1": {
+            "description": "Les informations suivantes doivent être enregistrées",
+            "sub_codes": {
+                "A": "bassin non défectueux",
+                "B": "bassin défectueux"
+            }
+        }
+    },
+    "DCO": {
+        "description": "Section transversale",
+        "Caractérisation 1": {
+            "description": "Forme de la section transversale",
+            "sub_codes": {
+                "A": "circulaire",
+                "B": "rectangulaire",
+                "X.": "section locale — code à spécifier par l'autorité responsable",
+                "Z": "autre" 
+            }
+        },
+        "Quantification 1": {
+            "description": "Longueur de la section",
+            "unit": "mm"
+        },
+        "Quantification 2": {
+            "description": "Largeur de la section",
+            "unit": "mm"
+        }
+    },
+    "DDA":{
+        "description": "Photographie générale"
+    },
+    "DDB":{
+        "description": "Remarque générale"
+    },
+    "DDC": {
+        "description": "Inspection terminée avant la fin",
+        "Caractérisation 1": {
+            "description": "Raison de l'interruption",
+            "sub_codes": {
+                "A": "impossible d'ôter le tampon",
+                "B": "obstruction",
+                "C": "niveau d'eau trop élevé",
+                "D": "panne de l'équipement",
+                "Z": "autre"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "D'autres caractérisations comme ci-après",
+            "sub_codes": {
+                "A": "objectif de l'inspection atteint avant la fin",
+                "B": "inspection terminée sur les instructions de l'autorité responsable",
+                "Z": "autre"
+            }
+        }
+    },
+    "DDD":{
+        "description": "Niveau d'eau"
+    },
+    "DDE": {
+        "description": "Écoulement d'une conduite de raccordement",
+        "Caractérisation 1": {
+            "description": "L'écoulement des eaux usées provenant de la canalisation de raccordement est :",
+            "sub_codes": {
+                "A": "clair",
+                "B": "présente un aspect discontinu",
+                "C": "trouble",
+                "D": "coloré",
+                "E": "trouble et coloré"
+            }
+        },
+        "Caractérisation 2":{
+            "description":"La conduite de raccordement est :",
+            "sub_codes": {
+                "A": "mal raccordée car les eaux usées se déversent dans un branchement ou un collecteur d'eaux de surface",
+                "B": "mal raccordée car les eaux de surface se déversent dans un branchement ou un collecteur d'eaux usées",
+                "C": "aucun mauvais raccordement observé"
+            }
+        },
+        "Quantification 1": {
+            "description" : "Niveau d'eau dans la conduite de raccordement",
+            "unit": "%"
+        }
+    },
+    "DDF": {
+        "description": "Atmosphère au sein de la canalisation",
+        "Caractérisation 1": {
+            "description": "Type de danger détecté",
+            "sub_codes": {
+                "A": "manque d'oxygène",
+                "B": "sulfure d'hydrogène",
+                "C": "méthane",
+                "Z": "autre"
+            }
+        },
+        "Quantification 1": {
+            "description": "Pourcentage de gaz dans l'atmosphère de la canalisation",
+            "unit": "%"
+        },
+        "Quantification 2": {
+            "description": "Concentration du gaz dans l'atmosphère de la canalisation",
+            "unit": "ppm"
+        }
+    },
+    "DDG": {
+        "description": "Perte de visibilité",
+        "Caractérisation 1": {
+            "description": "Raison de l'obstruction",
+            "sub_codes": {
+                "A": "la caméra est sous l'eau",
+                "B": "vase",
+                "C": "vapeur",
+                "Z": "autre"
+            }
+        }
+    },
+    "CEA": {
+        "description": "Référence de vidéo",
+        "Quantification 1": {
+            "description": "Numéro de référence du volume, du film, de la bande ou du CD",
+            "unit": ""
+        }
+    },
+    "CEB": {
+        "description": "Référence de photographie",
+        "Quantification 1": {
+            "description": "Numéro de référence du film ou du CD",
+            "unit": ""
+        }
+    },
+    "CED": {
+        "description": "Matériau",
+        "Caractérisation 1": {
+            "description": "Matériau constituant la structure du collecteur",
+            "sub_codes": {
+                "AA": "Amiante-ciment",
+                "AB": "Bitume",
+                "AC": "Fibres projetées",
+                "AD": "Briquetage",
+                "AE": "Grès",
+                "AF": "Mortier de ciment",
+                "AG": "Béton",
+                "AH": "Béton armé",
+                "AI": "Béton projeté",
+                "AJ": "Segments de béton",
+                "AK": "Fibres-ciment",
+                "AL": "Plastiques renforcés de fibres",
+                "AM": "Fonte",
+                "AN": "Fonte grise",
+                "AO": "Fonte ductile",
+                "AP": "Acier",
+                "AQ": "Type non identifié de fer ou d'acier",
+                "AR": "Maçonnerie (appareillée)",
+                "AS": "Maçonnerie (non appareillée)",
+                "AT": "Époxy",
+                "AU": "Polyester",
+                "AV": "Polyéthylène",
+                "AW": "Polypropylène",
+                "AX": "PVC-U",
+                "AY": "Type non identifié de plastique",
+                "AZ": "Matériau non identifié",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        }
+    },
+    "CEF": {
+        "description": "Longueur unitaire de chambre",
+        "Quantification 1": {
+            "description": "Longueur des anneaux préfabriqués individuels qui constituent le regard de visite ou la boîte d'inspection",
+            "unit": "mm"
+        }
+    },
+    "CEG": {
+        "description": "Précipitations",
+        "Caractérisation 1": {
+            "description": "Type de précipitation",
+            "sub_codes": {
+                "A": "pas de précipitations",
+                "B": "pluie",
+                "C": "neige fondante ou glace"
+            }
+        }
+    },
+    "CEH": {
+        "description": "Types de système de descente",
+        "Caractérisation 1": {
+            "description": "Type de système de descente disponible",
+            "sub_codes": {
+                "A": "échelons simples — marches suffisamment larges pour poser un pied",
+                "B": "échelons doubles — marches suffisamment larges pour poser deux pieds",
+                "C": "échelle",
+                "D": "trous dans la paroi",
+                "E": "rien",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        },
+        "Caractérisation 2": {
+            "description": "Matériau constituant les échelons",
+            "sub_codes": {
+                "A": "fer",
+                "B": "fer galvanisé",
+                "C": "acier inoxydable",
+                "D": "métal enrobé de plastique",
+                "E": "plastique",
+                "F": "aluminium",
+                "Z": "autre — il convient de noter les autres informations dans les remarques"
+            }
+        }
+    }
+}

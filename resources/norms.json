@@ -1,0 +1,915 @@
+{
+    "B01": {
+        "AAA": {
+            "def": "Réf. tronçon",
+            "sub_codes": {}
+        },
+        "AAB": {
+            "def": "Réf. noeud de départ",
+            "sub_codes": {}
+        },
+        "AAC": {
+            "def": "Coordonnées du noeud de départ",
+            "sub_codes": {}
+        },
+        "AAD": {
+            "def": "Réf. noeud 1",
+            "sub_codes": {}
+        },
+        "AAE": {
+            "def": "Coordonnées du noeud 1",
+            "sub_codes": {}
+        },
+        "AAF": {
+            "def": "Réf. noeud 2",
+            "sub_codes": {}
+        },
+        "AAG": {
+            "def": "Coordonnées du noeud 2",
+            "sub_codes": {}
+        },
+        "AAH": {
+            "def": "Emplacement longitudinal du point de départ de la canalisation latérale",
+            "sub_codes": {}
+        },
+        "AAI": {
+            "def": "Emplacement circonférentiel du point de départ de la canalisation latérale (Position horaire)",
+            "sub_codes": {}
+        },
+        "AAJ": {
+            "def": "Emplacement",
+            "sub_codes": {}
+        },
+        "AAK": {
+            "def": "Sens de l'écoulement",
+            "sub_codes": {
+                "A": "en aval",
+                "B": "en amont",
+                "C": "inconnu"
+                }
+        },
+        "AAL": {
+            "def": "Type d'emplacement",
+            "sub_codes": {
+                "A": "sous une route",
+                "B": "sous un trottoir",
+                "C": "sous l'accotement d'une route",
+                "D": "dans une autre zone piétonnière",
+                "E": "dans un champ",
+                "F": "sous une propriété bâtie",
+                "G": "sous des jardins",
+                "H": "sous un bâtiment permanent",
+                "I": "sous un terrain boisé",
+                "J": "accès difficile (par exemple autoroute ou voie ferrée en service)",
+                "K": "sous une voie navigable",
+                "X.": "type spécial défini par l'autorité responsable (l'autorité responsable peut définir plusieurs codes précédés d'un X (par exemple XA))",
+                "Z": "autre — voir remarque générale 1"
+            }
+        },
+        "AAM": {
+            "def": "Autorité responsable",
+            "sub_codes": {}
+        },
+        "AAN": {
+            "def": "Ville ou village",
+            "sub_codes": {}
+        },
+        "AAO": {
+            "def": "Quartier",
+            "sub_codes": {}
+        },
+        "AAP": {
+            "def": "Nom du réseau d'assainissement",
+            "sub_codes": {}
+        },
+        "AAQ": {
+            "def": "Propriété foncière",
+            "sub_codes": {
+                "A": "bien public",
+                "B": "bien privé",
+                "C": "inconnu"}
+        },
+        "AAT": {
+            "def": "Réf. noeud 3",
+            "sub_codes": {}
+        },
+        "AAU": {
+            "def": "Coordonnées du noeud 3",
+            "sub_codes": {}
+        },
+        "AAV": {
+            "def": "Point de départ de l'inspection latérale",
+            "sub_codes": {
+                "A": "le raccordement au collecteur principal",
+                "B": "le troisième noeud"
+            }
+        },
+        "ADE": {
+            "def": "Remarques générales 1",
+            "sub_codes": {}
+        },
+
+        "CAA": {
+            "def": "Réf. noeud",
+            "sub_codes": {}
+        },
+        "CAB": {
+            "def": "Coordonnées du noeud",
+            "sub_codes": {}
+        },
+        "CAJ": {
+            "def": "Emplacement",
+            "sub_codes": {}
+        },
+        "CAL": {
+            "def": "Type d'emplacement",
+            "sub_codes": {
+                "A": "sous une route",
+                "B": "sous un trottoir",
+                "C": "sous l'accotement d'une route",
+                "D": "dans une autre zone piétonnière",
+                "E": "dans un champ",
+                "F": "sous une propriété bâtie",
+                "G": "sous des jardins",
+                "H": "sous un bâtiment permanent",
+                "I": "sous un terrain boisé",
+                "J": "accès difficile (par exemple autoroute ou voie ferrée en service)",
+                "K": "sous une voie navigable",
+                "X.": "type spécial défini par l'autorité responsable",
+                "Z": "autre — voir remarque générale 1"
+            }
+        },
+        "CAM": {
+            "def": "Autorité responsable",
+            "sub_codes": {}
+        },
+        "CAN": {
+            "def": "Ville ou village",
+            "sub_codes": {}
+        },
+        "CAO": {
+            "def": "Quartier",
+            "sub_codes": {}
+        },
+        "CAP": {
+            "def": "Nom du réseau d'assainissement",
+            "sub_codes": {}
+        },
+        "CAQ": {
+            "def": "Propriété foncière",
+            "sub_codes": {
+                "A": "bien public",
+                "B": "bien privé",
+                "C": "inconnu"}
+        },
+        "CAR": {
+            "def": "Type de noeud",
+            "sub_codes": {
+                "A": "regard de visite",
+                "B": "boîte d'inspection",
+                "C": "orifice de passage de la lampe",
+                "D": "déversoir",
+                "E": "orifice de nettoyage",
+                "F": "siphon au niveau d'une boîte d'inspection",
+                "G": "siphon au niveau d'un orifice de visite",
+                "H": "siphon sans accès",
+                "X.": "type spécial défini par l'autorité responsable",
+                "Z": "autre — voir remarque générale 1"
+            }
+        },
+        "CAS": {
+            "def": "Niveau du tampon",
+            "sub_codes": {}
+        },
+        "CDE": {
+            "def": "Remarques générales 1",
+            "sub_codes": {}
+        }
+    },
+    "B02": {
+        "ABA": {
+            "def": "Norme utilisée",
+            "sub_codes": {}
+        },
+        "ABB": {
+            "def": "Système de codage initial",
+            "sub_codes": {}
+        },
+        "ABC": {
+            "def": "Point de référence longitudinal",
+            "sub_codes": {
+                "A": "la face intérieure de la paroi du noeud de départ (regard de visite ou boîte d'inspection, déversoir, etc.) au point où le branchement ou le collecteur se raccorde sur la paroi",
+                "B": "l'intrados du tronçon à l'intérieur du noeud de départ",
+                "C": "le centre du regard de visite ou de la boîte d'inspection de départ",
+                "D": "le point central des canalisations entrantes et sortantes, mesuré le long de la cunette",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "ABE": {
+            "def": "Méthode de l'inspection",
+            "sub_codes": {
+                "A": "inspection directe du branchement ou du collecteur par un inspecteur se déplaçant dans la canalisation",
+                "B": "inspection par une télécaméra circulant dans la canalisation",
+                "C": "inspection à partir du regard de visite ou de la boîte d'inspection uniquement"
+            }
+        },
+        "ABF": {
+            "def": "Date de l'inspection",
+            "sub_codes": {}
+        },
+        "ABG": {
+            "def": "Heure l'inspection",
+            "sub_codes": {}
+        },
+        "ABH": {
+            "def": "Nom de l'inspecteur",
+            "sub_codes": {}
+        },
+        "ABI": {
+            "def": "Référence de fonction de l'inspecteur",
+            "sub_codes": {}
+        },
+        "ABJ": {
+            "def": "Référence de fonction de l'employeur",
+            "sub_codes": {}
+        },
+        "ABK": {
+            "def": "Support de stockage des images vidéo",
+            "sub_codes": {
+                "A": "cassette vidéo VHS",
+                "B": "CD vidéo",
+                "C": "DVD vidéo",
+                "D": "CD de données",
+                "E": "DVD de données",
+                "F": "Disque dur portable",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "ABL": {
+            "def": "Format de stockage des photographies",
+            "sub_codes": {
+                "A": "image fixes",
+                "B": "hors d'usage",
+                "C": "Windows Meta File — WMF",
+                "D": "Graphic Image File — GIF",
+                "E": "JPEG",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "ABM": {
+            "def": "Système de position sur la bande vidéo",
+            "sub_codes": {
+                "A": "la durée d'enregistrement en heures et en minutes depuis le début de la bande",
+                "B": "un compteur numérique dépendant de la machine",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "ABN": {
+            "def": "Réf. photo",
+            "sub_codes": {}
+        },
+        "ABO": {
+            "def": "Réf. vidéo",
+            "sub_codes": {}
+        },
+        "ABP": {
+            "def": "Objet de l'inspection",
+            "sub_codes": {
+                "A": "contrôle final d'une nouvelle construction",
+                "B": "fin de la période de garantie",
+                "C": "inspection de routine de l'état",
+                "D": "problème structurel suspecté",
+                "E": "problème opérationnel suspecté",
+                "F": "problème d'infiltration suspecté",
+                "G": "contrôle final de travaux de rénovation ou de réparation",
+                "H": "transfert de propriété",
+                "I": "planification d'investissement",
+                "J": "étude par échantillon",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "ABQ": {
+            "def": "Étendue d'inspection prévue",
+            "sub_codes": {}
+        },
+        "ABR": {
+            "def": "Format d'images vidéo",
+            "sub_codes": {
+                "A": "Type fixe sur support (par exemple, les formats de bande vidéo)",
+                "B": "MPEG1",
+                "C": "MPEG2",
+                "D": "MPEG4",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "ABS": {
+            "def": "Nom de fichier d'images vidéo",
+            "sub_codes": {}
+        },
+        "ABT": {
+            "def": "Étape de l'inspection",
+            "sub_codes": {
+                "A": "de l'autorité responsable à l'inspecteur",
+                "B": "de l'inspecteur à l'autorité responsable pour étude",
+                "C": "dans les mains de l'autorité responsable après étude",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "ADE": {
+            "def": "Remarques générales 2",
+            "sub_codes": {}
+        },
+
+        "CBA": {
+            "def": "Norme utilisée",
+            "sub_codes": {}
+        },
+        "CBB": {
+            "def": "Système de codage initial",
+            "sub_codes": {}
+        },
+        "CBC": {
+            "def": "Point de référence vertical",
+            "sub_codes": {
+                "A": "radier de la conduite sortante la plus basse",
+                "B": "tampon",
+                "C": "repère national",
+                "D": "repère local",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBD": {
+            "def": "Point de référence circonférentiel",
+            "sub_codes": {
+                "A": "la conduite sortante la plus basse est en position midi",
+                "B": "la conduite sortante la plus basse est en position 6 heures",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBE": {
+            "def": "Méthode d'inspection",
+            "sub_codes": {
+                "A": "inspection directe du regard de visite ou de la boîte d'inspection par un inspecteur",
+                "B": "inspection par une télécaméra circulant dans la canalisation",
+                "C": "inspection à partir de la surface uniquement",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBF": {
+            "def": "Date d'inspection",
+            "sub_codes": {}
+        },
+        "CBG": {
+            "def": "Heure d'inspection",
+            "sub_codes": {}
+        },
+        "CBH": {
+            "def": "Nom de l'inspecteur",
+            "sub_codes": {}
+        },
+        "CBI": {
+            "def": "Référence de fonction de l'inspecteur",
+            "sub_codes": {}
+        },
+        "CBJ": {
+            "def": "Référence de fonction de l'employeur",
+            "sub_codes": {}
+        },
+        "CBK": {
+            "def": "Stockage des images vidéo",
+            "sub_codes": {
+                "A": "cassette vidéo VHS",
+                "B": "CD vidéo",
+                "C": "DVD vidéo",
+                "D": "CD de données",
+                "E": "DVD de données",
+                "F": "Disque dur portable",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBL": {
+            "def": "Format de stockage des photographies",
+            "sub_codes": {
+                "A": "images fixes",
+                "B": "hors d'usage",
+                "C": "Windows Meta File — WMF",
+                "D": "Graphic Image File — GIF",
+                "E": "JPEG",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBM": {
+            "def": "Système d'enregistrement de la position sur bande vidéo",
+            "sub_codes": {
+                "A": "la durée d'enregistrement en heures et en minutes depuis le début de la bande",
+                "B": "un compteur numérique dépendant de la machine",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBN": {
+            "def": "Réf. photo",
+            "sub_codes": {}
+        },
+        "CBO": {
+            "def": "Réf. vidéo",
+            "sub_codes": {}
+        },
+        "CBP": {
+            "def": "Objet de l'inspection",
+            "sub_codes": {
+                "A": "contrôle final d'une nouvelle construction",
+                "B": "fin de la période de garantie",
+                "C": "inspection de routine de l'état",
+                "D": "problème structurel suspecté",
+                "E": "problème opérationnel suspecté",
+                "F": "problème d'infiltration suspecté",
+                "G": "contrôle final de travaux de rénovation ou de réparation",
+                "H": "transfert de propriété",
+                "I": "planification d'investissement",
+                "J": "étude par échantillon",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBR": {
+            "def": "Format d'images vidéo",
+            "sub_codes": {
+                "A": "Type fixe sur support (par exemple, les formats de bande vidéo)",
+                "B": "MPEG1",
+                "C": "MPEG2",
+                "D": "MPEG4",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CBS": {
+            "def": "Nom de fichier d'images vidéo",
+            "sub_codes": {}
+        },
+        "CBT": {
+            "def": "Étape de l'inspection",
+            "sub_codes": {
+                "A": "de l'autorité responsable à l'inspecteur",
+                "B": "de l'inspecteur à l'autorité responsable pour étude",
+                "C": "dans les mains de l'autorité responsable après étude",
+                "Z": "autre — voir remarque générale 2"
+            }
+        },
+        "CDE": {
+            "def": "Remarques générales 2",
+            "sub_codes": {}
+        }
+    },
+    "B03": {
+        "ACA": {
+            "def": "Forme (canalisation)",
+            "sub_codes": {
+                "A": "circulaire",
+                "B": "rectangulaire",
+                "C": "ovoïde",
+                "D": "en U — radier demi-circulaire, dessus plat et pieds droits parallèles",
+                "E": "en arc — voûte demi-circulaire, radier plat et pieds droits parallèles",
+                "F": "ovale — radier et voûte demi-circulaires (de même diamètre) et pieds droits parallèles",
+                "X.": "section locale définie par l'autorité responsable et précédée d'un X (par exemple, XA)",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "ACB": {
+            "def": "Hauteur (mm)",
+            "sub_codes": {}
+        },
+        "ACC": {
+            "def": "Largeur (mm)",
+            "sub_codes": {}
+        },
+        "ACD": {
+            "def": "Matériau",
+            "sub_codes": {
+                "AA": "Amiante-ciment",
+                "AB": "Bitume",
+                "AC": "Fibres projetées",
+                "AD": "Briquetage",
+                "AE": "Grès",
+                "AF": "Mortier de ciment",
+                "AG": "Béton",
+                "AH": "Béton armé",
+                "AI": "Béton projeté",
+                "AJ": "Segments de béton",
+                "AK": "Fibres-ciment",
+                "AL": "Plastiques renforcés de fibres",
+                "AM": "Fonte",
+                "AN": "Fonte grise",
+                "AO": "Fonte ductile",
+                "AP": "Acier",
+                "AQ": "Type non identifié de fer ou d'acier",
+                "AR": "Maçonnerie (appareillée)",
+                "AS": "Maçonnerie (non appareillée)",
+                "AT": "Époxy",
+                "AU": "Polyester",
+                "AV": "Polyéthylène",
+                "AW": "Polypropylène",
+                "AX": "PVC-U",
+                "AY": "Type non identifié de plastique",
+                "AZ": "Matériau non identifié",
+                "Z": "autre — voir remarque générale 3"            
+            }
+        },
+        "ACE": {
+            "def": "Type de revêtement",
+            "sub_codes": {
+                "A": "revêtement intégré lors de la fabrication",
+                "B": "revêtement projeté",
+                "C": "revêtement polymérisé sur place",
+                "D": "revêtements segmentaires",
+                "E": "revêtement par tuyaux discontinus",
+                "F": "revêtement par tubage continu",
+                "G": "revêtement sans espace annulaire",
+                "H": "revêtement enroulé en spirale",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "ACF": {
+            "def": "Matériau de revêtement",
+            "sub_codes": {
+                "AA": "Amiante-ciment",
+                "AB": "Bitume",
+                "AC": "Fibres projetées",
+                "AD": "Briquetage",
+                "AE": "Grès",
+                "AF": "Mortier de ciment",
+                "AG": "Béton",
+                "AH": "Béton armé",
+                "AI": "Béton projeté",
+                "AJ": "Segments de béton",
+                "AK": "Fibres-ciment",
+                "AL": "Plastiques renforcés de fibres",
+                "AM": "Fonte",
+                "AN": "Fonte grise",
+                "AO": "Fonte ductile",
+                "AP": "Acier",
+                "AQ": "Type non identifié de fer ou d'acier",
+                "AR": "Maçonnerie (appareillée)",
+                "AS": "Maçonnerie (non appareillée)",
+                "AT": "Époxy",
+                "AU": "Polyester",
+                "AV": "Polyéthylène",
+                "AW": "Polypropylène",
+                "AX": "PVC-U",
+                "AY": "Type non identifié de plastique",
+                "AZ": "Matériau non identifié",
+                "Z": "autre — voir remarque générale 3"
+                }
+        },
+        "ACG": {
+            "def": "Longueur unitaire\nde conduite (m)",
+            "sub_codes": {}
+        },
+        "ACH": {
+            "def": "Profondeur\nnoeud de départ (m)",
+            "sub_codes": {}
+        },
+        "ACI": {
+            "def": "Profondeur\nnoeud d'arrivé (m)",
+            "sub_codes": {}
+        },
+        "ACJ": {
+            "def": "Type de branchement ou de collecteur",
+            "sub_codes": {
+                "A": "gravitaire",
+                "B": "conduite de relèvement",
+                "C": "tuyau d'aspiration"
+            }
+        },
+        "ACK": {
+            "def": "Utilisation du branchement ou du collecteur",
+            "sub_codes": {
+                "A": "branchement ou collecteur d'eaux usées uniquement",
+                "B": "branchement ou collecteur d'eaux de surface uniquement",
+                "C": "branchement ou collecteur de type unitaire",
+                "D": "branchement ou collecteur d'eaux usées industrielles",
+                "E": "cours d'eau en caniveau",
+                "F": "drainage souterrain ou agricole",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "ACL": {
+            "def": "Position stratégique",
+            "sub_codes": {}
+        },
+        "ACM": {
+            "def": "Nettoyage préalable",
+            "sub_codes": {
+                "A": "le branchement ou le collecteur a été nettoyé avant l'inspection",
+                "B": "le branchement ou le collecteur n'a pas été nettoyé avant l'inspection"
+            }
+        },
+        "ACN": {
+            "def": "Année de mise en service",
+            "sub_codes": {}
+        },
+        "ADE": {
+            "def": "Remarques générales 3",
+            "sub_codes": {}
+        },
+
+        "CCA": {
+            "def": "Forme de l'accès",
+            "sub_codes": {
+                "A": "rectangulaire",
+                "B": "circulaire",
+                "C": "triangulaire",
+                "D": "ovale",
+                "E": "hexagonale",
+                "F": "octogonale",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "CCB": {
+            "def": "Largeur de l'accès (mm)",
+            "sub_codes": {}
+        },
+        "CCC": {
+            "def": "Longueur de l'accès (mm)",
+            "sub_codes": {}
+        },
+        "CCD": {
+            "def": "Matériau",
+            "sub_codes": {
+                "AA": "Amiante-ciment",
+                "AB": "Bitume",
+                "AC": "Fibres projetées",
+                "AD": "Briquetage",
+                "AE": "Grès",
+                "AF": "Mortier de ciment",
+                "AG": "Béton",
+                "AH": "Béton armé",
+                "AI": "Béton projeté",
+                "AJ": "Segments de béton",
+                "AK": "Fibres-ciment",
+                "AL": "Plastiques renforcés de fibres",
+                "AM": "Fonte",
+                "AN": "Fonte grise",
+                "AO": "Fonte ductile",
+                "AP": "Acier",
+                "AQ": "Type non identifié de fer ou d'acier",
+                "AR": "Maçonnerie (appareillée)",
+                "AS": "Maçonnerie (non appareillée)",
+                "AT": "Époxy",
+                "AU": "Polyester",
+                "AV": "Polyéthylène",
+                "AW": "Polypropylène",
+                "AX": "PVC-U",
+                "AY": "Type non identifié de plastique",
+                "AZ":"Matériau non identifié",
+                "Z": "autre — voir remarque générale 3"
+                }
+        },
+        "CCG": {
+            "def": "Longueur unitaire des éléments de chambre (mm)",
+            "sub_codes": {}
+        },
+        "CCK": {
+            "def": "Utilisation du réseau d'assainissement",
+            "sub_codes": {
+                "A": "branchement ou collecteur d'eaux usées uniquement",
+                "B": "branchement ou collecteur d'eaux de surface uniquement",
+                "C": "branchement ou collecteur de type unitaire",
+                "D": "système du collecteur d'eaux usées industrielles",
+                "E": "cours d'eau avec ponceau",
+                "F": "le regard dessert deux réseaux, l'un véhiculant les eaux usées, l'autre les eaux de surface",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "CCL": {
+            "def": "Position stratégique",
+            "sub_codes": {}
+        },
+        "CCM": {
+            "def": "Nettoyage",
+            "sub_codes": {
+                "A": "le regard de visite ou la boîte d'inspection a été nettoyé avant l'inspection",
+                "B": "le regard de visite ou la boîte d'inspection n'a pas été nettoyé avant l'inspection"
+            }
+        },
+        "CCN": {
+            "def": "Année de mise en service",
+            "sub_codes": {}
+        },
+        "CCO": {
+            "def": "Forme du tampon",
+            "sub_codes": {
+                "A": "rectangulaire",
+                "B": "circulaire",
+                "C": "triangulaire",
+                "D": "ovale",
+                "E": "hexagonale",
+                "F": "octogonale",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "CCP": {
+            "def": "Matériau du tampon",
+            "sub_codes": {
+                "AA": "Amiante-ciment",
+                "AB": "Bitume",
+                "AC": "Fibres projetées",
+                "AD": "Briquetage",
+                "AE": "Grès",
+                "AF": "Mortier de ciment",
+                "AG": "Béton",
+                "AH": "Béton armé",
+                "AI": "Béton projeté",
+                "AJ": "Segments de béton",
+                "AK": "Fibres-ciment",
+                "AL": "Plastiques renforcés de fibres",
+                "AM": "Fonte",
+                "AN": "Fonte grise",
+                "AO": "Fonte ductile",
+                "AP": "Acier",
+                "AQ": "Type non identifié de fer ou d'acier",
+                "AR": "Maçonnerie (appareillée)",
+                "AS": "Maçonnerie (non appareillée)",
+                "AT": "Époxy",
+                "AU": "Polyester",
+                "AV": "Polyéthylène",
+                "AW": "Polypropylène",
+                "AX": "PVC-U",
+                "AY": "Type non identifié de plastique",
+                "AZ":"Matériau non identifié",
+                "Z": "autre — voir remarque générale 3"
+                }
+        },
+        "CCQ": {
+            "def": "Largeur du tampon (mm)",
+            "sub_codes": {}
+        },
+        "CCR": {
+            "def": "Longueur du tampon (mm)",
+            "sub_codes": {}
+        },
+        "CCS": {
+            "def": "Type de système de descente",
+            "sub_codes": {
+                "A": "échelons simples — marches suffisamment larges pour poser un pied",
+                "B": "échelons doubles — marches suffisamment larges pour poser deux pieds",
+                "C": "échelle",
+                "D": "trous dans la paroi",
+                "E": "rien",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "CCT": {
+            "def": "Matériau des échelons",
+            "sub_codes": {
+                "A": "fer",
+                "B": "fer galvanisé",
+                "C": "acier inoxydable",
+                "D": "métal enrobé de plastique",
+                "E": "plastique",
+                "F": "aluminium",
+                "Z": "autre — voir remarque générale 3"
+            }
+        },
+        "CDE": {
+            "def": "Remarques générales 3",
+            "sub_codes": {}
+        }
+    },
+    "B04": {
+        "ADA": {
+            "def": "Précipitations",
+            "sub_codes": {
+                "A": "pas de précipitations",
+                "B": "pluie",
+                "C": "neige fondante ou glace"
+            }
+        },
+        "ADB": {
+            "def": "Température",
+            "sub_codes": {
+                "A": "température au-dessus de zéro",
+                "B": "température au-dessous de zéro"
+            }
+        },
+        "ADC": {
+            "def": "Régulation de débit",
+            "sub_codes": {
+                "A": "aucune mesure prise",
+                "B": "l'écoulement a été obturé en amont",
+                "C": "l'écoulement a été partiellement obturé en amont",
+                "Z": "autre — voir remarque générale 4"
+            }
+        },
+        "ADE": {
+            "def": "Remarques générales 4",
+            "sub_codes": {}
+        },
+
+        "CDA": {
+            "def": "Précipitations",
+            "sub_codes": {
+                "A": "pas de précipitations",
+                "B": "pluie",
+                "C": "neige fondante ou glace"
+            }
+        },
+        "CDB": {
+            "def": "Température",
+            "sub_codes": {
+                "A": "température au-dessus de zéro",
+                "B": "température au-dessous de zéro"
+            }
+        },
+        "CDC": {
+            "def": "Régulation du débit",
+            "sub_codes": {
+                "A": "aucune mesure prise",
+                "B": "l'écoulement a été obturé en amont",
+                "C": "l'écoulement a été partiellement obturé en amont",
+                "Z": "autre — voir remarque générale 4"
+            }
+        },
+        "CDD": {
+            "def": "Atmosphère",
+            "sub_codes": {
+                "A": "manque d'oxygène",
+                "B": "sulfure d'hydrogène",
+                "C": "méthane",
+                "D": "autre gaz inflammable",
+                "E": "pas d'atmosphère dangereuse",
+                "Z": "autre — voir remarque générale 4"
+            }
+        },
+        "CDE": {
+            "def": "Remarques générales 4",
+            "sub_codes": {}
+        }
+    },
+    "C": {
+        "I": {
+            "def": "Emplacement longitudinal ou vertical",
+            "sub_codes": {}
+        },
+        "J": {
+            "def": "Code de défaut continu",
+            "sub_codes": {}
+        },
+        "A": {
+            "def": "Code principal",
+            "sub_codes": {}
+        },
+        "B": {
+            "def": "Caractérisation 1",
+            "sub_codes": {}
+        },
+        "C": {
+            "def": "Caractérisation 2",
+            "sub_codes": {}
+        },
+        "D": {
+            "def": "Quantification 1",
+            "sub_codes": {}
+        },
+        "E": {
+            "def": "Quantification 2",
+            "sub_codes": {}
+        },
+        "F": {
+            "def": "Remarques",
+            "sub_codes": {}
+        },
+        "G": {
+            "def": "Emplacement circonférentiel 1",
+            "sub_codes": {}
+        },
+        "H": {
+            "def": "Emplacement circonférentiel 2",
+            "sub_codes": {}
+        },
+        "K": {
+            "def": "Assemblage",
+            "sub_codes": {}
+        },
+        "L": {
+            "def": "Champ de description de l'emplacement",
+            "sub_codes": {
+                "A": "tampon et cadre",
+                "B": "construction de réglage",
+                "C": "cheminée",
+                "D": "cône de réduction",
+                "E": "dalle de réduction",
+                "F": "chambre",
+                "G": "palier",
+                "H": "banquette",
+                "I": "cunette",
+                "J": "radier"
+            }
+        },
+        "M": {
+            "def": "Réf. photo",
+            "sub_codes": {}
+        },
+        "N": {
+            "def": "Réf. vidéo",
+            "sub_codes": {}
+        }
+    }
+}

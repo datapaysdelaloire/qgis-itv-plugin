@@ -2422,6 +2422,9 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                     # Les BCA sont des branchements : ils relèvent d'itv_details_bcht, pas des défauts.
                     if str(getattr(d, 'fam_obs', '') or '').strip().upper() == 'BCA':
                         continue
+                    # Les champs propres à une observation (quantification, remarque,
+                    # orientation, photo, temps vidéo) ne reprennent pas la valeur du
+                    # passage : celle-ci est celle de la dernière observation lue.
                     defect = {
                         'gid': getattr(d, 'gid', None) or 0,
                         'code_obs': getattr(d, 'code_obs', None) or '',
@@ -2434,13 +2437,13 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                         'sens_ecoul': getattr(d, 'sens_ecoul', None) or getattr(detail, 'sens_ecoul', None),
                         'type_obs': getattr(d, 'type_obs', None) or getattr(detail, 'type_obs', None),
                         'fam_obs': getattr(d, 'fam_obs', None) or getattr(detail, 'fam_obs', None),
-                        'quan_charg': getattr(d, 'quan_charg', None) or getattr(detail, 'quan_charg', None),
-                        'rmq_obs': getattr(d, 'rmq_obs', None) or getattr(detail, 'rmq_obs', None),
-                        'orientatio': getattr(d, 'orientatio', None) or getattr(detail, 'orientatio', None),
+                        'quan_charg': getattr(d, 'quan_charg', None),
+                        'rmq_obs': getattr(d, 'rmq_obs', None),
+                        'orientatio': getattr(d, 'orientatio', None),
                         'precipitat': getattr(d, 'precipitat', None) or getattr(detail, 'precipitat', None),
-                        'photo': getattr(d, 'photo', None) or getattr(detail, 'photo', None),
+                        'photo': getattr(d, 'photo', None),
                         'video': getattr(d, 'video', None) or getattr(detail, 'video', None),
-                        'video_tps': getattr(d, 'video_tps', None) or getattr(detail, 'video_tps', None),
+                        'video_tps': getattr(d, 'video_tps', None),
                         'date_obs': getattr(d, 'date_obs', None) or getattr(detail, 'date_obs', None),
                         'code_insee': getattr(d, 'code_insee', None) or getattr(detail, 'code_insee', None),
                     }

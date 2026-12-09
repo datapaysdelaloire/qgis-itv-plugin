@@ -59,6 +59,21 @@ class FileParser:
             parts.append(c)
         return "-".join(parts)
 
+    def _build_label_code(self, c_row: TableC) -> Optional[str]:
+        """
+        Code passé au dictionnaire des libellés : A-B-C en conservant la
+        position de la caractérisation 2 quand la caractérisation 1 est vide
+        (ex. A=BAI, B vide, C=D -> "BAI--D", alors que code_obs vaut "BAI-D").
+        """
+        a = self._clean_text(getattr(c_row, C_FIELD_CODE_OBS, None))
+        b = self._clean_text(getattr(c_row, C_FIELD_CODE_OBS_B, None))
+        c = self._clean_text(getattr(c_row, C_FIELD_CODE_OBS_C, None))
+        if not a:
+            return None
+        if c:
+            return f"{a}-{b or ''}-{c}"
+        return f"{a}-{b}" if b else a
+
     def _build_orientation(self, c_row: TableC) -> Optional[str]:
         """
         Reproduit la logique SQL de v_itv_details :
@@ -210,7 +225,7 @@ class FileParser:
                             getattr(c_row, C_FIELD_QUAN_CHARG, None)
                         )
                         current_detail.libel_obs = code_obs_label(
-                            code_obs,
+                            self._build_label_code(c_row),
                             quant1=current_detail.quan_charg,
                             quant2=self._clean_text(
                                 getattr(c_row, C_FIELD_QUANT_2, None)
