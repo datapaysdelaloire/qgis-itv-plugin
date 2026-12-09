@@ -3,7 +3,7 @@ code;libelle;unite;commentaire
 # Source : textes de la norme (resources/norms.json). Fichier modifiable (UTF-8, séparateur ;).
 # Une ligne par élément :
 #   XXX     = libellé du champ (ex. AAK = Sens de l'inspection)
-#   XXX-A   = libellé de la valeur A du champ (ex. AAK-A = en aval)
+#   XXX-A   = libellé de la valeur A du champ (ex. AAK-B = amont, inspection à contre-courant)
 #   XXX-X.  = toute valeur commençant par X (codes locaux définis par l'autorité responsable)
 # Utilisé pour les champs libel_sens (AAK) et libel_prec (ADA) de la couche des défauts.
 # Valeur absente du dictionnaire : le libellé reste vide. La colonne unite n'est pas utilisée ici.
