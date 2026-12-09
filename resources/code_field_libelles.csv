@@ -1,8 +1,8 @@
 code;libelle;unite;commentaire
 # Dictionnaire des champs d'en-tête ITV (#B01 à #B04, NF EN 13508-2+A1) et de leurs valeurs codées.
-# Source : textes de la norme (extras/norms.json). Fichier modifiable (UTF-8, séparateur ;).
+# Source : textes de la norme (resources/norms.json). Fichier modifiable (UTF-8, séparateur ;).
 # Une ligne par élément :
-#   XXX     = libellé du champ (ex. AAK = Sens de l'écoulement)
+#   XXX     = libellé du champ (ex. AAK = Sens de l'inspection)
 #   XXX-A   = libellé de la valeur A du champ (ex. AAK-A = en aval)
 #   XXX-X.  = toute valeur commençant par X (codes locaux définis par l'autorité responsable)
 # Utilisé pour les champs libel_sens (AAK) et libel_prec (ADA) de la couche des défauts.
@@ -20,7 +20,7 @@ AAG;Coordonnées du noeud 2;;
 AAH;Emplacement longitudinal du point de départ de la canalisation latérale;;
 AAI;Emplacement circonférentiel du point de départ de la canalisation latérale (Position horaire);;
 AAJ;Emplacement;;
-AAK;Sens de l'écoulement;;
+AAK;Sens de l'inspection;;
 AAK-A;en aval;;
 AAK-B;en amont;;
 AAK-C;inconnu;;

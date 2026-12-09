@@ -4,7 +4,7 @@
 Deux dictionnaires, de même syntaxe, modifiables sans toucher au code :
 - resources/code_obs_libelles.csv : codes d'observation (bloc #C) ;
 - resources/code_field_libelles.csv : champs d'en-tête (#B01 à #B04) et
-  leurs valeurs codées (ex. AAK-A = en aval).
+  leurs valeurs codées (ex. AAK-A = en aval, sens de l'inspection).
 
 Codes d'observation : un code se présente sous la forme XXX, XXX-A ou XXX-A-B :
 code principal, puis caractérisations 1 et 2. Les quantifications 1 et 2
@@ -29,7 +29,7 @@ DICTIONARY_PATH = os.path.join(RESOURCES_DIR, "code_obs_libelles.csv")
 FIELD_DICTIONARY_PATH = os.path.join(RESOURCES_DIR, "code_field_libelles.csv")
 
 # Champs d'en-tête dont la valeur codée est traduite
-FIELD_SENS_ECOUL = "AAK"  # #B01 : sens de l'écoulement
+FIELD_SENS_ECOUL = "AAK"  # #B01 : sens de l'inspection (champ sens_ecoul)
 FIELD_PRECIPITAT = "ADA"  # #B04 : précipitations
 
 # {élément de code: (libellé, unité)} ; l'unité ne sert qu'aux lignes Qn.

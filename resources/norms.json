@@ -41,7 +41,7 @@
             "sub_codes": {}
         },
         "AAK": {
-            "def": "Sens de l'écoulement",
+            "def": "Sens de l'inspection",
             "sub_codes": {
                 "A": "en aval",
                 "B": "en amont",

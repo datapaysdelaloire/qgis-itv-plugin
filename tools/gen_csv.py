@@ -16,7 +16,7 @@ Toute autre retouche manuelle des CSV est écrasée : la reporter dans les
 tables d'ajustement ci-dessous (MAIN_OVERRIDE, UNIT_OVERRIDE...).
 
 Usage :
-  python tools/gen_csv.py [--norms-dir extras] [--root .]
+  python tools/gen_csv.py [--norms-dir resources] [--root .]
 
 SPDX-License-Identifier: MIT
 Copyright (c) 2025 NAOMIS
@@ -35,10 +35,10 @@ _parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 _parser.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                      help="racine du plugin (défaut : dossier parent de tools/)")
 _parser.add_argument('--norms-dir', default=None,
-                     help="dossier contenant normsC.json et norms.json (défaut : <root>/extras)")
+                     help="dossier contenant normsC.json et norms.json (défaut : <root>/resources)")
 _args = _parser.parse_args()
 root = _args.root
-norms_dir = _args.norms_dir or os.path.join(root, 'extras')
+norms_dir = _args.norms_dir or os.path.join(root, 'resources')
 
 obs = json.load(open(os.path.join(norms_dir, 'normsC.json'), encoding='utf-8'))
 hdr = json.load(open(os.path.join(norms_dir, 'norms.json'), encoding='utf-8'))
@@ -153,7 +153,7 @@ for table in ('B01', 'B02', 'B03', 'B04'):
 
 HEADER = [
     "Dictionnaire des codes d'observation ITV (bloc #C, NF EN 13508-2+A1) utilisé pour renseigner libel_obs.",
-    "Source : textes de la norme (extras/normsC.json). Champs d'en-tête : voir code_field_libelles.csv. Fichier modifiable (UTF-8, séparateur ;).",
+    "Source : textes de la norme (resources/normsC.json). Champs d'en-tête : voir code_field_libelles.csv. Fichier modifiable (UTF-8, séparateur ;).",
     "Une ligne par élément de code :",
     "  XXX       = code principal (ex. BAB = Fissure)",
     "  XXX-A     = caractérisation 1 (ex. BAB-C = fissure ouverte)",
@@ -186,9 +186,9 @@ def write(path, header, rows):
 
 FIELD_HEADER = [
     "Dictionnaire des champs d'en-tête ITV (#B01 à #B04, NF EN 13508-2+A1) et de leurs valeurs codées.",
-    "Source : textes de la norme (extras/norms.json). Fichier modifiable (UTF-8, séparateur ;).",
+    "Source : textes de la norme (resources/norms.json). Fichier modifiable (UTF-8, séparateur ;).",
     "Une ligne par élément :",
-    "  XXX     = libellé du champ (ex. AAK = Sens de l'écoulement)",
+    "  XXX     = libellé du champ (ex. AAK = Sens de l'inspection)",
     "  XXX-A   = libellé de la valeur A du champ (ex. AAK-A = en aval)",
     "  XXX-X.  = toute valeur commençant par X (codes locaux définis par l'autorité responsable)",
     "Utilisé pour les champs libel_sens (AAK) et libel_prec (ADA) de la couche des défauts.",

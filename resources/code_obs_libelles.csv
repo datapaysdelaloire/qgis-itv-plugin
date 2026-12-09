@@ -1,6 +1,6 @@
 code;libelle;unite;commentaire
 # Dictionnaire des codes d'observation ITV (bloc #C, NF EN 13508-2+A1) utilisé pour renseigner libel_obs.
-# Source : textes de la norme (extras/normsC.json). Champs d'en-tête : voir code_field_libelles.csv. Fichier modifiable (UTF-8, séparateur ;).
+# Source : textes de la norme (resources/normsC.json). Champs d'en-tête : voir code_field_libelles.csv. Fichier modifiable (UTF-8, séparateur ;).
 # Une ligne par élément de code :
 #   XXX       = code principal (ex. BAB = Fissure)
 #   XXX-A     = caractérisation 1 (ex. BAB-C = fissure ouverte)
