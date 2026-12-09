@@ -41,10 +41,10 @@
             "sub_codes": {}
         },
         "AAK": {
-            "def": "Sens de l'inspection",
+            "def": "Sens de l'écoulement",
             "sub_codes": {
-                "A": "en aval",
-                "B": "en amont",
+                "A": "aval (inspection dans le sens de l'écoulement)",
+                "B": "amont (inspection à contre-courant)",
                 "C": "inconnu"
                 }
         },
@@ -87,7 +87,7 @@
             "sub_codes": {
                 "A": "bien public",
                 "B": "bien privé",
-                "C": "inconnu"}
+                "C": "inconnue"}
         },
         "AAT": {
             "def": "Réf. noeud 3",
@@ -105,7 +105,7 @@
             }
         },
         "ADE": {
-            "def": "Remarques générales 1",
+            "def": "Remarque générale",
             "sub_codes": {}
         },
 
@@ -160,7 +160,7 @@
             "sub_codes": {
                 "A": "bien public",
                 "B": "bien privé",
-                "C": "inconnu"}
+                "C": "inconnue"}
         },
         "CAR": {
             "def": "Type de noeud",
@@ -174,7 +174,7 @@
                 "G": "siphon au niveau d'un orifice de visite",
                 "H": "siphon sans accès",
                 "X.": "type spécial défini par l'autorité responsable",
-                "Z": "autre — voir remarque générale 1"
+                "Z": "autre ouvrage spécial — voir remarque générale 1"
             }
         },
         "CAS": {
@@ -182,7 +182,7 @@
             "sub_codes": {}
         },
         "CDE": {
-            "def": "Remarques générales 1",
+            "def": "Remarque générale",
             "sub_codes": {}
         }
     },
@@ -218,7 +218,7 @@
             "sub_codes": {}
         },
         "ABG": {
-            "def": "Heure l'inspection",
+            "def": "Heure d'inspection",
             "sub_codes": {}
         },
         "ABH": {
@@ -248,7 +248,7 @@
         "ABL": {
             "def": "Format de stockage des photographies",
             "sub_codes": {
-                "A": "image fixes",
+                "A": "images fixes",
                 "B": "hors d'usage",
                 "C": "Windows Meta File — WMF",
                 "D": "Graphic Image File — GIF",
@@ -316,7 +316,7 @@
             }
         },
         "ADE": {
-            "def": "Remarques générales 2",
+            "def": "Remarque générale",
             "sub_codes": {}
         },
 
@@ -454,7 +454,7 @@
             }
         },
         "CDE": {
-            "def": "Remarques générales 2",
+            "def": "Remarque générale",
             "sub_codes": {}
         }
     },
@@ -559,21 +559,21 @@
                 }
         },
         "ACG": {
-            "def": "Longueur unitaire\nde conduite (m)",
+            "def": "Longueur unitaire de conduite (mm)",
             "sub_codes": {}
         },
         "ACH": {
-            "def": "Profondeur\nnoeud de départ (m)",
+            "def": "Profondeur au noeud de départ (m)",
             "sub_codes": {}
         },
         "ACI": {
-            "def": "Profondeur\nnoeud d'arrivé (m)",
+            "def": "Profondeur au noeud d'arrivée (m)",
             "sub_codes": {}
         },
         "ACJ": {
             "def": "Type de branchement ou de collecteur",
             "sub_codes": {
-                "A": "gravitaire",
+                "A": "branchement ou collecteur gravitaire",
                 "B": "conduite de relèvement",
                 "C": "tuyau d'aspiration"
             }
@@ -606,7 +606,7 @@
             "sub_codes": {}
         },
         "ADE": {
-            "def": "Remarques générales 3",
+            "def": "Remarque générale",
             "sub_codes": {}
         },
 
@@ -769,7 +769,7 @@
             }
         },
         "CDE": {
-            "def": "Remarques générales 3",
+            "def": "Remarque générale",
             "sub_codes": {}
         }
     },
@@ -799,7 +799,7 @@
             }
         },
         "ADE": {
-            "def": "Remarques générales 4",
+            "def": "Remarque générale",
             "sub_codes": {}
         },
 
@@ -839,7 +839,7 @@
             }
         },
         "CDE": {
-            "def": "Remarques générales 4",
+            "def": "Remarque générale",
             "sub_codes": {}
         }
     },

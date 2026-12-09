@@ -50,7 +50,7 @@
         },
         "Quantification 1": {
             "description": "Longueur du défaut observé",
-            "unit": "mm si <= 1000 mm sinon en m"
+            "unit": "mm"
         }
     },
     "BAD" : {
@@ -435,16 +435,14 @@
             "description": "Orientation horizontale de la courbure",
             "sub_codes": {
                 "A": "vers la gauche",
-                "B": "vers la droite",
-                "C": "pas d'application"
+                "B": "vers la droite"
             }
         },
         "Caractérisation 2": {
             "description": "Orientation verticale de la courbure",
             "sub_codes": {
                 "A": "vers le haut",
-                "B": "vers le bas",
-                "C": "pas d'application"
+                "B": "vers le bas"
             }
         },
         "Quantification 1": {
@@ -463,7 +461,7 @@
                 "D": "orifice de passage de la lampe",
                 "E": "déversoir",
                 "F": "raccordement important sans regard de visite ou boîte d'inspection",
-                "X": "type spécial défini par l'autorité responsable",
+                "X.": "type spécial défini par l'autorité responsable",
                 "Z": "autre ouvrage spécial"
             }
         },
@@ -487,7 +485,7 @@
                 "D": "orifice de passage de la lampe",
                 "E": "déversoir",
                 "F": "raccordement important sans regard de visite ou boîte d'inspection",
-                "X": "type spécial défini par l'autorité responsable",
+                "X.": "type spécial défini par l'autorité responsable",
                 "Z": "autre ouvrage spécial"
             }
         },
@@ -732,10 +730,6 @@
         "Quantification 1": {
             "description": "Longueur des tuyaux individuels qui constituent la canalisation",
             "unit": "mm"
-        },
-        "Quantification 2": {
-            "description": "Longueur des tuyaux individuels qui constituent la canalisation",
-            "unit": "mm"
         }
     },
     "AEG": {
@@ -760,7 +754,7 @@
             }
         },
         "Quantification 1": {
-            "description": "Réduction de la dimension",
+            "description": "Réduction maximale de la dimension",
             "unit": "%"
         }
     },
@@ -979,8 +973,8 @@
         "Caractérisation 1": {
             "description": "Orientation du défaut",
             "sub_codes": {
-                "A": "vertical",
-                "B": "horizontal",
+                "A": "verticale",
+                "B": "horizontale",
                 "C": "inclinée"
             }
         }
@@ -1154,7 +1148,7 @@
         }
     },
     "DCA": {
-        "description": "Raccordement",
+        "description": "Type de raccordement",
         "Caractérisation 1": {
             "description": "Type de raccordement",
             "sub_codes": {
@@ -1212,7 +1206,7 @@
                 "D": "en U — radier demi-circulaire, dessus plat et pieds droits parallèles",
                 "E": "en arc — voûte demi-circulaire, radier plat et pieds droits parallèles",
                 "F": "ovale — radier et voûte demi-circulaires (de même diamètre) et pieds droits parallèles",
-                "L": "section locale définie par l'autorité responsable (l'autorité responsable peut définir plusieurs codes de ce type, tous précédés d'un X)",
+                "X.": "section locale définie par l'autorité responsable",
                 "Z": "autre"
             }
         },
@@ -1476,7 +1470,7 @@
     "CED": {
         "description": "Matériau",
         "Caractérisation 1": {
-            "description": "Matériau constituant la structure du collecteur",
+            "description": "Matériau constituant la structure du regard de visite ou de la boîte d'inspection",
             "sub_codes": {
                 "AA": "Amiante-ciment",
                 "AB": "Bitume",

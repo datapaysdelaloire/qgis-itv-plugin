@@ -1,7 +1,7 @@
 import os
 from typing import Optional, Dict, List, Any
 from ..geo_itv_data import TableB, TableC, Detail, DefautDetecte
-from .code_labels import code_obs_label
+from .code_labels import code_obs_label, norm_version
 
 
 B01_FIELD_TRONCON = "AAA"
@@ -16,6 +16,8 @@ C_FIELD_ORIENTATION_G = "G"
 C_FIELD_ORIENTATION_H = "H"
 C_FIELD_QUAN_CHARG = "D"
 C_FIELD_QUANT_2 = "E"
+# Norme utilisée (tronçon / regard) : sens des caractérisations (annexe I)
+B_FIELDS_STANDARD = ("ABA", "CBA")
 C_FIELD_RMQ_OBS = "F"
 C_FIELD_PHOTO = "M"
 C_FIELD_VIDEO_TPS = "N"
@@ -121,6 +123,9 @@ class FileParser:
         final_data: List[Dict[str, Any]] = [{"n_passage": 1, "tables": {}}]
         details: List[Detail] = [Detail(n_passage=1)]
         current_detail = details[0]
+        # Version de la norme de l'inspection courante (champ ABA/CBA, quel que
+        # soit le bloc #B où il figure), utilisée pour les libellés.
+        label_version: Optional[str] = None
 
         index = 1
         current_table_name: Optional[str] = None
@@ -139,6 +144,7 @@ class FileParser:
 
                 current_detail = Detail(n_passage=index)
                 details.append(current_detail)
+                label_version = None
                 continue
 
             if line.startswith("#B") or line.startswith("#C"):
@@ -173,6 +179,9 @@ class FileParser:
                         if hasattr(b_row, column):
                             setattr(b_row, column, value)
                     current_detail.add_b_row(b_row)
+                    for column, value in zip(current_columns, values):
+                        if column in B_FIELDS_STANDARD and self._clean_text(value):
+                            label_version = norm_version(self._clean_text(value))
 
                     if current_table_name == "#B01":
                         current_detail.id_reg_ent = self._clean_id(
@@ -230,6 +239,7 @@ class FileParser:
                             quant2=self._clean_text(
                                 getattr(c_row, C_FIELD_QUANT_2, None)
                             ),
+                            version=label_version,
                         )
                         current_detail.rmq_obs = self._clean_text(
                             getattr(c_row, C_FIELD_RMQ_OBS, None)

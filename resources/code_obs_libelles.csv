@@ -9,8 +9,11 @@ code;libelle;unite;commentaire
 #   XXX-A-Q1  = quantification 1 propre à la caractérisation 1 A (prioritaire sur XXX-Q1)
 #   XXX-A-B   = libellé complet imposé pour ce code exact (prioritaire sur la composition)
 #   XXX-X.    = toute caractérisation commençant par X (codes locaux définis par l'autorité responsable)
+#   XXX-A@2003 = sens de la caractérisation pour une inspection codée selon l'EN 13508-2:2003 sans A1 (annexe I, d'après ABA)
 # Libellé produit : "<code principal> : <caractérisation 1>, <caractérisation 2> — <quantification 1> : <valeur> <unité> ; <quantification 2> : ..."
 # La partie quantification n'apparaît que si une valeur est renseignée dans l'observation.
+# Sans ligne XXX-Q2, deux valeurs renseignées forment une plage (8.1.4) : "<quantification 1> : de <Q1> à <Q2> <unité>".
+# Caractérisation 1 « YY » = caractéristique non observable (8.1.3), pour tous les codes.
 # Caractérisation 1 « Z » = autre par défaut. Caractérisation inconnue : le code exact est ajouté entre parenthèses.
 # Code principal absent du dictionnaire : libel_obs reste vide (l'étiquette affiche alors le code brut).
 # Les lignes commençant par # sont ignorées.
@@ -99,7 +102,6 @@ AEE-*-AZ;matériau non identifié;;
 AEE-*-Z;autre;;
 AEF;Longueur unitaire de conduite;;
 AEF-Q1;longueur des tuyaux individuels qui constituent la canalisation;mm;
-AEF-Q2;longueur des tuyaux individuels qui constituent la canalisation;mm;
 AEG;Précipitations;;
 AEG-A;pas de précipitations;;
 AEG-B;pluie;;
@@ -124,7 +126,7 @@ BAC;Rupture/effondrement;;
 BAC-A;rupture;;
 BAC-B;effondrement partiel;;
 BAC-C;effondrement;;
-BAC-Q1;longueur du défaut observé;;norme : mm si <= 1000 mm, sinon m
+BAC-Q1;longueur du défaut observé;mm;
 BAD;Briquetage ou éléments de maçonnerie défectueux;;
 BAD-A;déplacé;;
 BAD-B;pièces manquantes;;
@@ -197,7 +199,14 @@ BAK-*-A;longitudinale;;
 BAK-*-B;circonférentielle;;
 BAK-*-C;complexe;;
 BAK-*-D;hélicoïdal;;
-BAK-Q1;dimension;;norme : mm ou %, selon la caractérisation 1
+BAK-Q1;dimension;;dépend de la caractérisation 1 : voir lignes BAK-x-Q1
+BAK-A-Q1;réduction de la section transversale;%;
+BAK-D-Q1;réduction de la section transversale;%;
+BAK-E-Q1;réduction de la section transversale;%;
+BAK-Z-Q1;réduction de la section transversale;%;
+BAK-F-Q1;profondeur du renflement externe;mm;
+BAK-I-Q1;largeur de la paroi manquante ou de la fente;mm;
+BAK-J-Q1;longueur du trou;mm;
 BAL;Réparation défectueuse;;
 BAL-A;paroi manquante;;
 BAL-B;une reprise bouchant un trou délibérément pratiqué dans la paroi de la canalisation est devenu défectueuse;;
@@ -211,7 +220,15 @@ BAL-*-A;longitudinale;;
 BAL-*-B;circonférentielle;;
 BAL-*-C;complexe;;
 BAL-*-D;hélicoïdal;;
-BAL-Q1;dimension;;norme : % ou mm, selon la caractérisation 1
+BAL-Q1;dimension;;dépend de la caractérisation 1 : voir lignes BAL-x-Q1
+BAL-C-Q1;réduction de la section transversale;%;
+BAL-E-Q1;réduction de la section transversale;%;
+BAL-Z-Q1;réduction de la section transversale;%;
+BAL-G-Q1;largeur de la paroi manquante ou de la fente;mm;
+BAL-A-Q1;longueur du trou;mm;
+BAL-B-Q1;longueur du trou;mm;
+BAL-D-Q1;longueur du trou;mm;
+BAL-F-Q1;longueur du trou;mm;
 BAM;Défaut de soudage;;
 BAM-A;longitudinale;;
 BAM-B;circonférentielle;;
@@ -298,10 +315,8 @@ BCB-Z;autre méthode de réparation sans tranchée;;
 BCC;Courbure du collecteur;;
 BCC-A;vers la gauche;;
 BCC-B;vers la droite;;
-BCC-C;pas d'application;;
 BCC-*-A;vers le haut;;
 BCC-*-B;vers le bas;;
-BCC-*-C;pas d'application;;
 BCC-Q1;angle total de déviation;degrés;
 BCD;Noeud de départ;;normsC.json : « Type du noeud de départ »
 BCD-A;regard de visite;;
@@ -310,7 +325,7 @@ BCD-C;orifice de nettoyage;;
 BCD-D;orifice de passage de la lampe;;
 BCD-E;déversoir;;
 BCD-F;raccordement important sans regard de visite ou boîte d'inspection;;
-BCD-X;type spécial défini par l'autorité responsable;;
+BCD-X.;type spécial défini par l'autorité responsable;;toute valeur commençant par X (codes locaux)
 BCD-Z;autre ouvrage spécial;;
 BCD-Q1;référence du noeud;;
 BCD-Q2;coordonnées (référence de grille) du noeud;;
@@ -321,7 +336,7 @@ BCE-C;orifice de nettoyage;;
 BCE-D;orifice de passage de la lampe;;
 BCE-E;déversoir;;
 BCE-F;raccordement important sans regard de visite ou boîte d'inspection;;
-BCE-X;type spécial défini par l'autorité responsable;;
+BCE-X.;type spécial défini par l'autorité responsable;;toute valeur commençant par X (codes locaux)
 BCE-Z;autre ouvrage spécial;;
 BCE-Q1;référence du noeud;;
 BCE-Q2;coordonnées (référence de grille) du noeud;;
@@ -347,6 +362,7 @@ BDD-C;troubles;;
 BDD-D;colorées;;
 BDD-E;troubles et colorées;;
 BDD-Q1;niveau d'eau dans la canalisation;%;
+BDD-B@2003;effluent trouble ou décoloré;;EN 13508-2:2003 sans A1 (annexe I) : ancien sens de B
 BDE;Écoulement provenant d'une canalisation entrante;;
 BDE-A;clair (le radier de la canalisation entrante est visible);;
 BDE-B;présente un aspect discontinu;;
@@ -358,6 +374,7 @@ BDE-*-A;mal raccordée car les eaux usées se déversent dans un branchement ou 
 BDE-*-B;mal raccordée car les eaux de surface se déversent dans un branchement ou un collecteur d'eaux usées;;
 BDE-*-C;aucun mauvais raccordement observé;;
 BDE-Q1;niveau d'eau dans la conduite de raccordement;%;
+BDE-B@2003;effluent trouble ou décoloré;;EN 13508-2:2003 sans A1 (annexe I) : ancien sens de B
 BDF;Atmosphère au sein de la canalisation;;
 BDF-A;manque d'oxygène;;
 BDF-B;sulfure d'hydrogène;;
@@ -429,7 +446,7 @@ CEH-*-Z;autre;;
 DAA;Déformation;;
 DAA-A;générale;;
 DAA-B;localisée;;
-DAA-Q1;réduction de la dimension;%;
+DAA-Q1;réduction maximale de la dimension;%;
 DAB;Fissure;;
 DAB-A;micro-fissure;;
 DAB-B;fissure fermée;;
@@ -513,7 +530,14 @@ DAK-*-A;verticale;;
 DAK-*-B;horizontale;;
 DAK-*-C;complexe;;
 DAK-*-D;hélicoïdal;;
-DAK-Q1;réduction de la surface de la section transversale;;norme : % ou mm, selon la caractérisation 1
+DAK-Q1;dimension;;dépend de la caractérisation 1 : voir lignes DAK-x-Q1
+DAK-A-Q1;réduction de la section transversale;%;
+DAK-D-Q1;réduction de la section transversale;%;
+DAK-E-Q1;réduction de la section transversale;%;
+DAK-Z-Q1;réduction de la section transversale;%;
+DAK-F-Q1;profondeur du renflement externe;mm;
+DAK-I-Q1;largeur de la paroi manquante ou de la fente;mm;
+DAK-J-Q1;longueur du trou;mm;
 DAL;Réparation défectueuse;;
 DAL-A;paroi manquante;;
 DAL-B;une reprise bouchant un trou délibérément pratiqué dans la paroi de la canalisation est devenu défectueuse;;
@@ -523,10 +547,18 @@ DAL-E;excès de matériau de réparation constituant un obstacle;;
 DAL-F;trou dans le matériau de réparation;;
 DAL-G;fissure dans le matériau de réparation;;
 DAL-Z;autre;;
-DAL-Q1;la réduction de la surface de la section transversale;;norme : % ou mm, selon la caractérisation 1
+DAL-Q1;dimension;;dépend de la caractérisation 1 : voir lignes DAL-x-Q1
+DAL-C-Q1;réduction de la section transversale;%;
+DAL-E-Q1;réduction de la section transversale;%;
+DAL-Z-Q1;réduction de la section transversale;%;
+DAL-G-Q1;largeur de la paroi manquante ou de la fente;mm;
+DAL-A-Q1;longueur du trou;mm;
+DAL-B-Q1;longueur du trou;mm;
+DAL-D-Q1;longueur du trou;mm;
+DAL-F-Q1;longueur du trou;mm;
 DAM;Défaut de soudage;;
-DAM-A;vertical;;
-DAM-B;horizontal;;
+DAM-A;verticale;;
+DAM-B;horizontale;;
 DAM-C;inclinée;;
 DAN;Paroi poreuse;;
 DAO;Sol visible par le défaut;;
@@ -606,7 +638,7 @@ DBH-*-Z;autre;;
 DBH-Q1;nombre d'animaux observés à un emplacement précis;;
 #
 # === Regard — inventaire (DC*) ===
-DCA;Raccordement;;
+DCA;Type de raccordement;;
 DCA-A;raccordement dans la banquette;;
 DCA-B;chute dans la cunette;;
 DCA-C;chute accompagnée verticale externe;;
@@ -636,7 +668,7 @@ DCG-C;ovoïde;;
 DCG-D;en U — radier demi-circulaire, dessus plat et pieds droits parallèles;;
 DCG-E;en arc — voûte demi-circulaire, radier plat et pieds droits parallèles;;
 DCG-F;ovale — radier et voûte demi-circulaires (de même diamètre) et pieds droits parallèles;;
-DCG-L;section locale définie par l'autorité responsable;;
+DCG-X.;section locale définie par l'autorité responsable;;toute valeur commençant par X (codes locaux)
 DCG-Z;autre;;
 DCG-*-A;le raccordement aboutit dans le regard de visite ou la boîte d'inspection;;
 DCG-*-B;le raccordement sort du regard de visite ou de la boîte d'inspection;;
@@ -713,6 +745,7 @@ DDC-*-A;objectif de l'inspection atteint avant la fin;;
 DDC-*-B;inspection terminée sur les instructions de l'autorité responsable;;
 DDC-*-Z;autre;;
 DDD;Niveau d'eau;;
+DDD-B@2003;effluent trouble ou décoloré;;EN 13508-2:2003 sans A1 (annexe I) : ancien sens de B
 DDE;Écoulement d'une conduite de raccordement;;
 DDE-A;clair;;
 DDE-B;présente un aspect discontinu;;
@@ -723,6 +756,7 @@ DDE-*-A;mal raccordée car les eaux usées se déversent dans un branchement ou 
 DDE-*-B;mal raccordée car les eaux de surface se déversent dans un branchement ou un collecteur d'eaux usées;;
 DDE-*-C;aucun mauvais raccordement observé;;
 DDE-Q1;niveau d'eau dans la conduite de raccordement;%;
+DDE-B@2003;effluent trouble ou décoloré;;EN 13508-2:2003 sans A1 (annexe I) : ancien sens de B
 DDF;Atmosphère au sein de la canalisation;;
 DDF-A;manque d'oxygène;;
 DDF-B;sulfure d'hydrogène;;

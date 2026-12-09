@@ -10,8 +10,9 @@ Sorties :
   resources/code_obs_libelles.csv   : codes d'observation (libel_obs)
   resources/code_field_libelles.csv : champs d'en-tête et valeurs codées
 
-Les entrées ajoutées à la main dans code_obs_libelles.csv (avec un libellé)
-et absentes de la norme sont conservées dans une section « Hors norme ».
+Les entrées ajoutées à la main dans la section « Hors norme » de
+code_obs_libelles.csv (avec un libellé, à placer en fin de fichier sous la
+ligne « # === Hors norme : ... ===») sont conservées.
 Toute autre retouche manuelle des CSV est écrasée : la reporter dans les
 tables d'ajustement ci-dessous (MAIN_OVERRIDE, UNIT_OVERRIDE...).
 
@@ -46,8 +47,13 @@ hdr = json.load(open(os.path.join(norms_dir, 'norms.json'), encoding='utf-8'))
 old = {}
 _obs_csv = os.path.join(root, 'resources', 'code_obs_libelles.csv')
 if os.path.exists(_obs_csv):
+    _manual = False  # seules les lignes de la section « Hors norme » sont conservées
     for row in csv.reader(open(_obs_csv, encoding='utf-8-sig'), delimiter=';'):
-        if row and not row[0].startswith('#') and row[0] != 'code' and len(row) > 1 and row[1].strip():
+        if row and row[0].startswith('#'):
+            if '===' in row[0]:
+                _manual = 'Hors norme' in row[0]
+            continue
+        if _manual and row and len(row) > 1 and row[1].strip():
             old[row[0]] = row
 
 def clean(text, sub=True):
@@ -71,17 +77,47 @@ MAIN_OVERRIDE = {
 # Quantification: unit left empty when the norm gives several possibilities
 UNIT_OVERRIDE = {
     ('BAJ', 'Q1'): ('mm', ''),
-    ('BAC', 'Q1'): ('', "norme : mm si <= 1000 mm, sinon m"),
-    ('BAK', 'Q1'): ('', "norme : mm ou %, selon la caractérisation 1"),
-    ('BAL', 'Q1'): ('', "norme : % ou mm, selon la caractérisation 1"),
-    ('DAK', 'Q1'): ('', "norme : % ou mm, selon la caractérisation 1"),
-    ('DAL', 'Q1'): ('', "norme : % ou mm, selon la caractérisation 1"),
+    ('BAK', 'Q1'): ('', "dépend de la caractérisation 1 : voir lignes BAK-x-Q1"),
+    ('BAL', 'Q1'): ('', "dépend de la caractérisation 1 : voir lignes BAL-x-Q1"),
+    ('DAK', 'Q1'): ('', "dépend de la caractérisation 1 : voir lignes DAK-x-Q1"),
+    ('DAL', 'Q1'): ('', "dépend de la caractérisation 1 : voir lignes DAL-x-Q1"),
 }
-QUANT_DESC_OVERRIDE = {
-    'BAK': "dimension", 'BAL': "dimension",  # « Dépends de la caractérisation 1 »
+QUANT_DESC_OVERRIDE = {  # « Dépends de la caractérisation 1 »
+    'BAK': "dimension", 'BAL': "dimension", 'DAK': "dimension", 'DAL': "dimension",
+}
+
+
+def _per_char1(code, groups):
+    """Lignes XXX-A-Q1 : {(lettres): (libellé, unité)}."""
+    return [(f'{code}-{c}-Q1', label, unit, '')
+            for letters, (label, unit) in groups.items() for c in letters]
+
+
+# Quantification 1 selon la caractérisation 1 (norme, textes de BAK/BAL et DAK/DAL)
+_LINING = {  # BAK / DAK
+    'ADEZ': ("réduction de la section transversale", '%'),
+    'F': ("profondeur du renflement externe", 'mm'),
+    'I': ("largeur de la paroi manquante ou de la fente", 'mm'),
+    'J': ("longueur du trou", 'mm'),
+}
+_REPAIR = {  # BAL / DAL
+    'CEZ': ("réduction de la section transversale", '%'),
+    'G': ("largeur de la paroi manquante ou de la fente", 'mm'),
+    'ABDF': ("longueur du trou", 'mm'),
 }
 EXTRA_ROWS = {  # quantification propre à une caractérisation 1
     'BAJ': [('BAJ-C-Q1', 'déviation', 'degrés', 'déviation angulaire : en degrés')],
+    'BAK': _per_char1('BAK', _LINING),
+    'DAK': _per_char1('DAK', _LINING),
+    'BAL': _per_char1('BAL', _REPAIR),
+    'DAL': _per_char1('DAL', _REPAIR),
+}
+
+# Annexe I : ancien sens de la caractérisation B (EN 13508-2:2003 sans A1)
+LEGACY_ROWS = {
+    code: [(f'{code}-B@2003', "effluent trouble ou décoloré", '',
+            "EN 13508-2:2003 sans A1 (annexe I) : ancien sens de B")]
+    for code in ('BDD', 'BDE', 'DDD', 'DDE')
 }
 
 SECTIONS = [
@@ -124,7 +160,7 @@ for prefix, title in SECTIONS:
             unit, c = UNIT_OVERRIDE.get((code, q), (qd.get('unit', '').strip(), ''))
             desc = QUANT_DESC_OVERRIDE.get(code) if q == 'Q1' and code in QUANT_DESC_OVERRIDE else clean(qd['description'])
             rows.append((f'{code}-{q}', desc, unit, c)); done.add(f'{code}-{q}')
-        for r in EXTRA_ROWS.get(code, []):
+        for r in EXTRA_ROWS.get(code, []) + LEGACY_ROWS.get(code, []):
             rows.append(r); done.add(r[0])
 
 hdr_codes = {c for t in ('B01','B02','B03','B04') for c in hdr[t]}
@@ -162,8 +198,11 @@ HEADER = [
     "  XXX-A-Q1  = quantification 1 propre à la caractérisation 1 A (prioritaire sur XXX-Q1)",
     "  XXX-A-B   = libellé complet imposé pour ce code exact (prioritaire sur la composition)",
     "  XXX-X.    = toute caractérisation commençant par X (codes locaux définis par l'autorité responsable)",
+    "  XXX-A@2003 = sens de la caractérisation pour une inspection codée selon l'EN 13508-2:2003 sans A1 (annexe I, d'après ABA)",
     "Libellé produit : \"<code principal> : <caractérisation 1>, <caractérisation 2> — <quantification 1> : <valeur> <unité> ; <quantification 2> : ...\"",
     "La partie quantification n'apparaît que si une valeur est renseignée dans l'observation.",
+    "Sans ligne XXX-Q2, deux valeurs renseignées forment une plage (8.1.4) : \"<quantification 1> : de <Q1> à <Q2> <unité>\".",
+    "Caractérisation 1 « YY » = caractéristique non observable (8.1.3), pour tous les codes.",
     "Caractérisation 1 « Z » = autre par défaut. Caractérisation inconnue : le code exact est ajouté entre parenthèses.",
     "Code principal absent du dictionnaire : libel_obs reste vide (l'étiquette affiche alors le code brut).",
     "Les lignes commençant par # sont ignorées.",
