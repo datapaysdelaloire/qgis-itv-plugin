@@ -22,6 +22,7 @@ import math
 
 from .branch_position import BranchGeometryCalculator
 from .qgis_compat import FIELD_DOUBLE, FIELD_INT, FIELD_STRING, GEOM_LINE, GEOM_POINT
+from .utils.code_labels import FIELD_PRECIPITAT, FIELD_SENS_ECOUL, code_field_label
 
 class DefectGeometryCalculator:
     """
@@ -355,12 +356,14 @@ class DefectGeometryCalculator:
         fields.append(QgsField("y", FIELD_DOUBLE))
         fields.append(QgsField("n_passage", FIELD_INT))
         fields.append(QgsField("sens_ecoul", FIELD_STRING))
+        fields.append(QgsField("libel_sens", FIELD_STRING))
         fields.append(QgsField("type_obs", FIELD_STRING))
         fields.append(QgsField("fam_obs", FIELD_STRING))
         fields.append(QgsField("quan_charg", FIELD_STRING))
         fields.append(QgsField("rmq_obs", FIELD_STRING))
         fields.append(QgsField("orientatio", FIELD_STRING))
         fields.append(QgsField("precipitat", FIELD_STRING))
+        fields.append(QgsField("libel_prec", FIELD_STRING))
         fields.append(QgsField("photo", FIELD_STRING))
         fields.append(QgsField("video", FIELD_STRING))
         fields.append(QgsField("video_tps", FIELD_STRING))
@@ -418,12 +421,14 @@ class DefectGeometryCalculator:
                 point.y(),
                 d.get("n_passage", None),
                 d.get("sens_ecoul", None),
+                code_field_label(FIELD_SENS_ECOUL, d.get("sens_ecoul")),
                 d.get("type_obs", None),
                 d.get("fam_obs", None),
                 d.get("quan_charg", None),
                 d.get("rmq_obs", None),
                 d.get("orientatio", None),
                 d.get("precipitat", None),
+                code_field_label(FIELD_PRECIPITAT, d.get("precipitat")),
                 d.get("photo", None),
                 d.get("video", None),
                 d.get("video_tps", None),

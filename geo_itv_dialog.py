@@ -21,7 +21,7 @@ from qgis.core import (
 )
 
 from .utils.file_parser import FileParser
-from .utils.code_obs_labels import code_obs_label
+from .utils.code_labels import FIELD_SENS_ECOUL, code_field_label, code_obs_label
 from .utils.insert_tables import insert_b01_table, insert_b02_table, insert_b03_table, insert_b04_table, insert_c_table
 from .geo_itv_data import IDS
 from .defect_position import DefectGeometryCalculator
@@ -2422,6 +2422,9 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                     # Les BCA sont des branchements : ils relèvent d'itv_details_bcht, pas des défauts.
                     if str(getattr(d, 'fam_obs', '') or '').strip().upper() == 'BCA':
                         continue
+                    # Les champs propres à une observation (quantification, remarque,
+                    # orientation, photo, temps vidéo) ne reprennent pas la valeur du
+                    # passage : celle-ci est celle de la dernière observation lue.
                     defect = {
                         'gid': getattr(d, 'gid', None) or 0,
                         'code_obs': getattr(d, 'code_obs', None) or '',
@@ -2434,13 +2437,13 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                         'sens_ecoul': getattr(d, 'sens_ecoul', None) or getattr(detail, 'sens_ecoul', None),
                         'type_obs': getattr(d, 'type_obs', None) or getattr(detail, 'type_obs', None),
                         'fam_obs': getattr(d, 'fam_obs', None) or getattr(detail, 'fam_obs', None),
-                        'quan_charg': getattr(d, 'quan_charg', None) or getattr(detail, 'quan_charg', None),
-                        'rmq_obs': getattr(d, 'rmq_obs', None) or getattr(detail, 'rmq_obs', None),
-                        'orientatio': getattr(d, 'orientatio', None) or getattr(detail, 'orientatio', None),
+                        'quan_charg': getattr(d, 'quan_charg', None),
+                        'rmq_obs': getattr(d, 'rmq_obs', None),
+                        'orientatio': getattr(d, 'orientatio', None),
                         'precipitat': getattr(d, 'precipitat', None) or getattr(detail, 'precipitat', None),
-                        'photo': getattr(d, 'photo', None) or getattr(detail, 'photo', None),
+                        'photo': getattr(d, 'photo', None),
                         'video': getattr(d, 'video', None) or getattr(detail, 'video', None),
-                        'video_tps': getattr(d, 'video_tps', None) or getattr(detail, 'video_tps', None),
+                        'video_tps': getattr(d, 'video_tps', None),
                         'date_obs': getattr(d, 'date_obs', None) or getattr(detail, 'date_obs', None),
                         'code_insee': getattr(d, 'code_insee', None) or getattr(detail, 'code_insee', None),
                     }
@@ -3069,6 +3072,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                 QgsField("diametre", FIELD_STRING),
                 QgsField("id_reg_ent", FIELD_STRING),
                 QgsField("id_reg_sor", FIELD_STRING),
+                QgsField("libel_sens", FIELD_STRING),
             ])
             arrow_layer.updateFields()
 
@@ -3176,6 +3180,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                         None,
                         None if id_reg_ent is None else str(id_reg_ent),
                         None if id_reg_sor is None else str(id_reg_sor),
+                        code_field_label(FIELD_SENS_ECOUL, sens_ecoul),
                     ])
                     features.append(f)
                     nb_created += 1

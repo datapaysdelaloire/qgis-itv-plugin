@@ -6,7 +6,7 @@ from qgis.core import (
 )
 
 from .qgis_compat import FIELD_DOUBLE, FIELD_INT, FIELD_STRING
-from .utils.code_obs_labels import code_obs_label
+from .utils.code_labels import FIELD_SENS_ECOUL, code_field_label, code_obs_label
 
 
 class BranchGeometryCalculator:
@@ -140,6 +140,7 @@ class BranchGeometryCalculator:
             QgsField("diametre", FIELD_STRING),
             QgsField("id_reg_ent", FIELD_STRING),
             QgsField("id_reg_sor", FIELD_STRING),
+            QgsField("libel_sens", FIELD_STRING),
         ])
 
         result.updateFields()
@@ -221,6 +222,7 @@ class BranchGeometryCalculator:
                 continue
 
             feature = QgsFeature(result.fields())
+            sens_ecoul = getattr(bca, "sens_ecoul", None) or getattr(parent_detail, "sens_ecoul", None)
 
             feature.setGeometry(
                 QgsGeometry.fromPointXY(point)
@@ -235,11 +237,12 @@ class BranchGeometryCalculator:
                     getattr(bca, "code_obs", None) or getattr(parent_detail, "code_obs", None)
                 ),
                 getattr(bca, "orientatio", None) or getattr(parent_detail, "orientatio", None),
-                getattr(bca, "sens_ecoul", None) or getattr(parent_detail, "sens_ecoul", None),
+                sens_ecoul,
                 None,
                 None,
                 str(id_reg_ent) if id_reg_ent is not None else None,
                 str(id_reg_sor) if id_reg_sor is not None else None,
+                code_field_label(FIELD_SENS_ECOUL, sens_ecoul),
             ])
 
             features_result.append(feature)
