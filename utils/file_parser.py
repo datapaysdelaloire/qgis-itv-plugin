@@ -1,13 +1,25 @@
+import codecs
 import os
 from typing import Optional, Dict, List, Any
 from ..geo_itv_data import TableB, TableC, Detail, DefautDetecte
 from .code_labels import code_obs_label, norm_version
 
 
-B01_FIELD_TRONCON = "AAA"
-B01_FIELD_REG_AMONT = "AAB"
-B01_FIELD_REG_AVAL = "AAF"
-B01_FIELD_SENS_ECOUL = "AAK"
+# Champs d'en-tête (annexe C). Le bloc #Bnn qui les porte est sans importance :
+# la norme numérote seulement les enregistrements (B.2.3).
+B_FIELD_TRONCON = "AAA"
+B_FIELD_NOEUD_DEPART = "AAB"   # nœud où commence l'inspection
+B_FIELD_NOEUD_1 = "AAD"        # nœuds 1 et 2 : sans notion d'amont / aval,
+B_FIELD_NOEUD_2 = "AAF"        # le sens est donné par AAK
+B_FIELD_SENS_ECOUL = "AAK"     # A : inspection vers l'aval, B : vers l'amont
+B_FIELD_DATE = "ABF"
+B_FIELD_VIDEO = "ABS"
+B_FIELD_PRECIPITAT = "ADA"
+C_CODE_NOEUD_DEPART = "BCD"    # quantification 1 = référence du nœud
+C_CODE_NOEUD_ARRIVEE = "BCE"
+DEFAULT_DECIMAL_SEPARATOR = "."
+DEFAULT_QUOTE_CHAR = '"'
+DEFAULT_CHARSET = "ISO-8859-1"
 C_FIELD_METRAGE = "I"
 C_FIELD_CODE_OBS = "A"
 C_FIELD_CODE_OBS_B = "B"
@@ -126,13 +138,15 @@ class FileParser:
         # Version de la norme de l'inspection courante (champ ABA/CBA, quel que
         # soit le bloc #B où il figure), utilisée pour les libellés.
         label_version: Optional[str] = None
+        header: Dict[str, str] = {}  # champs d'en-tête du passage, tous blocs #B confondus
 
         index = 1
         current_table_name: Optional[str] = None
         current_columns: List[str] = []
 
+        blank = "".join(ch for ch in " \t\r\n" if ch != metadata["delimiter"])
         for line in lines:
-            line = line.strip()
+            line = line.strip(blank)
             if not line:
                 continue
 
@@ -145,6 +159,7 @@ class FileParser:
                 current_detail = Detail(n_passage=index)
                 details.append(current_detail)
                 label_version = None
+                header = {}
                 continue
 
             if line.startswith("#B") or line.startswith("#C"):
@@ -180,33 +195,12 @@ class FileParser:
                             setattr(b_row, column, value)
                     current_detail.add_b_row(b_row)
                     for column, value in zip(current_columns, values):
-                        if column in B_FIELDS_STANDARD and self._clean_text(value):
-                            label_version = norm_version(self._clean_text(value))
-
-                    if current_table_name == "#B01":
-                        current_detail.id_reg_ent = self._clean_id(
-                            getattr(b_row, B01_FIELD_REG_AMONT, None)
-                        )
-                        current_detail.id_reg_sor = self._clean_id(
-                            getattr(b_row, B01_FIELD_REG_AVAL, None)
-                        )
-                        current_detail.id_troncon = self._clean_id(
-                            getattr(b_row, B01_FIELD_TRONCON, None)
-                        )
-                        current_detail.sens_ecoul = self._clean_text(
-                            getattr(b_row, B01_FIELD_SENS_ECOUL, None)
-                        )
-                    elif current_table_name == "#B02":
-                        current_detail.date_obs = self._clean_text(
-                            getattr(b_row, "ABF", None)
-                        )
-                        current_detail.video = self._clean_text(
-                            getattr(b_row, "ABS", None)
-                        )
-                    elif current_table_name == "#B04":
-                        current_detail.precipitat = self._clean_text(
-                            getattr(b_row, "ADA", None)
-                        )
+                        text = self._clean_text(value)
+                        if text and column not in header:
+                            header[column] = text
+                        if column in B_FIELDS_STANDARD and text:
+                            label_version = norm_version(text)
+                    self._apply_header(current_detail, header)
 
                 elif current_table_name == "#C":
                     c_row = TableC()
@@ -251,6 +245,8 @@ class FileParser:
                             getattr(c_row, C_FIELD_VIDEO_TPS, None)
                         )
 
+                        self._apply_node_observation(current_detail, fam_obs)
+
                         defaut = DefautDetecte(
                             code_obs=code_obs,
                             metrage=metrage,
@@ -268,18 +264,71 @@ class FileParser:
                         defaut.date_obs = current_detail.date_obs
                         current_detail.add_defaut(defaut)
 
+        # Un #Z final (séparateur après la dernière inspection) ne crée pas de
+        # passage vide.
+        while len(details) > 1 and not details[-1].b_rows and not details[-1].c_rows:
+            details.pop()
+            final_data.pop()
+
+        # Nœuds connus seulement en fin de passage (observation BCE) : reportés
+        # sur les défauts déjà créés.
+        for detail in details:
+            for defaut in getattr(detail, "defauts", []):
+                if defaut.id_reg_ent is None:
+                    defaut.id_reg_ent = detail.id_reg_ent
+                if defaut.id_reg_sor is None:
+                    defaut.id_reg_sor = detail.id_reg_sor
+
         return {
             "metadata": metadata,
             "passages": final_data,
             "details": details,
         }
 
+    def _apply_header(self, detail: Detail, header: Dict[str, str]) -> None:
+        """
+        Renseigne le détail à partir des champs d'en-tête du passage.
+
+        Nœuds (tableau C.1) : AAB est le nœud de départ de l'inspection, AAD et
+        AAF les nœuds 1 et 2, sans notion d'amont ou d'aval. Le nœud d'arrivée
+        est celui des deux qui n'est pas le nœud de départ.
+        """
+        start = self._clean_id(header.get(B_FIELD_NOEUD_DEPART))
+        node1 = self._clean_id(header.get(B_FIELD_NOEUD_1))
+        node2 = self._clean_id(header.get(B_FIELD_NOEUD_2))
+        if start is None:
+            start = node1
+        end = next((node for node in (node2, node1) if node and node != start), None)
+
+        detail.id_reg_ent = start
+        detail.id_reg_sor = end
+        detail.id_troncon = self._clean_id(header.get(B_FIELD_TRONCON))
+        detail.sens_ecoul = header.get(B_FIELD_SENS_ECOUL)
+        detail.date_obs = header.get(B_FIELD_DATE)
+        detail.video = header.get(B_FIELD_VIDEO)
+        detail.precipitat = header.get(B_FIELD_PRECIPITAT)
+
+    def _apply_node_observation(self, detail: Detail, fam_obs: Optional[str]) -> None:
+        """
+        Méthode a) de 7.1 (tronçon identifié sans nœuds 1/2) : les observations
+        BCD / BCE donnent la référence des nœuds de départ / d'arrivée en
+        quantification 1.
+        """
+        reference = self._clean_id(detail.quan_charg)
+        if not reference:
+            return
+        if fam_obs == C_CODE_NOEUD_DEPART and detail.id_reg_ent is None:
+            detail.id_reg_ent = reference
+        elif fam_obs == C_CODE_NOEUD_ARRIVEE and detail.id_reg_sor is None \
+                and reference != detail.id_reg_ent:
+            detail.id_reg_sor = reference
+
     def parse_line(self, line: str, delimiter: str, quote_char: str) -> List[str]:
         """
         Parse une ligne CSV en tenant compte des délimiteurs et des guillemets.
         Retourne une liste de valeurs.
         """
-        line = line.strip()
+        line = line.strip("".join(ch for ch in " \t\r\n" if ch != delimiter))
         result: List[str] = []
         current = ""
         in_quotes = False
@@ -326,11 +375,31 @@ class FileParser:
 
     def get_file_content(self, file_path: str) -> str:
         """
-        Lit le contenu d'un fichier avec l'encodage ISO-8859-1.
-        Retourne le contenu sous forme de chaîne de caractères.
+        Lit le fichier avec le jeu de caractères déclaré en #A1 (B.2.1,
+        ex. « ISO-8859-1:1998 »), ISO-8859-1 par défaut.
         """
-        with open(file_path, "r", encoding="ISO-8859-1") as file:
-            return file.read()
+        with open(file_path, "rb") as file:
+            raw = file.read()
+        if raw.startswith(codecs.BOM_UTF8):
+            return raw.decode("utf-8-sig")
+        encoding = self._declared_charset(raw) or DEFAULT_CHARSET
+        try:
+            return raw.decode(encoding)
+        except (LookupError, UnicodeDecodeError):
+            return raw.decode(DEFAULT_CHARSET)
+
+    @staticmethod
+    def _declared_charset(raw: bytes) -> Optional[str]:
+        """Nom de codec tiré de la ligne #A1, sans l'année de la norme ISO."""
+        for line in raw[:4096].decode("ascii", errors="ignore").splitlines():
+            key, separator, value = line.strip().partition("=")
+            if separator and key.strip() == "#A1":
+                name = value.strip().split(":")[0].strip()
+                try:
+                    return codecs.lookup(name).name if name else None
+                except LookupError:
+                    return None
+        return None
 
     def parse_metadata(self, metadata_lines: List[str]) -> Dict[str, str]:
         """
@@ -353,7 +422,9 @@ class FileParser:
             elif key == "#A2":
                 metadata["language"] = value.strip()
             elif key == "#A3":
-                metadata["delimiter"] = value.strip()
+                value = value.rstrip("\r\n")
+                # un séparateur tabulation ou espace ne doit pas être effacé
+                metadata["delimiter"] = value.strip() or value[:1]
             elif key == "#A4":
                 metadata["decimalSeparator"] = value.strip()
             elif key == "#A5":
@@ -361,4 +432,9 @@ class FileParser:
             elif key == "#A6":
                 metadata["version"] = value.strip()
 
+        # #A4 et #A5 peuvent être absents (B.2.1) : valeurs par défaut.
+        if not metadata.get("decimalSeparator"):
+            metadata["decimalSeparator"] = DEFAULT_DECIMAL_SEPARATOR
+        if not metadata.get("quoteChar"):
+            metadata["quoteChar"] = DEFAULT_QUOTE_CHAR
         return metadata
