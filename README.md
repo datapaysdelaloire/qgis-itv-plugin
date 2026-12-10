@@ -128,6 +128,6 @@ Le mode FullPython requiert QGIS et son environnement Python, ainsi que la bibli
 
 Le code est sous licence [MIT](LICENSE). Les contributions, rapports de bugs et propositions d'amélioration sont les bienvenus via les [issues](https://github.com/naomis/qgis-itv-plugin/issues) et les pull requests.
 
-Remerciements à Gabriel NOIRET et Kénan LACRAMPE pour leur participation au développement du plugin.
+Remerciements à Gabriel NOIRET et Kénan LACRAMPE pour leur participation au développement du plugin, ainsi qu'aux utilisateurs qui testent le plugin et remontent des problèmes, en particulier les plus actifs, Fabien SOLÉ et Bastien ROUZEAU.
 
 La documentation utilisateur complète est disponible après génération dans `help/build/html/index.html`.
