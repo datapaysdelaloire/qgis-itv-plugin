@@ -8,13 +8,31 @@ GeoITV est un plugin QGIS open source pour géolocaliser les défauts et les bra
 
 Le plugin propose deux modes d'exécution : FullPython, le mode standard sans base de données, et DB legacy pour les organisations qui souhaitent conserver les données dans PostgreSQL/PostGIS.
 
+![Défauts et branchements géolocalisés par GeoITV, avec leurs libellés](assets/illu2.jpg)
+
+*Branchements (carrés bleus avec la flèche d'orientation) et défauts (points rouges numérotés) placés le long des collecteurs, avec les libellés lisibles des observations ; à droite, les attributs d'une observation.*
+
 ## Fonctionnalités
 
-- Lecture des fichiers TXT d'inspection ITV.
-- Géolocalisation des défauts, branchements BCA et emprise d'inspection.
-- Jointure avec les couches SIG de regards et, facultativement, de collecteurs.
+### Lecture des fichiers ITV
+
+- Lecture des fichiers TXT NF EN 13508-2+A1 selon l'annexe B de la norme : jeu de caractères déclaré (`#A1`), séparateurs de champ et décimal, caractère de citation (`#A3` à `#A5`), colonnes des en-têtes dans un ordre quelconque.
+- Identification des nœuds par AAD/AAF ou, à défaut, par les observations BCD/BCE (nœuds de départ et d'arrivée).
+- Libellés lisibles des codes d'observation, du sens d'inspection et des précipitations (voir [Libellés des codes d'observation](#libellés-des-codes-dobservation)).
+
+### Géolocalisation
+
+- **Défauts** placés au métrage depuis le regard de départ, le long du collecteur SIG lorsqu'il est fourni, sinon en ligne droite entre les deux regards. Le métrage est plafonné à la longueur du tronçon.
+- **Inspections dans les deux sens** : chaque passage est placé depuis son propre nœud de départ (AAB), qu'il suive le sens de l'écoulement ou qu'il remonte à contre-courant. Une inspection interrompue (BDC) puis reprise depuis l'autre regard est donc correctement reconstituée sur le même tronçon.
+- **Branchements BCA** : point au métrage du raccordement et flèche d'orientation selon la position horaire.
+- **Inspections latérales** (branchement inspecté comme un passage distinct, champs AAH, AAT et AAV) : les observations sont placées sur le branchement, du nœud 3 (AAT) au point de raccordement situé à AAH mètres du nœud de départ sur le collecteur. Les métrages sont comptés depuis le centre du nœud de départ et mis à l'échelle de la longueur SIG du branchement ; le sens est lu dans AAV, à défaut dans BCD/BCE.
+- **Emprise** de l'inspection.
+
+### Données SIG et contrôles
+
+- Jointure avec les couches SIG de regards et, facultativement, de collecteurs, que leurs identifiants soient textuels ou numériques.
 - Import de fichiers CSV de correspondance entre identifiants ITV et SIG.
-- Signalement des correspondances SIG absentes et des écarts de longueur de tronçon supérieurs à 2 m.
+- Signalement des correspondances SIG absentes et des écarts de longueur de tronçon supérieurs à 2 m entre l'ITV et le SIG.
 - Styles QGIS fournis pour les couches de résultats.
 
 ## Installation
