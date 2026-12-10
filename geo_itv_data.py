@@ -136,6 +136,18 @@ class Detail:
     video_tps: Optional[str] = None
     date_obs: Optional[str] = None
 
+    # Inspection latérale (branchement inspecté comme un passage à part,
+    # annexe C.2 c) à f)). id_reg_ent / id_reg_sor sont alors le nœud de
+    # départ (AAB) et l'autre nœud du collecteur principal.
+    lat_aah: Optional[float] = None   # AAH : position du raccordement sur le collecteur, depuis AAB (m)
+    lat_aai: Optional[str] = None     # AAI : position horaire du raccordement
+    lat_aat: Optional[str] = None     # AAT : nœud 3, autre extrémité du branchement
+    lat_aav: Optional[str] = None     # AAV : départ (A = raccordement, B = nœud 3)
+    # Déduits à la fin du passage (FileParser._resolve_lateral) :
+    lat_depart_noeud3: Optional[bool] = None  # True : l'inspection part du nœud 3
+    lat_m_noeud3: Optional[float] = None      # métrage du nœud 3 (BCD / BCE qui le cite)
+    lat_m_raccord: Optional[float] = None     # métrage du raccordement (l'autre BCD / BCE)
+
     geometry: Optional[Geometry] = None
 
     # Listes pour stocker les données associées
@@ -144,6 +156,11 @@ class Detail:
     defauts: list[DefautDetecte] = field(default_factory=list)
 
     
+    @property
+    def est_lateral(self) -> bool:
+        """Passage d'inspection latérale : AAT ou AAH est renseigné."""
+        return self.lat_aat is not None or self.lat_aah is not None
+
     def add_defaut(self, defaut: DefautDetecte):
         """Ajoute un défaut à la liste des défauts détectés."""
         if self.inspection_gid is not None:

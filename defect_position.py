@@ -23,6 +23,7 @@ import math
 from .branch_position import BranchGeometryCalculator
 from .qgis_compat import FIELD_DOUBLE, FIELD_INT, FIELD_STRING, GEOM_LINE, GEOM_POINT
 from .utils.code_labels import FIELD_PRECIPITAT, FIELD_SENS_ECOUL, code_field_label
+from .utils.lateral import lateral_fraction
 
 class DefectGeometryCalculator:
     """
@@ -381,27 +382,35 @@ class DefectGeometryCalculator:
                 continue
             metrage = float(metrage)
 
-            key_troncon = branch_calc._normalize_key(d.get("id_troncon"))
-            key_ent = branch_calc._normalize_key(d.get("id_reg_ent"))
-            key_sor = branch_calc._normalize_key(d.get("id_reg_sor"))
-
-            p1 = geometries_reg.get(key_ent)
-            p2 = geometries_reg.get(key_sor)
-            if not isinstance(p1, QgsPointXY) or not isinstance(p2, QgsPointXY):
-                continue
-            geom_ent = QgsGeometry.fromPointXY(p1)
-            geom_sor = QgsGeometry.fromPointXY(p2)
-
-            line_geom = geometries_coll.get(key_troncon)
-            if isinstance(line_geom, QgsGeometry) and not line_geom.isEmpty():
-                point = branch_calc._calculate_on_troncon(line_geom, geom_ent, geom_sor, metrage)
+            lateral = d.get("lateral")
+            if lateral:
+                point = self._lateral_point(
+                    lateral, metrage, geometries_reg, geometries_coll, branch_calc
+                )
                 if point is not None:
                     pt_geom = QgsGeometry.fromPointXY(point)
+            else:
+                key_troncon = branch_calc._normalize_key(d.get("id_troncon"))
+                key_ent = branch_calc._normalize_key(d.get("id_reg_ent"))
+                key_sor = branch_calc._normalize_key(d.get("id_reg_sor"))
 
-            if pt_geom is None:
-                point = branch_calc._calculate_between_regards(geom_ent, geom_sor, metrage)
-                if point is not None:
-                    pt_geom = QgsGeometry.fromPointXY(point)
+                p1 = geometries_reg.get(key_ent)
+                p2 = geometries_reg.get(key_sor)
+                if not isinstance(p1, QgsPointXY) or not isinstance(p2, QgsPointXY):
+                    continue
+                geom_ent = QgsGeometry.fromPointXY(p1)
+                geom_sor = QgsGeometry.fromPointXY(p2)
+
+                line_geom = geometries_coll.get(key_troncon)
+                if isinstance(line_geom, QgsGeometry) and not line_geom.isEmpty():
+                    point = branch_calc._calculate_on_troncon(line_geom, geom_ent, geom_sor, metrage)
+                    if point is not None:
+                        pt_geom = QgsGeometry.fromPointXY(point)
+
+                if pt_geom is None:
+                    point = branch_calc._calculate_between_regards(geom_ent, geom_sor, metrage)
+                    if point is not None:
+                        pt_geom = QgsGeometry.fromPointXY(point)
 
             if pt_geom is None or pt_geom.isEmpty():
                 continue 
@@ -440,3 +449,72 @@ class DefectGeometryCalculator:
         prov.addFeatures(feats)
         mem.updateExtents()
         return mem
+
+    def _lateral_raccord_point(
+        self,
+        lateral: dict,
+        geometries_reg: dict,
+        geometries_coll: dict,
+        branch_calc: BranchGeometryCalculator,
+    ) -> Optional[QgsPointXY]:
+        """
+        Point de raccordement P d'une inspection latérale : à AAH mètres du
+        nœud de départ (AAB) sur le collecteur principal, vers l'autre nœud.
+        Le collecteur SIG est utilisé s'il est connu (tronçon d'un autre
+        passage entre les mêmes nœuds), sinon une ligne droite entre les deux
+        regards.
+        """
+        aah = lateral.get("aah")
+        p1 = geometries_reg.get(branch_calc._normalize_key(lateral.get("noeud_depart")))
+        p2 = geometries_reg.get(branch_calc._normalize_key(lateral.get("noeud_autre")))
+        if aah is None or not isinstance(p1, QgsPointXY) or not isinstance(p2, QgsPointXY):
+            return None
+        geom_1 = QgsGeometry.fromPointXY(p1)
+        geom_2 = QgsGeometry.fromPointXY(p2)
+
+        line_geom = geometries_coll.get(
+            branch_calc._normalize_key(lateral.get("id_troncon_principal"))
+        )
+        if isinstance(line_geom, QgsGeometry) and not line_geom.isEmpty():
+            point = branch_calc._calculate_on_troncon(line_geom, geom_1, geom_2, float(aah))
+            if point is not None:
+                return QgsPointXY(point)
+        point = branch_calc._calculate_between_regards(geom_1, geom_2, float(aah))
+        return QgsPointXY(point) if point is not None else None
+
+    def _lateral_point(
+        self,
+        lateral: dict,
+        metrage: float,
+        geometries_reg: dict,
+        geometries_coll: dict,
+        branch_calc: BranchGeometryCalculator,
+    ) -> Optional[QgsPointXY]:
+        """
+        Position d'une observation d'inspection latérale sur le segment
+        nœud 3 (AAT) -> raccordement P. Sans nœud 3 localisé, l'observation
+        est placée sur P ; sans raccordement localisable (AAH absent), sur le
+        nœud 3.
+        """
+        raccord = self._lateral_raccord_point(lateral, geometries_reg, geometries_coll, branch_calc)
+        noeud3 = geometries_reg.get(branch_calc._normalize_key(lateral.get("aat")))
+        if raccord is None:
+            return QgsPointXY(noeud3) if isinstance(noeud3, QgsPointXY) else None
+
+        if not isinstance(noeud3, QgsPointXY):
+            return raccord
+
+        longueur = math.hypot(raccord.x() - noeud3.x(), raccord.y() - noeud3.y())
+        t = lateral_fraction(
+            metrage,
+            longueur,
+            bool(lateral.get("depart_noeud3")),
+            lateral.get("m_noeud3"),
+            lateral.get("m_raccord"),
+        )
+        if t is None:
+            return None
+        return QgsPointXY(
+            noeud3.x() + t * (raccord.x() - noeud3.x()),
+            noeud3.y() + t * (raccord.y() - noeud3.y()),
+        )

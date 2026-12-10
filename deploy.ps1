@@ -35,7 +35,7 @@ if (-not $versionLine) {
 $version = $versionLine.Matches[0].Groups[1].Value.Trim()
 $zipPath = Join-Path $sourceDir "GeoITV-$version.zip"
 
-$excludeDirs = @('.git', '__pycache__', 'source', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.cache', 'sce')
+$excludeDirs = @('.git', '__pycache__', 'source', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.cache', 'sce', 'extras', 'tools')
 $excludeFiles = @('make.bat', 'Makefile', 'deploy.ps1', 'deploy.config.ps1', 'deploy.config.example.ps1', 'pb_tool.cfg', 'pylintrc')
 $excludePatterns = @('deploy.config*.ps1', '*.zip', '*.pyc', '*.pyo', '*.bak', 'bandit*.json', '_icon_*')
 
