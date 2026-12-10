@@ -6,7 +6,6 @@
 name=GeoITV
 qgisMinimumVersion=3.16
 qgisMaximumVersion=4.99
-supportsQt6=True
 description=[FR]GeoITV géolocalise les défauts et branchements observés lors des inspections télévisées (ITV) des réseaux d'assainissement en France à partir des fichiers TXT conformes à la norme NF EN 13508-2+A1.[EN]GeoITV geolocates defects and lateral connections from French wastewater network CCTV inspections using TXT files compliant with the NF EN 13508-2+A1 standard.
 version=1.1.1
 author=NAOMIS
