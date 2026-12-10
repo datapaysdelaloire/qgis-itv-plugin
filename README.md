@@ -92,6 +92,8 @@ Prérequis : PostgreSQL 12 ou supérieur, PostGIS 3.4 ou supérieur, et les droi
 
 Créez le schéma en exécutant [resources/create_schema_itv.sql](resources/create_schema_itv.sql) sur une base vide. Le script crée l'extension PostGIS, les tables, vues, fonctions, contraintes et index nécessaires.
 
+Pour mettre à jour un schéma existant sans le recréer, exécutez les scripts de [resources/migrations](resources/migrations) correspondant à votre version, dans l'ordre, par exemple `migrate_1.1.0_to_1.1.1.sql` pour passer de la 1.1.0 à la 1.1.1. Ces scripts ne modifient pas les données et s'exécutent dans une transaction.
+
 ## Démarrer PostGIS avec Docker
 
 Docker est facultatif et n'est pas nécessaire au mode FullPython. Pour démarrer une base PostGIS locale depuis zéro :
@@ -128,6 +130,6 @@ Le mode FullPython requiert QGIS et son environnement Python, ainsi que la bibli
 
 Le code est sous licence [MIT](LICENSE). Les contributions, rapports de bugs et propositions d'amélioration sont les bienvenus via les [issues](https://github.com/naomis/qgis-itv-plugin/issues) et les pull requests.
 
-Remerciements à Gabriel NOIRET et Kénan LACRAMPE pour leur participation au développement du plugin, ainsi qu'aux utilisateurs qui testent le plugin et remontent des problèmes, en particulier les plus actifs, Fabien SOLÉ et Bastien ROUZEAU.
+Remerciements à Gabriel NOIRET et Kénan LACRAMPE pour leur participation au développement du plugin, ainsi qu'aux utilisateurs qui testent le plugin et remontent des problèmes, en particulier les plus actifs, Fabien SOLÉ (Mauges Communauté) et Bastien ROUZEAU (CC Saint-Fulgent - Les Essarts).
 
 La documentation utilisateur complète est disponible après génération dans `help/build/html/index.html`.
