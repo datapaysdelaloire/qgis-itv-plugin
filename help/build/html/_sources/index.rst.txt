@@ -20,10 +20,12 @@ GeoITV, c’est l’outil open source pour intégrer et exploiter les inspection
 - recensez les regards et branchements,
 - visualisez l’emprise de l’inspection et tous les objets détectés lors de l’inspection ITV.
 
-.. image:: ../../assets/illu1.png
-   :alt: Illustration GeoITV
+.. figure:: ../../assets/illu2.jpg
+   :alt: Défauts et branchements géolocalisés par GeoITV, avec leurs libellés
    :align: center
-   :width: 80%
+   :width: 100%
+
+   Branchements (carrés bleus avec la flèche d'orientation) et défauts (points rouges numérotés) placés le long des collecteurs, avec les libellés lisibles des observations ; à droite, les attributs d'une observation.
 
 En quelques clics, vos données ITV deviennent exploitables, croisées avec vos couches SIG, pour un suivi technique et patrimonial efficace.
 

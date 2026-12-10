@@ -11,3 +11,4 @@ Pour contribuer :
 
 Merci à toutes celles et ceux qui participent à l’amélioration du projet !
 
+Remerciements à Gabriel NOIRET et Kénan LACRAMPE pour leur participation au développement du plugin, ainsi qu'aux utilisateurs qui testent le plugin et remontent des problèmes, en particulier les plus actifs, Fabien SOLÉ et Bastien ROUZEAU.
