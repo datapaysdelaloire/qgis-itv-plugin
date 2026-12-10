@@ -1,0 +1,90 @@
+# Synchronise le fork datapaysdelaloire/qgis-itv-plugin avec le dépôt de
+# développement naomis/qgis-itv-plugin : branche main, tags et releases (avec
+# leurs fichiers joints).
+#
+# Le fichier est versionné dans naomis pour arriver dans le fork par la
+# synchronisation elle-même, mais le job ne s'exécute que dans le fork.
+#
+# Limite : le jeton GITHUB_TOKEN ne peut pas pousser de commits qui modifient
+# les fichiers de .github/workflows. Si un tel commit arrive dans naomis, la
+# synchronisation échoue : la faire une fois à la main (bouton « Sync fork »
+# du fork ou gh repo sync), puis le workflow reprend normalement.
+
+name: Synchronisation du fork
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-fork
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: naomis/qgis-itv-plugin
+  FORK: datapaysdelaloire/qgis-itv-plugin
+
+jobs:
+  sync:
+    if: github.repository == 'datapaysdelaloire/qgis-itv-plugin'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Récupérer le fork
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Synchroniser main et les tags
+        run: |
+          git remote add upstream "https://github.com/${UPSTREAM}.git"
+          git fetch upstream main --tags --force
+          # Avance rapide uniquement : le fork ne doit pas avoir de commits propres.
+          git merge --ff-only upstream/main
+          git push origin main
+          git push origin --tags --force
+
+      - name: Synchroniser les releases
+        run: |
+          set -euo pipefail
+          latest=$(gh release view --repo "$UPSTREAM" --json tagName -q .tagName 2>/dev/null || true)
+          gh release list --repo "$UPSTREAM" --limit 200 --json tagName -q '.[].tagName' > tags.txt
+          # Lecture sur les descripteurs 3 et 4 : les commandes gh de la boucle
+          # ne peuvent pas consommer la liste.
+          while IFS= read -r tag <&3; do
+            gh release view "$tag" --repo "$UPSTREAM" --json name,body,isPrerelease > release.json
+            jq -r .name release.json > title.txt
+            jq -r .body release.json > notes.md
+            prerelease=$(jq -r .isPrerelease release.json)
+            is_latest=false
+            [ "$tag" = "$latest" ] && is_latest=true
+
+            if gh release view "$tag" --repo "$FORK" > /dev/null 2>&1; then
+              gh release edit "$tag" --repo "$FORK" --title "$(cat title.txt)" \
+                --notes-file notes.md --prerelease="$prerelease" --latest="$is_latest"
+            else
+              echo "Nouvelle release : $tag"
+              gh release create "$tag" --repo "$FORK" --verify-tag \
+                --title "$(cat title.txt)" --notes-file notes.md \
+                --prerelease="$prerelease" --latest="$is_latest"
+            fi
+
+            # Fichiers joints absents du fork
+            existing=$(gh release view "$tag" --repo "$FORK" --json assets -q '.assets[].name')
+            rm -rf assets && mkdir assets
+            gh release view "$tag" --repo "$UPSTREAM" --json assets -q '.assets[].name' > assets.txt
+            while IFS= read -r asset <&4; do
+              [ -n "$asset" ] || continue
+              if ! printf '%s\n' "$existing" | grep -qxF -- "$asset"; then
+                echo "Fichier joint : $tag/$asset"
+                gh release download "$tag" --repo "$UPSTREAM" --pattern "$asset" --dir assets
+                gh release upload "$tag" --repo "$FORK" "assets/$asset"
+              fi
+            done 4< assets.txt
+          done 3< tags.txt
