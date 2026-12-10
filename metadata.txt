@@ -6,37 +6,33 @@
 name=GeoITV
 qgisMinimumVersion=3.16
 qgisMaximumVersion=4.99
-description=[FR]GeoITV géolocalise les défauts et branchements observés lors des inspections télévisées (ITV) des réseaux d'assainissement en France à partir des fichiers TXT conformes à la norme NF EN 13508-2+A1.[EN]GeoITV geolocates defects and lateral connections from French wastewater network CCTV inspections using TXT files compliant with the NF EN 13508-2+A1 standard.
+description=[FR] GeoITV géolocalise dans QGIS les défauts et branchements observés lors des inspections télévisées (ITV) des réseaux d'assainissement, à partir des fichiers TXT conformes à la norme NF EN 13508-2+A1. [EN] GeoITV geolocates in QGIS the defects and lateral connections observed during sewer CCTV inspections, from TXT files compliant with the NF EN 13508-2+A1 standard.
 version=1.1.1
 author=NAOMIS
 email=nantes@naomis.fr
 
-about=[FR]GeoITV France - ITV NF EN 13508-2+A1 est un plugin QGIS open source destiné aux gestionnaires de réseaux d'assainissement français.
-	Il permet de géolocaliser les défauts et branchements observés lors des inspections télévisées (ITV) à partir de fichiers TXT conformes à la norme française NF EN 13508-2+A1.
-	Fonctionnalités principales :
-	• Géolocalisation des défauts, branchements et emprise d'inspection
-	• Correspondance entre identifiants ITV et données SIG
-	• Calcul de l'orientation des branchements
-	• Détection des incohérences de longueur
-	• Mode autonome QGIS (sans base de données)
-	• Mode PostgreSQL/PostGIS pour les architectures historiques
-	Ce projet a été réalisé dans le cadre du programme GÉOPAL, financé par la Région Pays de la Loire.
-	Développement : NAOMIS
-	Programme GÉOPAL : https://www.geopal.org
-	Région Pays de la Loire : https://www.paysdelaloire.fr
-	[EN]GeoITV - French CCTV Inspection Geolocation is an open-source QGIS plugin designed for French wastewater network operators.
-	It geolocates defects and lateral connections detected during CCTV inspections from TXT files compliant with the French NF EN 13508-2+A1 standard.
-	Main features:
-	• Geolocation of defects, lateral connections and inspection extent
-	• ITV-to-GIS identifier matching
-	• Lateral connection orientation computation
-	• Detection of pipe length inconsistencies
-	• Standalone QGIS mode (no database required)
-	• PostgreSQL/PostGIS legacy mode
-	This project was developed as part of the GÉOPAL programme funded by the Pays de la Loire Region (France).
-	Development: NAOMIS
-	GÉOPAL programme: https://www.geopal.org
-	Pays de la Loire Region: https://www.paysdelaloire.fr
+about=[FR] GeoITV est un plugin QGIS open source pour les gestionnaires de réseaux d'assainissement. À partir d'un fichier TXT d'inspection télévisée (ITV) conforme à la norme NF EN 13508-2+A1, il place sur la carte les défauts, les branchements et l'emprise de l'inspection, en s'appuyant sur vos couches SIG de regards et de collecteurs.
+	Fonctionnalités :
+	• Libellés en clair de tous les codes de la norme (plus de 730), caractérisations et quantifications comprises, avec leurs unités
+	• Inspections dans les deux sens : une inspection interrompue puis reprise depuis l'autre regard est reconstituée sur le même tronçon
+	• Branchements : position, orientation, et inspections de branchement placées sur le branchement lui-même
+	• Lecture des fichiers TXT conforme à l'annexe B de la norme
+	• Correspondance entre identifiants ITV et SIG (fichiers CSV) et signalement des écarts de longueur
+	• Fonctionne sans base de données ; mode PostgreSQL/PostGIS disponible
+	• Compatible QGIS 3.16 à 4.x
+	Réalisé par NAOMIS dans le cadre du programme GÉOPAL, financé par la Région Pays de la Loire, en lien avec la communauté Data Pays de la Loire.
+	GÉOPAL : https://www.geopal.org - Région Pays de la Loire : https://www.paysdelaloire.fr - Data Pays de la Loire : https://datapaysdelaloire.fr
+	[EN] GeoITV is an open-source QGIS plugin for wastewater network operators. From a CCTV inspection TXT file compliant with the NF EN 13508-2+A1 standard, it maps defects, lateral connections and the inspection extent, using your GIS manhole and pipe layers.
+	Features:
+	• Readable labels for every code of the standard (over 730), including characterisations and quantifications with their units
+	• Two-direction inspections: a run interrupted and resumed from the other manhole is rebuilt on the same pipe
+	• Lateral connections: position, orientation, and lateral inspections placed on the branch itself
+	• TXT reading compliant with annex B of the standard
+	• ITV-to-GIS identifier matching (CSV files) and pipe length mismatch warnings
+	• Works without a database; PostgreSQL/PostGIS mode available
+	• Compatible with QGIS 3.16 to 4.x
+	Developed by NAOMIS as part of the GÉOPAL programme, funded by the Pays de la Loire Region (France), with the Data Pays de la Loire community.
+	GÉOPAL: https://www.geopal.org - Pays de la Loire Region: https://www.paysdelaloire.fr - Data Pays de la Loire: https://datapaysdelaloire.fr
 
 tracker=https://github.com/naomis/qgis-itv-plugin/issues
 repository=https://github.com/naomis/qgis-itv-plugin
