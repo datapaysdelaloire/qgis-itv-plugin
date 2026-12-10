@@ -5,11 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Utilisation &#8212; Documentation GeoITV 1.1.0</title>
+    <title>Utilisation &#8212; Documentation GeoITV 1.1.1</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/classic.css?v=2bf1fcf8" />
     
-    <script src="_static/documentation_options.js?v=740f9163"></script>
+    <script src="_static/documentation_options.js?v=d077157a"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/translations.js?v=e6b791cb"></script>
@@ -31,7 +31,7 @@
         <li class="right" >
           <a href="installation.html" title="Installation"
              accesskey="P">précédent</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">Documentation GeoITV 1.1.0</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Documentation GeoITV 1.1.1</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Utilisation</a></li> 
       </ul>
     </div>  
@@ -50,8 +50,46 @@
 <li><p>Ajoutez, si nécessaire, les fichiers CSV de correspondance entre les identifiants ITV et SIG.</p></li>
 <li><p>Lancez le traitement.</p></li>
 </ol>
-<p>Le mode standard FullPython ajoute les couches <code class="docutils literal notranslate"><span class="pre">itv_inspection</span></code>, <code class="docutils literal notranslate"><span class="pre">itv_details</span></code>, <code class="docutils literal notranslate"><span class="pre">itv_details_bcht</span></code> et <code class="docutils literal notranslate"><span class="pre">itv_details_bcht_lines</span></code> au projet. Les erreurs sont signalées en rouge, les avertissements métier en orange et une exécution complète en vert.</p>
+<p>Le mode standard FullPython ajoute au projet les couches mémoire suivantes :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">itv_inspection</span></code> : emprise de l’inspection ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">itv_details</span></code> : défauts géolocalisés ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">itv_details_bcht</span></code> : points de branchement BCA ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">itv_details_bcht_lines</span></code> : orientations des branchements ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">itv_ids_reg</span></code> et <code class="docutils literal notranslate"><span class="pre">itv_ids_coll</span></code> : tables de correspondance ITV/SIG.</p></li>
+</ul>
+<p>Les erreurs sont signalées en rouge, les avertissements métier en orange et une exécution complète en vert.</p>
 <p>Le mode DB legacy est disponible dans Extensions &gt; GeoITV &gt; Configuration. Il importe les données dans PostgreSQL/PostGIS et charge les vues SQL associées.</p>
+<section id="fonctionnalites">
+<h2>Fonctionnalités<a class="headerlink" href="#fonctionnalites" title="Lien vers cette rubrique">¶</a></h2>
+<section id="lecture-des-fichiers-itv">
+<h3>Lecture des fichiers ITV<a class="headerlink" href="#lecture-des-fichiers-itv" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p>Lecture des fichiers TXT NF EN 13508-2+A1 selon l’annexe B de la norme : jeu de caractères déclaré (<code class="docutils literal notranslate"><span class="pre">#A1</span></code>), séparateurs de champ et décimal, caractère de citation (<code class="docutils literal notranslate"><span class="pre">#A3</span></code> à <code class="docutils literal notranslate"><span class="pre">#A5</span></code>), colonnes des en-têtes dans un ordre quelconque.</p></li>
+<li><p>Identification des nœuds par AAD/AAF ou, à défaut, par les observations BCD/BCE (nœuds de départ et d’arrivée).</p></li>
+<li><p>Libellés lisibles des codes d’observation, du sens d’inspection et des précipitations (voir ci-dessous).</p></li>
+</ul>
+</section>
+<section id="geolocalisation">
+<h3>Géolocalisation<a class="headerlink" href="#geolocalisation" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Défauts</strong> placés au métrage depuis le regard de départ, le long du collecteur SIG lorsqu’il est fourni, sinon en ligne droite entre les deux regards. Le métrage est plafonné à la longueur du tronçon.</p></li>
+<li><p><strong>Inspections dans les deux sens</strong> : chaque passage est placé depuis son propre nœud de départ (AAB), qu’il suive le sens de l’écoulement ou qu’il remonte à contre-courant. Une inspection interrompue (BDC) puis reprise depuis l’autre regard est donc correctement reconstituée sur le même tronçon.</p></li>
+<li><p><strong>Branchements BCA</strong> : point au métrage du raccordement et flèche d’orientation selon la position horaire.</p></li>
+<li><p><strong>Inspections latérales</strong> (branchement inspecté comme un passage distinct, champs AAH, AAT et AAV) : les observations sont placées sur le branchement, du nœud 3 (AAT) au point de raccordement situé à AAH mètres du nœud de départ sur le collecteur. Les métrages sont comptés depuis le centre du nœud de départ et mis à l’échelle de la longueur SIG du branchement ; le sens est lu dans AAV, à défaut dans BCD/BCE.</p></li>
+<li><p><strong>Emprise</strong> de l’inspection.</p></li>
+</ul>
+</section>
+<section id="donnees-sig-et-controles">
+<h3>Données SIG et contrôles<a class="headerlink" href="#donnees-sig-et-controles" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p>Jointure avec les couches SIG de regards et, facultativement, de collecteurs, que leurs identifiants soient textuels ou numériques.</p></li>
+<li><p>Import de fichiers CSV de correspondance entre identifiants ITV et SIG.</p></li>
+<li><p>Signalement des correspondances SIG absentes et des écarts de longueur de tronçon supérieurs à 2 m entre l’ITV et le SIG.</p></li>
+<li><p>Styles QGIS fournis pour les couches de résultats.</p></li>
+</ul>
+</section>
+</section>
 <section id="libelles-des-codes-d-observation">
 <h2>Libellés des codes d’observation<a class="headerlink" href="#libelles-des-codes-d-observation" title="Lien vers cette rubrique">¶</a></h2>
 <p>En mode FullPython, le champ <code class="docutils literal notranslate"><span class="pre">libel_obs</span></code> des défauts (et <code class="docutils literal notranslate"><span class="pre">libelle</span></code> des branchements) est renseigné à partir du code d’observation, par exemple <code class="docutils literal notranslate"><span class="pre">BCA-A-A</span></code> devient « Branchement : culotte, ouvert ». Les étiquettes affichent ce libellé, ou le code brut lorsque le code principal est inconnu. Si une caractérisation n’est pas connue, le code exact est ajouté entre parenthèses, par exemple « Niveau d’eau (BDD-E) ».</p>
@@ -70,6 +108,12 @@
     <h3><a href="index.html">Table des matières</a></h3>
     <ul>
 <li><a class="reference internal" href="#">Utilisation</a><ul>
+<li><a class="reference internal" href="#fonctionnalites">Fonctionnalités</a><ul>
+<li><a class="reference internal" href="#lecture-des-fichiers-itv">Lecture des fichiers ITV</a></li>
+<li><a class="reference internal" href="#geolocalisation">Géolocalisation</a></li>
+<li><a class="reference internal" href="#donnees-sig-et-controles">Données SIG et contrôles</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#libelles-des-codes-d-observation">Libellés des codes d’observation</a></li>
 </ul>
 </li>
@@ -119,7 +163,7 @@
         <li class="right" >
           <a href="installation.html" title="Installation"
              >précédent</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">Documentation GeoITV 1.1.0</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Documentation GeoITV 1.1.1</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Utilisation</a></li> 
       </ul>
     </div>
