@@ -620,6 +620,8 @@ DECLARE
     v_shp_coll_id_fieldname text;
     sql_query text;
     srid integer;
+    coll_expr text;
+    lat_query text;
 BEGIN
     -- Récupérer les noms des tables et des champs personnalisés depuis itv.inspection
     SELECT shp_coll_table, shp_reg_table, shp_reg_id_fieldname, shp_coll_id_fieldname
@@ -707,6 +709,7 @@ BEGIN
                     AND regard_ent.geom IS NOT NULL
                     AND regard_sor.geom IS NOT NULL
                     AND fam_obs !~~ ''BCA''::text
+                    AND NOT v_itv_details.est_lateral
             ),
             inspection_with_direction AS (
                 SELECT
@@ -847,6 +850,7 @@ BEGIN
                     AND regard_ent.geom IS NOT NULL
                     AND regard_sor.geom IS NOT NULL
                     AND fam_obs !~~ ''BCA''::text
+                    AND NOT v_itv_details.est_lateral
             ),
             defect_positions AS (
                 SELECT
@@ -922,6 +926,253 @@ BEGIN
 
     -- Exécuter la requête SQL dynamique
     RETURN QUERY EXECUTE sql_query;
+
+    -- Inspections latérales (branchements inspectés comme des passages à part,
+    -- annexe C.2 c) à f)) : observations placées sur le segment nœud 3 (AAT)
+    -- -> raccordement, à AAH mètres du nœud de départ sur le collecteur
+    -- principal. Même logique que DefectGeometryCalculator._lateral_point.
+    IF reg_table IS NULL OR trim(reg_table) = '' OR reg_gid_column IS NULL THEN
+        RETURN;
+    END IF;
+
+    -- Collecteur principal : tronçon SIG d'un passage ordinaire entre les mêmes
+    -- nœuds, dans un sens ou l'autre ; à défaut, ligne droite entre les regards.
+    IF coll_table IS NOT NULL AND trim(coll_table) <> '' AND coll_gid_column IS NOT NULL THEN
+        coll_expr := format($c$(
+            SELECT ST_GeometryN(ST_LineMerge(r.geom), 1)
+            FROM itv.v_itv_details v2
+            JOIN itv.ids_coll ic ON ic.id_itv = v2.id_troncon AND ic.id_sig IS NOT NULL
+            JOIN itv.%I r ON r.%I::text = ic.id_sig::text
+            WHERE v2.inspection_gid = %L
+              AND NOT v2.est_lateral
+              AND r.geom IS NOT NULL
+              AND ((v2.id_reg_ent::text = s.noeud_depart AND v2.id_reg_sor::text = s.noeud_autre)
+                OR (v2.id_reg_ent::text = s.noeud_autre AND v2.id_reg_sor::text = s.noeud_depart))
+            LIMIT 1)$c$, coll_table, coll_gid_column, inspection_gid_input);
+    ELSE
+        coll_expr := 'NULL::geometry';
+    END IF;
+
+    lat_query := format($q$
+        WITH lat_obs AS (
+            SELECT v.*
+            FROM itv.v_itv_details v
+            WHERE v.inspection_gid = %1$L
+              AND v.est_lateral
+        ),
+        lat_passage AS (
+            SELECT
+                o.n_passage,
+                min(o.id_reg_ent::text) AS noeud_depart,
+                min(o.id_reg_sor::text) AS noeud_autre,
+                min(o.lat_aah) AS aah,
+                min(o.lat_aat::text) AS aat,
+                min(o.lat_aav::text) AS aav,
+                (array_agg(o.metrage::numeric ORDER BY o.metrage::numeric) FILTER (WHERE o.fam_obs = 'BCD'))[1] AS m_bcd,
+                (array_agg(o.quan_charg::text ORDER BY o.metrage::numeric) FILTER (WHERE o.fam_obs = 'BCD'))[1] AS ref_bcd,
+                (array_agg(o.metrage::numeric ORDER BY o.metrage::numeric) FILTER (WHERE o.fam_obs = 'BCE'))[1] AS m_bce,
+                (array_agg(o.quan_charg::text ORDER BY o.metrage::numeric) FILTER (WHERE o.fam_obs = 'BCE'))[1] AS ref_bce
+            FROM lat_obs o
+            GROUP BY o.n_passage
+        ),
+        lat_sens AS (
+            -- Départ : AAV, sinon BCD / BCE qui cite le nœud 3, sinon le raccordement
+            SELECT
+                p.*,
+                CASE
+                    WHEN p.aav = 'B' THEN true
+                    WHEN p.aav = 'A' THEN false
+                    WHEN upper(btrim(p.ref_bcd)) = upper(btrim(p.aat)) THEN true
+                    WHEN upper(btrim(p.ref_bce)) = upper(btrim(p.aat)) THEN false
+                    ELSE false
+                END AS depart_noeud3
+            FROM lat_passage p
+        ),
+        lat_geom AS (
+            SELECT
+                s.*,
+                CASE WHEN s.depart_noeud3 THEN s.m_bcd ELSE s.m_bce END AS m_noeud3,
+                CASE WHEN s.depart_noeud3 THEN s.m_bce ELSE s.m_bcd END AS m_raccord,
+                CASE WHEN %4$s = 4326 THEN ST_Transform(r_dep.g, 2154) ELSE r_dep.g END AS g_depart,
+                CASE WHEN %4$s = 4326 THEN ST_Transform(r_aut.g, 2154) ELSE r_aut.g END AS g_autre,
+                CASE WHEN %4$s = 4326 THEN ST_Transform(r_n3.g, 2154) ELSE r_n3.g END AS g_noeud3,
+                CASE WHEN %4$s = 4326 THEN ST_Transform(r_coll.g, 2154) ELSE r_coll.g END AS g_coll
+            FROM lat_sens s
+            LEFT JOIN LATERAL (
+                SELECT ST_GeometryN(r.geom, 1) AS g
+                FROM itv.ids_reg i
+                JOIN itv.%2$I r ON r.%3$I::text = i.id_sig::text
+                WHERE i.id_itv::text = s.noeud_depart AND i.id_sig IS NOT NULL AND r.geom IS NOT NULL
+                ORDER BY (i.inspection_gid = %1$L) DESC NULLS LAST
+                LIMIT 1
+            ) r_dep ON true
+            LEFT JOIN LATERAL (
+                SELECT ST_GeometryN(r.geom, 1) AS g
+                FROM itv.ids_reg i
+                JOIN itv.%2$I r ON r.%3$I::text = i.id_sig::text
+                WHERE i.id_itv::text = s.noeud_autre AND i.id_sig IS NOT NULL AND r.geom IS NOT NULL
+                ORDER BY (i.inspection_gid = %1$L) DESC NULLS LAST
+                LIMIT 1
+            ) r_aut ON true
+            LEFT JOIN LATERAL (
+                SELECT ST_GeometryN(r.geom, 1) AS g
+                FROM itv.ids_reg i
+                JOIN itv.%2$I r ON r.%3$I::text = i.id_sig::text
+                WHERE i.id_itv::text = s.aat AND i.id_sig IS NOT NULL AND r.geom IS NOT NULL
+                ORDER BY (i.inspection_gid = %1$L) DESC NULLS LAST
+                LIMIT 1
+            ) r_n3 ON true
+            LEFT JOIN LATERAL (SELECT %5$s AS g) r_coll ON true
+        ),
+        lat_raccord AS (
+            SELECT
+                g.*,
+                itv.lateral_raccord_point(g.g_coll, g.g_depart, g.g_autre, g.aah) AS g_raccord
+            FROM lat_geom g
+        ),
+        lat_pos AS (
+            SELECT
+                o.*,
+                itv.lateral_point(r.g_noeud3, r.g_raccord, o.metrage::numeric, r.depart_noeud3, r.m_noeud3, r.m_raccord) AS g_work
+            FROM lat_obs o
+            JOIN lat_raccord r ON r.n_passage = o.n_passage
+            WHERE o.fam_obs !~~ 'BCA'
+        )
+        SELECT DISTINCT
+            p.inspection_gid,
+            p.id_reg_ent::text,
+            p.id_reg_sor::text,
+            p.id_troncon::text,
+            p.metrage::numeric,
+            ST_X(p.g_work) AS x,
+            ST_Y(p.g_work) AS y,
+            p.n_passage::text,
+            p.sens_ecoul::text,
+            p.type_obs::text,
+            p.fam_obs::text,
+            p.code_obs::text,
+            p.libel_obs::text,
+            p.quan_charg::text,
+            p.rmq_obs::text,
+            p.orientatio::text,
+            p.precipitat::text,
+            p.photo::text,
+            p.video::text,
+            p.video_tps::text,
+            p.date_obs::text,
+            c.insee_com AS code_insee,
+            CASE WHEN %4$s = 4326 THEN ST_Transform(p.g_work, 4326) ELSE p.g_work END AS geom
+        FROM lat_pos p
+        LEFT JOIN itv.commune c ON ST_Intersects(p.g_work, c.geom)
+        WHERE p.g_work IS NOT NULL
+    $q$, inspection_gid_input, reg_table, reg_gid_column, COALESCE(srid, 0), coll_expr);
+
+    RETURN QUERY EXECUTE lat_query;
+END;
+$$;
+
+
+-- Inspection latérale : point de raccordement sur le collecteur principal, à
+-- p_aah mètres de p_depart (nœud de départ AAB) vers p_autre. p_ligne est le
+-- collecteur SIG s'il est connu (son sens de numérisation est indifférent),
+-- sinon une ligne droite entre les deux regards est utilisée.
+CREATE FUNCTION itv.lateral_raccord_point(p_ligne public.geometry, p_depart public.geometry, p_autre public.geometry, p_aah numeric) RETURNS public.geometry
+    LANGUAGE plpgsql IMMUTABLE
+    AS $$
+DECLARE
+    v_ligne public.geometry;
+    v_longueur double precision;
+BEGIN
+    IF p_depart IS NULL OR p_autre IS NULL OR p_aah IS NULL THEN
+        RETURN NULL;
+    END IF;
+
+    IF p_ligne IS NOT NULL AND GeometryType(p_ligne) = 'LINESTRING' AND ST_Length(p_ligne) > 0 THEN
+        v_ligne := p_ligne;
+        IF NOT (ST_Distance(ST_StartPoint(v_ligne), p_depart) < ST_Distance(ST_StartPoint(v_ligne), p_autre)) THEN
+            v_ligne := ST_Reverse(v_ligne);
+        END IF;
+    ELSE
+        v_ligne := ST_MakeLine(p_depart, p_autre);
+    END IF;
+
+    v_longueur := ST_Length(v_ligne);
+    IF v_longueur IS NULL OR v_longueur <= 0 THEN
+        RETURN p_depart;
+    END IF;
+
+    RETURN ST_LineInterpolatePoint(v_ligne, LEAST(GREATEST(p_aah::double precision, 0), v_longueur) / v_longueur);
+END;
+$$;
+
+
+-- Inspection latérale : fraction (0 = nœud 3, 1 = raccordement) du segment
+-- nœud 3 -> raccordement où placer une observation. Les métrages sont comptés
+-- depuis le centre du nœud de départ ; le métrage de l'extrémité d'arrivée
+-- (BCE), s'il est connu, est calé sur cette extrémité (mise à l'échelle) ;
+-- sinon le métrage est pris en mètres depuis le départ, plafonné.
+-- Même logique que utils/lateral.py:lateral_fraction.
+CREATE FUNCTION itv.lateral_fraction(p_metrage numeric, p_longueur double precision, p_depart_noeud3 boolean, p_m_noeud3 numeric, p_m_raccord numeric) RETURNS double precision
+    LANGUAGE plpgsql IMMUTABLE
+    AS $$
+DECLARE
+    v_m_arrivee double precision;
+    v_s double precision;
+BEGIN
+    IF p_metrage IS NULL THEN
+        RETURN NULL;
+    END IF;
+
+    IF p_depart_noeud3 THEN
+        v_m_arrivee := p_m_raccord;
+    ELSE
+        v_m_arrivee := p_m_noeud3;
+    END IF;
+
+    IF v_m_arrivee IS NOT NULL AND v_m_arrivee > 0 THEN
+        v_s := p_metrage / v_m_arrivee;
+    ELSIF p_longueur > 0 THEN
+        v_s := p_metrage / p_longueur;
+    ELSE
+        v_s := 0;
+    END IF;
+    v_s := LEAST(GREATEST(v_s, 0), 1);
+
+    IF p_depart_noeud3 THEN
+        RETURN v_s;
+    END IF;
+    RETURN 1 - v_s;
+END;
+$$;
+
+
+-- Inspection latérale : position d'une observation sur le segment nœud 3 ->
+-- raccordement. Sans nœud 3 localisé, l'observation est placée au raccordement ;
+-- sans raccordement localisable (AAH absent), sur le nœud 3.
+CREATE FUNCTION itv.lateral_point(p_noeud3 public.geometry, p_raccord public.geometry, p_metrage numeric, p_depart_noeud3 boolean, p_m_noeud3 numeric, p_m_raccord numeric) RETURNS public.geometry
+    LANGUAGE plpgsql IMMUTABLE
+    AS $$
+DECLARE
+    v_longueur double precision;
+    v_t double precision;
+BEGIN
+    IF p_raccord IS NULL THEN
+        RETURN p_noeud3;
+    END IF;
+    IF p_noeud3 IS NULL THEN
+        RETURN p_raccord;
+    END IF;
+
+    v_longueur := ST_Distance(p_noeud3, p_raccord);
+    IF v_longueur IS NULL OR v_longueur <= 0 THEN
+        RETURN p_raccord;
+    END IF;
+
+    v_t := itv.lateral_fraction(p_metrage, v_longueur, COALESCE(p_depart_noeud3, false), p_m_noeud3, p_m_raccord);
+    IF v_t IS NULL THEN
+        RETURN NULL;
+    END IF;
+    RETURN ST_LineInterpolatePoint(ST_MakeLine(p_noeud3, p_raccord), v_t);
 END;
 $$;
 
@@ -1832,8 +2083,15 @@ CREATE VIEW itv.v_itv_details AS
     inspection.gid AS inspection_gid,
     passage.n_passage,
     "B01"."AAK" AS sens_ecoul,
-    "B01"."AAB" AS id_reg_ent,
-    "B01"."AAF" AS id_reg_sor,
+    -- Nœuds (NF EN 13508-2+A1, tableau C.1) : AAB est le nœud de départ, AAD et
+    -- AAF les nœuds 1 et 2 sans notion de sens. Le nœud d'arrivée est celui des
+    -- deux qui n'est pas AAB (même logique que FileParser._apply_header).
+    (COALESCE(NULLIF(("B01"."AAB")::text, ''::text), NULLIF(("B01"."AAD")::text, ''::text)))::character varying(50) AS id_reg_ent,
+    (CASE
+        WHEN ((NULLIF(("B01"."AAF")::text, ''::text) IS NOT NULL) AND (("B01"."AAF")::text IS DISTINCT FROM COALESCE(NULLIF(("B01"."AAB")::text, ''::text), NULLIF(("B01"."AAD")::text, ''::text)))) THEN ("B01"."AAF")::text
+        WHEN ((NULLIF(("B01"."AAD")::text, ''::text) IS NOT NULL) AND (("B01"."AAD")::text IS DISTINCT FROM COALESCE(NULLIF(("B01"."AAB")::text, ''::text), NULLIF(("B01"."AAD")::text, ''::text)))) THEN ("B01"."AAD")::text
+        ELSE NULL::text
+    END)::character varying(50) AS id_reg_sor,
     "B01"."AAA" AS id_troncon,
     NULL::text AS type_obs,
     "C"."A" AS fam_obs,
@@ -1864,7 +2122,17 @@ CREATE VIEW itv.v_itv_details AS
     "C"."M" AS photo,
     "B02"."ABS" AS video,
     "C"."N" AS video_tps,
-    "B02"."ABF" AS date_obs
+    "B02"."ABF" AS date_obs,
+    -- Inspection latérale (annexe C.2 c) à f)) : id_reg_ent / id_reg_sor sont
+    -- alors les nœuds du collecteur principal, AAH la position du raccordement
+    -- depuis id_reg_ent (8.1.7), AAT le nœud 3, AAV le point de départ.
+    (CASE
+        WHEN (btrim(("B01"."AAH")::text) ~ '^-?[0-9]+([.,][0-9]+)?$'::text) THEN (replace(btrim(("B01"."AAH")::text), ','::text, '.'::text))::numeric
+        ELSE NULL::numeric
+    END) AS lat_aah,
+    (NULLIF(("B01"."AAT")::text, ''::text))::character varying(50) AS lat_aat,
+    (upper(NULLIF(btrim(("B01"."AAV")::text), ''::text)))::character varying(15) AS lat_aav,
+    ((NULLIF(("B01"."AAT")::text, ''::text) IS NOT NULL) OR COALESCE((btrim(("B01"."AAH")::text) ~ '^-?[0-9]+([.,][0-9]+)?$'::text), false)) AS est_lateral
    FROM ((((((itv."B01"
      JOIN itv.passage ON (("B01".passage_gid = passage.gid)))
      JOIN itv.inspection ON ((passage.inspection_gid = inspection.gid)))
@@ -2038,6 +2306,17 @@ CREATE VIEW itv.v_itv_physiq_reg AS
              JOIN itv.passage ON ((passage.gid = "B01".passage_gid)))
              JOIN itv.inspection ON ((inspection.gid = passage.inspection_gid)))
           WHERE (("B01"."AAF" IS NOT NULL) AND (("B01"."AAF")::text <> ''::text))
+        UNION ALL
+         -- Nœud 3 d'une inspection latérale (ex. avaloir), autre extrémité du branchement
+         SELECT inspection.gid AS gid_inspection,
+            ("B01"."AAT")::text AS id_regard,
+            NULL::text AS profondeur,
+            NULL::character varying(1) AS forme,
+            "B01"."AAJ" AS nom_voie
+           FROM ((itv."B01"
+             JOIN itv.passage ON ((passage.gid = "B01".passage_gid)))
+             JOIN itv.inspection ON ((inspection.gid = passage.inspection_gid)))
+          WHERE (("B01"."AAT" IS NOT NULL) AND (("B01"."AAT")::text <> ''::text))
         )
  SELECT row_number() OVER () AS gid,
     union_reg.inspection_gid,

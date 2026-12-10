@@ -12,6 +12,11 @@ B_FIELD_NOEUD_DEPART = "AAB"   # nœud où commence l'inspection
 B_FIELD_NOEUD_1 = "AAD"        # nœuds 1 et 2 : sans notion d'amont / aval,
 B_FIELD_NOEUD_2 = "AAF"        # le sens est donné par AAK
 B_FIELD_SENS_ECOUL = "AAK"     # A : inspection vers l'aval, B : vers l'amont
+# Inspection latérale : AAB / AAD / AAF décrivent alors le collecteur principal.
+B_FIELD_LAT_LONGI = "AAH"      # emplacement longitudinal du raccordement, depuis AAB (m)
+B_FIELD_LAT_HORAIRE = "AAI"    # emplacement circonférentiel du raccordement
+B_FIELD_NOEUD_3 = "AAT"        # nœud 3 : autre extrémité du branchement
+B_FIELD_LAT_DEPART = "AAV"     # A : départ au raccordement, B : départ au nœud 3
 B_FIELD_DATE = "ABF"
 B_FIELD_VIDEO = "ABS"
 B_FIELD_PRECIPITAT = "ADA"
@@ -200,7 +205,7 @@ class FileParser:
                             header[column] = text
                         if column in B_FIELDS_STANDARD and text:
                             label_version = norm_version(text)
-                    self._apply_header(current_detail, header)
+                    self._apply_header(current_detail, header, metadata["decimalSeparator"])
 
                 elif current_table_name == "#C":
                     c_row = TableC()
@@ -278,6 +283,8 @@ class FileParser:
                     defaut.id_reg_ent = detail.id_reg_ent
                 if defaut.id_reg_sor is None:
                     defaut.id_reg_sor = detail.id_reg_sor
+            if detail.est_lateral:
+                self._resolve_lateral(detail)
 
         return {
             "metadata": metadata,
@@ -285,7 +292,12 @@ class FileParser:
             "details": details,
         }
 
-    def _apply_header(self, detail: Detail, header: Dict[str, str]) -> None:
+    def _apply_header(
+        self,
+        detail: Detail,
+        header: Dict[str, str],
+        decimal_separator: str = DEFAULT_DECIMAL_SEPARATOR,
+    ) -> None:
         """
         Renseigne le détail à partir des champs d'en-tête du passage.
 
@@ -307,6 +319,54 @@ class FileParser:
         detail.date_obs = header.get(B_FIELD_DATE)
         detail.video = header.get(B_FIELD_VIDEO)
         detail.precipitat = header.get(B_FIELD_PRECIPITAT)
+
+        # Inspection latérale (annexe C.2 c) à f)) : le collecteur principal est
+        # décrit comme un tronçon ordinaire ; AAH s'y mesure depuis le nœud de
+        # départ AAB, comme tout emplacement longitudinal (8.1.7).
+        detail.lat_aah = self._parse_metrage(header.get(B_FIELD_LAT_LONGI), decimal_separator)
+        detail.lat_aai = self._clean_text(header.get(B_FIELD_LAT_HORAIRE))
+        detail.lat_aat = self._clean_id(header.get(B_FIELD_NOEUD_3))
+        lat_aav = self._clean_text(header.get(B_FIELD_LAT_DEPART))
+        detail.lat_aav = lat_aav.upper() if lat_aav else None
+
+    def _resolve_lateral(self, detail: Detail) -> None:
+        """
+        Inspection latérale : détermine d'où part l'inspection (nœud 3 ou
+        raccordement au collecteur) et les métrages des deux extrémités du
+        branchement, lus sur les observations BCD (nœud de départ) et BCE
+        (nœud d'arrivée).
+
+        Sens, par ordre de priorité :
+          1. AAV (A : raccordement, B : nœud 3) ;
+          2. BCD ou BCE dont la quantification 1 est le nœud 3 (AAT) ;
+          3. par défaut, départ au raccordement (AAV-A).
+        AAB ne sert pas ici : il désigne le nœud de départ du collecteur
+        principal, origine de AAH.
+        """
+        def same_node(a: Optional[str], b: Optional[str]) -> bool:
+            return a is not None and b is not None and a.strip().upper() == b.strip().upper()
+
+        bcd = next((d for d in detail.defauts if d.fam_obs == C_CODE_NOEUD_DEPART), None)
+        bce = next((d for d in detail.defauts if d.fam_obs == C_CODE_NOEUD_ARRIVEE), None)
+        bcd_ref = self._clean_id(getattr(bcd, "quan_charg", None))
+        bce_ref = self._clean_id(getattr(bce, "quan_charg", None))
+
+        if detail.lat_aav in ("A", "B"):
+            depart_noeud3 = detail.lat_aav == "B"
+        elif same_node(bcd_ref, detail.lat_aat):
+            depart_noeud3 = True
+        elif same_node(bce_ref, detail.lat_aat):
+            depart_noeud3 = False
+        else:
+            depart_noeud3 = False
+
+        m_depart = bcd.metrage if bcd is not None else None
+        m_arrivee = bce.metrage if bce is not None else None
+        detail.lat_depart_noeud3 = depart_noeud3
+        if depart_noeud3:
+            detail.lat_m_noeud3, detail.lat_m_raccord = m_depart, m_arrivee
+        else:
+            detail.lat_m_noeud3, detail.lat_m_raccord = m_arrivee, m_depart
 
     def _apply_node_observation(self, detail: Detail, fam_obs: Optional[str]) -> None:
         """

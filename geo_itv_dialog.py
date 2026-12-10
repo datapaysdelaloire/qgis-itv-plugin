@@ -922,7 +922,8 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
 
         updated = 0
         for detail in getattr(self, "details", None) or []:
-            for attr_name in ("id_reg_ent", "id_reg_sor"):
+            # lat_aat : nœud 3 d'une inspection latérale.
+            for attr_name in ("id_reg_ent", "id_reg_sor", "lat_aat"):
                 current = getattr(detail, attr_name, None)
                 original_attr_name = f"_{attr_name}_itv"
                 if getattr(detail, original_attr_name, None) is None:
@@ -1253,6 +1254,18 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                     raw_itv=raw_itv,
                     raw_current=raw_current,
                     profondeur=meta.get("ACH") if attr_name == "id_reg_ent" else meta.get("ACI"),
+                    forme=None,
+                    nom_voie=meta.get("AAJ"),
+                )
+
+            # Nœud 3 d'une inspection latérale (ex. avaloir) : il doit
+            # figurer dans la table des regards pour placer le branchement.
+            raw_current_n3 = getattr(detail, "lat_aat", None)
+            if raw_current_n3 is not None:
+                upsert_reg(
+                    raw_itv=getattr(detail, "_lat_aat_itv", raw_current_n3),
+                    raw_current=raw_current_n3,
+                    profondeur=None,
                     forme=None,
                     nom_voie=meta.get("AAJ"),
                 )
@@ -2414,10 +2427,50 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
 
             self.log_info("Calcul des positions des défauts...")
 
+            # Collecteur principal d'une inspection latérale : tronçon d'un
+            # passage ordinaire entre les mêmes nœuds, dans un sens ou l'autre.
+            def node_pair(detail):
+                n1 = self._normalize_identifier(getattr(detail, 'id_reg_ent', None))
+                n2 = self._normalize_identifier(getattr(detail, 'id_reg_sor', None))
+                return frozenset((n1, n2)) if n1 and n2 else None
+
+            troncon_by_nodes = {}
+            for detail in self.details:
+                pair = node_pair(detail)
+                if pair and not getattr(detail, 'est_lateral', False) and detail.id_troncon:
+                    troncon_by_nodes.setdefault(pair, detail.id_troncon)
+
             defects_list = []
             for detail in self.details:
                 if not hasattr(detail, 'defauts') or not detail.defauts:
                     continue
+                lateral = None
+                if getattr(detail, 'est_lateral', False):
+                    lateral = {
+                        'noeud_depart': detail.id_reg_ent,
+                        'noeud_autre': detail.id_reg_sor,
+                        'aah': detail.lat_aah,
+                        'aat': detail.lat_aat,
+                        'depart_noeud3': detail.lat_depart_noeud3,
+                        'm_noeud3': detail.lat_m_noeud3,
+                        'm_raccord': detail.lat_m_raccord,
+                        'id_troncon_principal': troncon_by_nodes.get(node_pair(detail)),
+                    }
+                    if detail.lat_aah is None:
+                        self.log_info(
+                            f"Passage {detail.n_passage} : inspection latérale sans "
+                            f"emplacement du raccordement (AAH) sur "
+                            f"{detail.id_reg_ent}-{detail.id_reg_sor} : observations "
+                            f"placées sur le nœud {detail.lat_aat}.",
+                            level="warning",
+                        )
+                    else:
+                        self.log_info(
+                            f"Passage {detail.n_passage} : inspection latérale depuis "
+                            f"{'le nœud ' + str(detail.lat_aat) if detail.lat_depart_noeud3 else 'le raccordement'}, "
+                            f"raccordée à {detail.lat_aah} m de {detail.id_reg_ent} "
+                            f"sur {detail.id_reg_ent}-{detail.id_reg_sor}."
+                        )
                 for d in detail.defauts:
                     # Les BCA sont des branchements : ils relèvent d'itv_details_bcht, pas des défauts.
                     if str(getattr(d, 'fam_obs', '') or '').strip().upper() == 'BCA':
@@ -2446,6 +2499,7 @@ class GeoITVDialog(QtWidgets.QDialog, FORM_CLASS):
                         'video_tps': getattr(d, 'video_tps', None),
                         'date_obs': getattr(d, 'date_obs', None) or getattr(detail, 'date_obs', None),
                         'code_insee': getattr(d, 'code_insee', None) or getattr(detail, 'code_insee', None),
+                        'lateral': lateral,
                     }
                     defects_list.append(defect)
 
