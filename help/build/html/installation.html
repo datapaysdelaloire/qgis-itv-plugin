@@ -50,7 +50,7 @@
 <li><p>Ouvrez le plugin depuis le menu Extensions.</p></li>
 </ol>
 <p>Le mode standard FullPython ne requiert aucune connexion à une base de données. Il s’exécute dans l’environnement Python de QGIS et requiert la bibliothèque Shapely. GDAL/OGR est fourni par les installations QGIS standards.</p>
-<p>Le mode DB legacy requiert PostgreSQL 12 ou supérieur avec PostGIS 3.4 ou supérieur, ainsi que le schéma <code class="docutils literal notranslate"><span class="pre">itv</span></code> créé avec <code class="docutils literal notranslate"><span class="pre">resources/create_schema_itv.sql</span></code>. Les couches SIG utilisées en base doivent avoir un SRID défini.</p>
+<p>Le mode DB legacy requiert PostgreSQL 12 ou supérieur avec PostGIS 3.4 ou supérieur, ainsi que le schéma <code class="docutils literal notranslate"><span class="pre">itv</span></code> créé avec <code class="docutils literal notranslate"><span class="pre">resources/create_schema_itv.sql</span></code>. Pour mettre à jour un schéma existant sans le recréer, exécutez dans l’ordre les scripts de <code class="docutils literal notranslate"><span class="pre">resources/migrations</span></code> correspondant à votre version (par exemple <code class="docutils literal notranslate"><span class="pre">migrate_1.1.0_to_1.1.1.sql</span></code> pour passer de la 1.1.0 à la 1.1.1). Les couches SIG utilisées en base doivent avoir un SRID défini.</p>
 <p>Dépendances principales :
 - QGIS (PyQt, qgis.core)
 - psycopg2 (uniquement pour le mode DB legacy)</p>
